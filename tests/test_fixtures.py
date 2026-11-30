@@ -22,6 +22,13 @@ CASES = [
     ("pytest-dev_pytest_46273637594", "test",
      "FAILED testing/test_pytester.py::test_run_stdin_bytes_timeout"),
     ("scikit-learn_scikit-learn_46224242592", "lint", "Found 2 errors"),
+    # our own repos that fail on purpose (github.com/sanjay7978/cidoc-test-*)
+    ("sanjay7978_cidoc-test-import_46394410184", "import",
+     "ImportError: cannot import name 'Iterable' from 'collections'"),
+    ("sanjay7978_cidoc-test-deps_46394426989", "dependency",
+     "Cannot install -r requirements.txt (line 1) and charset-normalizer==1.4.1"),
+    ("sanjay7978_cidoc-test-logic_46394448115", "test", "AssertionError: assert 5.0 == 45.0"),
+    ("sanjay7978_cidoc-test-logic_46394448236", "lint", "Found 2 errors"),
     ("scikit-learn_scikit-learn_46281559819", "unknown", ""),
 ]
 
@@ -33,6 +40,8 @@ def test_real_log(stem: str, ftype: str, sig: str) -> None:
     assert len(text) <= 12_000 + 50
     assert "Post job cleanup" not in text
     assert classifier.classify(text).value == ftype
+    if text.startswith("##[group]Run "):
+        assert not text.startswith("##[group]Run actions/")  # it's the failing step
     assert sig in log_parser.error_signature(text)
 
 

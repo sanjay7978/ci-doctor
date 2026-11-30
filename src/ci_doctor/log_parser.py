@@ -24,6 +24,7 @@ ERROR_PATTERNS = [
     r"^- hook id:",
     r"Found \d+ errors?",            # mypy / ruff summary
     r"would reformat",
+    r"^\S+\.py:\d+:\d+: [A-Z]{1,3}\d{2,4}\b",  # ruff/flake8 "path.py:3:8: F401 ..."
 ]
 _ERROR_RE = re.compile("|".join(ERROR_PATTERNS), re.MULTILINE)
 
@@ -67,7 +68,7 @@ def extract_error_context(
     if not lines:
         return ""
 
-    keep: set[int] = set()
+    keep: set[int] = {0} if _STEP_START.match(lines[0]) else set()  # the failing command
     for i, line in enumerate(lines):
         if _ERROR_RE.search(line):
             keep.update(range(max(0, i - before), min(len(lines), i + after + 1)))
@@ -92,10 +93,13 @@ _PYTEST_E = re.compile(r"^E\s+([\w.]+(?:Error|Exception|Exit|Warning|URL|Invalid
 _EXC = re.compile(r"\b([\w.]*\w(?:Error|Exception)):\s*(.+)")
 _HOOK = re.compile(r"^- hook id:\s*(\S+)")
 _PYTEST_FAILED = re.compile(r"^FAILED (\S+)")
+_PIP = re.compile(r"^ERROR: (Cannot install .+?)(?: because .*)?$"
+                  r"|^ERROR: (Could not find a version .+|No matching distribution .+)")
 _SUMMARY = re.compile(r"(\d+ failed.*?)\s*=*$|(Found \d+ errors?.*)")
 
 
 def _normalize(sig: str) -> str:
+    sig = re.sub(r"\s*\((?:from )?/[^)]*\)", "", sig)  # drop "(/abs/path/to/module.py)"
     sig = re.sub(r"0x[0-9a-f]+|(?<![\w.])/[^\s'\"]+", "<x>", sig)  # drop addresses/abs paths
     return sig.strip()[:200]
 
@@ -105,7 +109,7 @@ def error_signature(text: str) -> str:
 
     Tried in order: a pytest ``E   pkg.SomeError: msg`` line, any
     ``SomeError: msg`` line (last one wins: the innermost traceback frame),
-    a failed pre-commit hook, the first ``FAILED test::id``, then a summary
+    a pip resolver error, a failed pre-commit hook, the first ``FAILED test::id``, then a summary
     like "1 failed, 10 passed" or "Found 2 errors".
     Example: "ModuleNotFoundError: No module named 'foo'".
     """
@@ -115,6 +119,10 @@ def error_signature(text: str) -> str:
             m = regex.search(line)
             if m:
                 return _normalize(f"{m.group(1)}: {m.group(2)}")
+    for line in lines:
+        m = _PIP.match(line)
+        if m:
+            return _normalize(m.group(1) or m.group(2))
     hooks = [m.group(1) for prev, line in itertools.pairwise(lines)
              if prev.endswith("Failed") and (m := _HOOK.match(line))]
     if hooks:

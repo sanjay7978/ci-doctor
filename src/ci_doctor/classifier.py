@@ -25,7 +25,8 @@ RULES: list[tuple[FailureType, re.Pattern[str]]] = [
         r"ResolutionImpossible|Could not find a version|No matching distribution"
         r"|conflicting dependencies|requires a different Python", re.IGNORECASE)),
     (FailureType.IMPORT, re.compile(r"ModuleNotFoundError|ImportError|cannot import name")),
-    (FailureType.LINT, re.compile(r"\bruff\b|flake8|pylint|black --check|would reformat|mypy", re.IGNORECASE)),
+    (FailureType.LINT, re.compile(r"\bruff\b|flake8|pylint|black --check|would reformat|mypy"
+        r"|^\S+\.py:\d+:\d+: [A-Z]{1,3}\d{2,4}\b", re.IGNORECASE | re.MULTILINE)),
     (FailureType.TEST, re.compile(r"\d+ failed|AssertionError|FAILED tests?/")),
     (FailureType.BUILD_CONFIG, re.compile(r"\.github/workflows|Invalid workflow file|setup\.py|pyproject", re.IGNORECASE)),
 ]

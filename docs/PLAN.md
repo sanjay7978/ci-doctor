@@ -8,7 +8,11 @@ Tick items off as you go. Every week should end with something runnable.
 - [x] `log_parser.py`: finish/tune the trimming on 10 real failed logs (save them to `tests/fixtures/`)
 - [x] `classifier.py`: rule-based first (regexes for ImportError, ModuleNotFoundError, AssertionError, ruff/flake8, pip resolver, timeouts); add an LLM fallback later
 - [x] CLI: `ci-doctor diagnose owner/repo --run-id N` prints the failure type + trimmed error
-- [ ] Make 2–3 test repos of your own that fail on purpose (bad import, version bump, failing test, lint error)
+- [x] Make 2–3 test repos of your own that fail on purpose (bad import, version bump, failing test, lint error)
+
+Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`):
+`sanjay7978/cidoc-test-import` (ImportError), `cidoc-test-deps` (pip conflict),
+`cidoc-test-logic` (failing test + ruff errors in a separate Lint workflow).
 
 ## Week 2 — Reproduce + fix loop
 - [ ] `sandbox.py`: clone at a commit, build a python:3.x container, install deps, run the failing command, capture output

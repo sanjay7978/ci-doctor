@@ -1,0 +1,194 @@
+﻿2026-11-30T09:51:01.3577338Z Current runner version: '2.338.2'
+2026-11-30T09:51:01.3607620Z ##[group]Runner Image Provisioner
+2026-11-30T09:51:01.3608805Z Hosted Compute Agent
+2026-11-30T09:51:01.3609522Z Version: 20261111.635
+2026-11-30T09:51:01.3610402Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T09:51:01.3611284Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T09:51:01.3612136Z Worker ID: {0d8b8d9e-4f10-4953-9936-3321233d61f9}
+2026-11-30T09:51:01.3613028Z Region: westus2
+2026-11-30T09:51:01.3613672Z Cloud: Azure
+2026-11-30T09:51:01.3614365Z ##[endgroup]
+2026-11-30T09:51:01.3616047Z ##[group]Operating System
+2026-11-30T09:51:01.3616942Z Ubuntu
+2026-11-30T09:51:01.3617839Z 26.04.1
+2026-11-30T09:51:01.3618444Z LTS
+2026-11-30T09:51:01.3619099Z ##[endgroup]
+2026-11-30T09:51:01.3619746Z ##[group]Runner Image
+2026-11-30T09:51:01.3620445Z Image: ubuntu-26.04
+2026-11-30T09:51:01.3621231Z Version: 20261122.9.1
+2026-11-30T09:51:01.3622729Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T09:51:01.3624799Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T09:51:01.3626023Z ##[endgroup]
+2026-11-30T09:51:01.3627893Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T09:51:01.3630253Z Contents: read
+2026-11-30T09:51:01.3631070Z Metadata: read
+2026-11-30T09:51:01.3631738Z Packages: read
+2026-11-30T09:51:01.3632454Z ##[endgroup]
+2026-11-30T09:51:01.3634991Z Secret source: Actions
+2026-11-30T09:51:01.3636783Z Cache mode: write
+2026-11-30T09:51:01.3637635Z Prepare workflow directory
+2026-11-30T09:51:01.4072587Z Prepare all required actions
+2026-11-30T09:51:01.4155525Z Getting action download info
+2026-11-30T09:51:01.7656957Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T09:51:01.9622185Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T09:51:02.2038035Z Complete job name: test
+2026-11-30T09:51:02.2719966Z ##[group]Run actions/checkout@v4
+2026-11-30T09:51:02.2720652Z with:
+2026-11-30T09:51:02.2721031Z   repository: sanjay7978/cidoc-test-import
+2026-11-30T09:51:02.2724184Z   token: ***
+2026-11-30T09:51:02.2724536Z   ssh-strict: true
+2026-11-30T09:51:02.2724897Z   ssh-user: git
+2026-11-30T09:51:02.2725256Z   persist-credentials: true
+2026-11-30T09:51:02.2725652Z   clean: true
+2026-11-30T09:51:02.2726015Z   sparse-checkout-cone-mode: true
+2026-11-30T09:51:02.2726438Z   fetch-depth: 1
+2026-11-30T09:51:02.2726917Z   fetch-tags: false
+2026-11-30T09:51:02.2727271Z   show-progress: true
+2026-11-30T09:51:02.2727629Z   lfs: false
+2026-11-30T09:51:02.2727957Z   submodules: false
+2026-11-30T09:51:02.2728317Z   set-safe-directory: true
+2026-11-30T09:51:02.2728716Z   allow-unsafe-pr-checkout: false
+2026-11-30T09:51:02.2729294Z ##[endgroup]
+2026-11-30T09:51:02.8510237Z Syncing repository: sanjay7978/cidoc-test-import
+2026-11-30T09:51:02.8520347Z ##[group]Getting Git version info
+2026-11-30T09:51:02.8521898Z Working directory is '/home/runner/work/cidoc-test-import/cidoc-test-import'
+2026-11-30T09:51:02.8523793Z [command]/usr/bin/git version
+2026-11-30T09:51:02.8524634Z git version 2.56.1
+2026-11-30T09:51:02.8527576Z ##[endgroup]
+2026-11-30T09:51:02.8533815Z Temporarily overriding HOME='/home/runner/work/_temp/b58caa78-0f73-4d73-b065-c5fe2989fc62' before making global git config changes
+2026-11-30T09:51:02.8535951Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T09:51:02.8538212Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cidoc-test-import/cidoc-test-import
+2026-11-30T09:51:02.8573843Z Deleting the contents of '/home/runner/work/cidoc-test-import/cidoc-test-import'
+2026-11-30T09:51:02.8578919Z ##[group]Initializing the repository
+2026-11-30T09:51:02.8590459Z [command]/usr/bin/git init /home/runner/work/cidoc-test-import/cidoc-test-import
+2026-11-30T09:51:02.8730514Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T09:51:02.8734834Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T09:51:02.8740108Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T09:51:02.8741777Z hint: call:
+2026-11-30T09:51:02.8742633Z hint:
+2026-11-30T09:51:02.8761431Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T09:51:02.8771809Z hint:
+2026-11-30T09:51:02.8772971Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T09:51:02.8774456Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T09:51:02.8775580Z hint:
+2026-11-30T09:51:02.8776350Z hint: 	git branch -m <name>
+2026-11-30T09:51:02.8777466Z hint:
+2026-11-30T09:51:02.8778537Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T09:51:02.8780426Z Initialized empty Git repository in /home/runner/work/cidoc-test-import/cidoc-test-import/.git/
+2026-11-30T09:51:02.8786968Z [command]/usr/bin/git remote add origin https://github.com/sanjay7978/cidoc-test-import
+2026-11-30T09:51:02.8898884Z ##[endgroup]
+2026-11-30T09:51:02.8900171Z ##[group]Disabling automatic garbage collection
+2026-11-30T09:51:02.8925584Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T09:51:02.8978206Z ##[endgroup]
+2026-11-30T09:51:02.8979575Z ##[group]Setting up auth
+2026-11-30T09:51:02.8980842Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T09:51:02.9051384Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T09:51:02.9858241Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T09:51:02.9899529Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T09:51:03.0327882Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T09:51:03.0385051Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T09:51:03.0637947Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T09:51:03.0680494Z ##[endgroup]
+2026-11-30T09:51:03.0682162Z ##[group]Fetching the repository
+2026-11-30T09:51:03.0691282Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +97bf736693a1c7503f4dd102c4cf9bea609bd718:refs/remotes/origin/main
+2026-11-30T09:51:03.3797938Z From https://github.com/sanjay7978/cidoc-test-import
+2026-11-30T09:51:03.3800344Z  * [new ref]         97bf736693a1c7503f4dd102c4cf9bea609bd718 -> origin/main
+2026-11-30T09:51:03.3828265Z ##[endgroup]
+2026-11-30T09:51:03.3829853Z ##[group]Determining the checkout info
+2026-11-30T09:51:03.3831440Z ##[endgroup]
+2026-11-30T09:51:03.3832486Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T09:51:03.3863111Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T09:51:03.3897760Z ##[group]Checking out the ref
+2026-11-30T09:51:03.3900856Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-30T09:51:03.4004864Z Switched to a new branch 'main'
+2026-11-30T09:51:03.4011555Z branch 'main' set up to track 'origin/main'.
+2026-11-30T09:51:03.4017063Z ##[endgroup]
+2026-11-30T09:51:03.4061931Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T09:51:03.4089262Z 97bf736693a1c7503f4dd102c4cf9bea609bd718
+2026-11-30T09:51:03.4430419Z ##[group]Run actions/setup-python@v5
+2026-11-30T09:51:03.4431419Z with:
+2026-11-30T09:51:03.4432155Z   python-version: 3.11
+2026-11-30T09:51:03.4432991Z   check-latest: false
+2026-11-30T09:51:03.4440985Z   token: ***
+2026-11-30T09:51:03.4441762Z   update-environment: true
+2026-11-30T09:51:03.4442885Z   allow-prereleases: false
+2026-11-30T09:51:03.4443777Z   freethreaded: false
+2026-11-30T09:51:03.4444575Z ##[endgroup]
+2026-11-30T09:51:03.6688635Z ##[group]Installed versions
+2026-11-30T09:51:03.6819130Z (node:2098) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T09:51:03.6822043Z Successfully set up CPython (3.11.18)
+2026-11-30T09:51:03.6826250Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T09:51:03.6906669Z ##[endgroup]
+2026-11-30T09:51:03.7133766Z ##[group]Run pip install -r requirements.txt
+2026-11-30T09:51:03.7135536Z [36;1mpip install -r requirements.txt[0m
+2026-11-30T09:51:03.7202791Z shell: /usr/bin/bash -e {0}
+2026-11-30T09:51:03.7203948Z env:
+2026-11-30T09:51:03.7205218Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:03.7207456Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T09:51:03.7209623Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:03.7211537Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:03.7213470Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:03.7215429Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T09:51:03.7217277Z ##[endgroup]
+2026-11-30T09:51:06.5744680Z Collecting pytest==8.3.3 (from -r requirements.txt (line 1))
+2026-11-30T09:51:06.6112984Z   Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+2026-11-30T09:51:06.6257734Z Collecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 1))
+2026-11-30T09:51:06.6325886Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-30T09:51:06.7101252Z Collecting packaging (from pytest==8.3.3->-r requirements.txt (line 1))
+2026-11-30T09:51:06.7175548Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T09:51:06.7334122Z Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 1))
+2026-11-30T09:51:06.7406909Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-30T09:51:06.7537475Z Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+2026-11-30T09:51:06.7827190Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-30T09:51:06.7924016Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-30T09:51:06.8014584Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T09:51:06.8856010Z Installing collected packages: pluggy, packaging, iniconfig, pytest
+2026-11-30T09:51:07.4077461Z 
+2026-11-30T09:51:07.4078441Z Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.3
+2026-11-30T09:51:07.4640834Z ##[group]Run pytest -q
+2026-11-30T09:51:07.4641105Z [36;1mpytest -q[0m
+2026-11-30T09:51:07.4672803Z shell: /usr/bin/bash -e {0}
+2026-11-30T09:51:07.4673029Z env:
+2026-11-30T09:51:07.4673260Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:07.4673712Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T09:51:07.4674080Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:07.4674425Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:07.4674735Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:07.4675038Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T09:51:07.4675298Z ##[endgroup]
+2026-11-30T09:51:07.8115782Z 
+2026-11-30T09:51:07.8117095Z ==================================== ERRORS ====================================
+2026-11-30T09:51:07.8119085Z _____________________ ERROR collecting tests/test_stats.py _____________________
+2026-11-30T09:51:07.8137662Z ImportError while importing test module '/home/runner/work/cidoc-test-import/cidoc-test-import/tests/test_stats.py'.
+2026-11-30T09:51:07.8140139Z Hint: make sure your test modules/packages have valid Python names.
+2026-11-30T09:51:07.8157314Z Traceback:
+2026-11-30T09:51:07.8162164Z /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-11-30T09:51:07.8163569Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-11-30T09:51:07.8164192Z tests/test_stats.py:1: in <module>
+2026-11-30T09:51:07.8164722Z     from textstats import mean_length, word_counts
+2026-11-30T09:51:07.8165243Z textstats/__init__.py:1: in <module>
+2026-11-30T09:51:07.8165772Z     from textstats.stats import mean_length, word_counts
+2026-11-30T09:51:07.8166449Z textstats/stats.py:3: in <module>
+2026-11-30T09:51:07.8167188Z     from collections import Counter, Iterable
+2026-11-30T09:51:07.8168321Z E   ImportError: cannot import name 'Iterable' from 'collections' (/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/collections/__init__.py)
+2026-11-30T09:51:07.8169389Z =========================== short test summary info ============================
+2026-11-30T09:51:07.8169993Z ERROR tests/test_stats.py
+2026-11-30T09:51:07.8170519Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-11-30T09:51:07.8171100Z 1 error in 0.12s
+2026-11-30T09:51:07.8336040Z ##[error]Process completed with exit code 2.
+2026-11-30T09:51:07.8460257Z Post job cleanup.
+2026-11-30T09:51:07.9309562Z [command]/usr/bin/git version
+2026-11-30T09:51:07.9377618Z git version 2.56.1
+2026-11-30T09:51:07.9427787Z Temporarily overriding HOME='/home/runner/work/_temp/c9863adb-f941-4948-8a2f-f06444c9c22b' before making global git config changes
+2026-11-30T09:51:07.9437378Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T09:51:07.9438547Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cidoc-test-import/cidoc-test-import
+2026-11-30T09:51:07.9538580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T09:51:07.9590137Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T09:51:08.0085537Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T09:51:08.0135863Z http.https://github.com/.extraheader
+2026-11-30T09:51:08.0151537Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T09:51:08.0229070Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T09:51:08.0776012Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T09:51:08.0818748Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T09:51:08.1218612Z Cleaning up orphan processes
+2026-11-30T09:51:08.1516960Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

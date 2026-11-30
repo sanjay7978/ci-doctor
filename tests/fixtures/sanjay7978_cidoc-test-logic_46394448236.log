@@ -1,0 +1,188 @@
+﻿2026-11-30T09:51:15.6538222Z Current runner version: '2.338.2'
+2026-11-30T09:51:15.6560034Z ##[group]Runner Image Provisioner
+2026-11-30T09:51:15.6560750Z Hosted Compute Agent
+2026-11-30T09:51:15.6561226Z Version: 20261111.635
+2026-11-30T09:51:15.6561874Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T09:51:15.6562472Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T09:51:15.6563070Z Worker ID: {c1e23a22-21c3-41a3-87b5-cc7c386a8d97}
+2026-11-30T09:51:15.6563645Z Region: westus
+2026-11-30T09:51:15.6564079Z Cloud: Azure
+2026-11-30T09:51:15.6564572Z ##[endgroup]
+2026-11-30T09:51:15.6565771Z ##[group]Operating System
+2026-11-30T09:51:15.6566542Z Ubuntu
+2026-11-30T09:51:15.6567007Z 26.04.1
+2026-11-30T09:51:15.6567433Z LTS
+2026-11-30T09:51:15.6567967Z ##[endgroup]
+2026-11-30T09:51:15.6568423Z ##[group]Runner Image
+2026-11-30T09:51:15.6568927Z Image: ubuntu-26.04
+2026-11-30T09:51:15.6569404Z Version: 20261122.9.1
+2026-11-30T09:51:15.6570441Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T09:51:15.6571688Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T09:51:15.6572492Z ##[endgroup]
+2026-11-30T09:51:15.6573446Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T09:51:15.6575296Z Contents: read
+2026-11-30T09:51:15.6575836Z Metadata: read
+2026-11-30T09:51:15.6576510Z Packages: read
+2026-11-30T09:51:15.6577016Z ##[endgroup]
+2026-11-30T09:51:15.6578766Z Secret source: Actions
+2026-11-30T09:51:15.6579950Z Cache mode: write
+2026-11-30T09:51:15.6580513Z Prepare workflow directory
+2026-11-30T09:51:15.6887217Z Prepare all required actions
+2026-11-30T09:51:15.6928131Z Getting action download info
+2026-11-30T09:51:16.0217585Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T09:51:16.1143829Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T09:51:16.3344454Z Complete job name: lint
+2026-11-30T09:51:16.4029120Z ##[group]Run actions/checkout@v4
+2026-11-30T09:51:16.4030054Z with:
+2026-11-30T09:51:16.4030630Z   repository: sanjay7978/cidoc-test-logic
+2026-11-30T09:51:16.4035861Z   token: ***
+2026-11-30T09:51:16.4036586Z   ssh-strict: true
+2026-11-30T09:51:16.4037100Z   ssh-user: git
+2026-11-30T09:51:16.4037593Z   persist-credentials: true
+2026-11-30T09:51:16.4038206Z   clean: true
+2026-11-30T09:51:16.4038696Z   sparse-checkout-cone-mode: true
+2026-11-30T09:51:16.4039277Z   fetch-depth: 1
+2026-11-30T09:51:16.4039797Z   fetch-tags: false
+2026-11-30T09:51:16.4040310Z   show-progress: true
+2026-11-30T09:51:16.4040854Z   lfs: false
+2026-11-30T09:51:16.4041333Z   submodules: false
+2026-11-30T09:51:16.4041857Z   set-safe-directory: true
+2026-11-30T09:51:16.4042552Z   allow-unsafe-pr-checkout: false
+2026-11-30T09:51:16.4043584Z ##[endgroup]
+2026-11-30T09:51:16.6776416Z Syncing repository: sanjay7978/cidoc-test-logic
+2026-11-30T09:51:16.6789649Z ##[group]Getting Git version info
+2026-11-30T09:51:16.6797874Z Working directory is '/home/runner/work/cidoc-test-logic/cidoc-test-logic'
+2026-11-30T09:51:16.6800226Z [command]/usr/bin/git version
+2026-11-30T09:51:16.6801076Z git version 2.56.1
+2026-11-30T09:51:16.6803763Z ##[endgroup]
+2026-11-30T09:51:16.6809809Z Temporarily overriding HOME='/home/runner/work/_temp/0c1f7dca-ccdc-440b-b2ab-5917764c5215' before making global git config changes
+2026-11-30T09:51:16.6811959Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T09:51:16.6813821Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cidoc-test-logic/cidoc-test-logic
+2026-11-30T09:51:16.6897495Z Deleting the contents of '/home/runner/work/cidoc-test-logic/cidoc-test-logic'
+2026-11-30T09:51:16.6899504Z ##[group]Initializing the repository
+2026-11-30T09:51:16.6900707Z [command]/usr/bin/git init /home/runner/work/cidoc-test-logic/cidoc-test-logic
+2026-11-30T09:51:16.7002246Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T09:51:16.7008739Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T09:51:16.7010830Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T09:51:16.7012242Z hint: call:
+2026-11-30T09:51:16.7013027Z hint:
+2026-11-30T09:51:16.7013945Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T09:51:16.7015322Z hint:
+2026-11-30T09:51:16.7020439Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T09:51:16.7021937Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T09:51:16.7023163Z hint:
+2026-11-30T09:51:16.7023879Z hint: 	git branch -m <name>
+2026-11-30T09:51:16.7024638Z hint:
+2026-11-30T09:51:16.7025661Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T09:51:16.7027775Z Initialized empty Git repository in /home/runner/work/cidoc-test-logic/cidoc-test-logic/.git/
+2026-11-30T09:51:16.7077730Z [command]/usr/bin/git remote add origin https://github.com/sanjay7978/cidoc-test-logic
+2026-11-30T09:51:16.7156950Z ##[endgroup]
+2026-11-30T09:51:16.7158067Z ##[group]Disabling automatic garbage collection
+2026-11-30T09:51:16.7159287Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T09:51:16.7201597Z ##[endgroup]
+2026-11-30T09:51:16.7202739Z ##[group]Setting up auth
+2026-11-30T09:51:16.7208434Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T09:51:16.7267651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T09:51:16.8268788Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T09:51:16.8273982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T09:51:16.8416221Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T09:51:16.8451548Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T09:51:16.8697174Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T09:51:16.8736551Z ##[endgroup]
+2026-11-30T09:51:16.8738156Z ##[group]Fetching the repository
+2026-11-30T09:51:16.8745866Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c97db6ce27ad924462d233e6ad2e03aa84625b1:refs/remotes/origin/main
+2026-11-30T09:51:17.2107902Z From https://github.com/sanjay7978/cidoc-test-logic
+2026-11-30T09:51:17.2109677Z  * [new ref]         8c97db6ce27ad924462d233e6ad2e03aa84625b1 -> origin/main
+2026-11-30T09:51:17.2112657Z ##[endgroup]
+2026-11-30T09:51:17.2113899Z ##[group]Determining the checkout info
+2026-11-30T09:51:17.2115385Z ##[endgroup]
+2026-11-30T09:51:17.2116194Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T09:51:17.2120007Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T09:51:17.2122649Z ##[group]Checking out the ref
+2026-11-30T09:51:17.2123675Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-30T09:51:17.2160234Z Switched to a new branch 'main'
+2026-11-30T09:51:17.2173209Z branch 'main' set up to track 'origin/main'.
+2026-11-30T09:51:17.2197756Z ##[endgroup]
+2026-11-30T09:51:17.2218801Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T09:51:17.2241971Z 8c97db6ce27ad924462d233e6ad2e03aa84625b1
+2026-11-30T09:51:17.2509534Z ##[group]Run actions/setup-python@v5
+2026-11-30T09:51:17.2510043Z with:
+2026-11-30T09:51:17.2510422Z   python-version: 3.11
+2026-11-30T09:51:17.2510833Z   check-latest: false
+2026-11-30T09:51:17.2514116Z   token: ***
+2026-11-30T09:51:17.2514516Z   update-environment: true
+2026-11-30T09:51:17.2515140Z   allow-prereleases: false
+2026-11-30T09:51:17.2515566Z   freethreaded: false
+2026-11-30T09:51:17.2515962Z ##[endgroup]
+2026-11-30T09:51:17.3667456Z ##[group]Installed versions
+2026-11-30T09:51:17.3787967Z (node:2098) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T09:51:17.3805879Z Successfully set up CPython (3.11.18)
+2026-11-30T09:51:17.3807367Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T09:51:17.3809247Z ##[endgroup]
+2026-11-30T09:51:17.4092969Z ##[group]Run pip install ruff==0.6.9
+2026-11-30T09:51:17.4093938Z [36;1mpip install ruff==0.6.9[0m
+2026-11-30T09:51:17.4169044Z shell: /usr/bin/bash -e {0}
+2026-11-30T09:51:17.4169769Z env:
+2026-11-30T09:51:17.4170503Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:17.4171669Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T09:51:17.4172830Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:17.4173904Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:17.4174983Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:17.4176071Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T09:51:17.4177110Z ##[endgroup]
+2026-11-30T09:51:18.4717862Z Collecting ruff==0.6.9
+2026-11-30T09:51:18.4954204Z   Downloading ruff-0.6.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+2026-11-30T09:51:18.5054532Z Downloading ruff-0.6.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.9 MB)
+2026-11-30T09:51:18.7050125Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 58.7 MB/s  0:00:00
+2026-11-30T09:51:18.7797610Z Installing collected packages: ruff
+2026-11-30T09:51:18.8882042Z Successfully installed ruff-0.6.9
+2026-11-30T09:51:18.9467355Z ##[group]Run ruff check .
+2026-11-30T09:51:18.9467637Z [36;1mruff check .[0m
+2026-11-30T09:51:18.9499088Z shell: /usr/bin/bash -e {0}
+2026-11-30T09:51:18.9499341Z env:
+2026-11-30T09:51:18.9499575Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:18.9499943Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T09:51:18.9500288Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:18.9500595Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:18.9500899Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T09:51:18.9501230Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T09:51:18.9501491Z ##[endgroup]
+2026-11-30T09:51:18.9612712Z shop/cart.py:3:8: F401 [*] `os` imported but unused
+2026-11-30T09:51:18.9613513Z   |
+2026-11-30T09:51:18.9613977Z 1 | """Shopping cart totals."""
+2026-11-30T09:51:18.9614459Z 2 | 
+2026-11-30T09:51:18.9615320Z 3 | import os
+2026-11-30T09:51:18.9616561Z   |        ^^ F401
+2026-11-30T09:51:18.9617246Z 4 | from dataclasses import dataclass, field
+2026-11-30T09:51:18.9617863Z   |
+2026-11-30T09:51:18.9618324Z   = help: Remove unused import: `os`
+2026-11-30T09:51:18.9618731Z 
+2026-11-30T09:51:18.9619089Z shop/cart.py:13:30: F541 [*] f-string without any placeholders
+2026-11-30T09:51:18.9619674Z    |
+2026-11-30T09:51:18.9620109Z 11 |     def add(self, name: str, price: float, qty: int = 1) -> None:
+2026-11-30T09:51:18.9620564Z 12 |         if qty < 1:
+2026-11-30T09:51:18.9620918Z 13 |             raise ValueError(f"qty must be >= 1")
+2026-11-30T09:51:18.9621333Z    |                              ^^^^^^^^^^^^^^^^^^^ F541
+2026-11-30T09:51:18.9621738Z 14 |         self.items.append((name, price, qty))
+2026-11-30T09:51:18.9622090Z    |
+2026-11-30T09:51:18.9622347Z    = help: Remove extraneous `f` prefix
+2026-11-30T09:51:18.9622580Z 
+2026-11-30T09:51:18.9622752Z Found 2 errors.
+2026-11-30T09:51:18.9623059Z [*] 2 fixable with the `--fix` option.
+2026-11-30T09:51:18.9633128Z ##[error]Process completed with exit code 1.
+2026-11-30T09:51:18.9760377Z Post job cleanup.
+2026-11-30T09:51:19.0493484Z [command]/usr/bin/git version
+2026-11-30T09:51:19.0555066Z git version 2.56.1
+2026-11-30T09:51:19.0620413Z Temporarily overriding HOME='/home/runner/work/_temp/67780e3d-0e59-42b5-abfa-e5dfc8197596' before making global git config changes
+2026-11-30T09:51:19.0621605Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T09:51:19.0622648Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cidoc-test-logic/cidoc-test-logic
+2026-11-30T09:51:19.0724503Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T09:51:19.0767999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T09:51:19.1184166Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T09:51:19.1192219Z http.https://github.com/.extraheader
+2026-11-30T09:51:19.1230810Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T09:51:19.1256063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T09:51:19.1981877Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T09:51:19.2003729Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T09:51:19.2895123Z Cleaning up orphan processes
+2026-11-30T09:51:19.3197741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
