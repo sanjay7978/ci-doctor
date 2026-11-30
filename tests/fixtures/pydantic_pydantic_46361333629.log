@@ -1,0 +1,772 @@
+﻿2026-11-30T05:42:04.7530661Z Current runner version: '2.338.2'
+2026-11-30T05:42:04.7567596Z ##[group]Runner Image Provisioner
+2026-11-30T05:42:04.7569059Z Hosted Compute Agent
+2026-11-30T05:42:04.7570069Z Version: 20261111.635
+2026-11-30T05:42:04.7571138Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T05:42:04.7572583Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T05:42:04.7573771Z Worker ID: {85b323a3-2ede-451e-b9bd-918816dba93a}
+2026-11-30T05:42:04.7575181Z Region: eastus
+2026-11-30T05:42:04.7576156Z Cloud: Azure
+2026-11-30T05:42:04.7577261Z ##[endgroup]
+2026-11-30T05:42:04.7579917Z ##[group]Operating System
+2026-11-30T05:42:04.7580971Z Ubuntu
+2026-11-30T05:42:04.7582011Z 26.04.1
+2026-11-30T05:42:04.7582888Z LTS
+2026-11-30T05:42:04.7583914Z ##[endgroup]
+2026-11-30T05:42:04.7584924Z ##[group]Runner Image
+2026-11-30T05:42:04.7586005Z Image: ubuntu-26.04
+2026-11-30T05:42:04.7587206Z Version: 20261122.9.1
+2026-11-30T05:42:04.7589395Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T05:42:04.7592168Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T05:42:04.7593981Z ##[endgroup]
+2026-11-30T05:42:04.7595940Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T05:42:04.7599105Z Contents: read
+2026-11-30T05:42:04.7600106Z Metadata: read
+2026-11-30T05:42:04.7601165Z ##[endgroup]
+2026-11-30T05:42:04.7604471Z Secret source: None
+2026-11-30T05:42:04.7606096Z Cache mode: write
+2026-11-30T05:42:04.7607999Z Prepare workflow directory
+2026-11-30T05:42:04.8201432Z Prepare all required actions
+2026-11-30T05:42:04.8275200Z Getting action download info
+2026-11-30T05:42:04.9905292Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T05:42:05.0871317Z Download action repository 'astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7' (SHA:c18668ad3cf93ea998bef934396af7bb5c839dc7)
+2026-11-30T05:42:05.2817124Z Download action repository 'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd' (SHA:2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd)
+2026-11-30T05:42:05.4734970Z Getting action download info
+2026-11-30T05:42:05.5287496Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-30T05:42:05.6078090Z Complete job name: Lint 3.14
+2026-11-30T05:42:05.7008068Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T05:42:05.7009150Z with:
+2026-11-30T05:42:05.7009608Z   persist-credentials: false
+2026-11-30T05:42:05.7010154Z   repository: pydantic/pydantic
+2026-11-30T05:42:05.7014080Z   token: ***
+2026-11-30T05:42:05.7014521Z   ssh-strict: true
+2026-11-30T05:42:05.7014979Z   ssh-user: git
+2026-11-30T05:42:05.7015411Z   clean: true
+2026-11-30T05:42:05.7015857Z   sparse-checkout-cone-mode: true
+2026-11-30T05:42:05.7016622Z   fetch-depth: 1
+2026-11-30T05:42:05.7017070Z   fetch-tags: false
+2026-11-30T05:42:05.7017522Z   show-progress: true
+2026-11-30T05:42:05.7017968Z   lfs: false
+2026-11-30T05:42:05.7018407Z   submodules: false
+2026-11-30T05:42:05.7018861Z   set-safe-directory: true
+2026-11-30T05:42:05.7019364Z   allow-unsafe-pr-checkout: false
+2026-11-30T05:42:05.7020139Z env:
+2026-11-30T05:42:05.7020553Z   COLUMNS: 150
+2026-11-30T05:42:05.7020979Z   UV_FROZEN: true
+2026-11-30T05:42:05.7021407Z   FORCE_COLOR: 1
+2026-11-30T05:42:05.7021863Z ##[endgroup]
+2026-11-30T05:42:06.0376185Z Syncing repository: pydantic/pydantic
+2026-11-30T05:42:06.0379755Z ##[group]Getting Git version info
+2026-11-30T05:42:06.0381341Z Working directory is '/home/runner/work/pydantic/pydantic'
+2026-11-30T05:42:06.0383600Z [command]/usr/bin/git version
+2026-11-30T05:42:06.0384840Z git version 2.56.1
+2026-11-30T05:42:06.0404648Z ##[endgroup]
+2026-11-30T05:42:06.0415625Z Temporarily overriding HOME='/home/runner/work/_temp/6d949e40-7a02-43dc-b410-c202855c1afb' before making global git config changes
+2026-11-30T05:42:06.0417584Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T05:42:06.0422456Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pydantic/pydantic
+2026-11-30T05:42:06.0491153Z Deleting the contents of '/home/runner/work/pydantic/pydantic'
+2026-11-30T05:42:06.0494249Z ##[group]Determining repository object format
+2026-11-30T05:42:06.0495827Z ##[endgroup]
+2026-11-30T05:42:06.0497044Z ##[group]Initializing the repository
+2026-11-30T05:42:06.0499792Z [command]/usr/bin/git init /home/runner/work/pydantic/pydantic
+2026-11-30T05:42:06.0620752Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T05:42:06.0623380Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T05:42:06.0625503Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T05:42:06.0627083Z hint: call:
+2026-11-30T05:42:06.0627786Z hint:
+2026-11-30T05:42:06.0628935Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T05:42:06.0630330Z hint:
+2026-11-30T05:42:06.0631468Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T05:42:06.0704638Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T05:42:06.0706539Z hint:
+2026-11-30T05:42:06.0707423Z hint: 	git branch -m <name>
+2026-11-30T05:42:06.0708375Z hint:
+2026-11-30T05:42:06.0709716Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T05:42:06.0712172Z Initialized empty Git repository in /home/runner/work/pydantic/pydantic/.git/
+2026-11-30T05:42:06.0723352Z [command]/usr/bin/git remote add origin https://github.com/pydantic/pydantic
+2026-11-30T05:42:06.0725620Z ##[endgroup]
+2026-11-30T05:42:06.0726828Z ##[group]Disabling automatic garbage collection
+2026-11-30T05:42:06.0727617Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T05:42:06.0750615Z ##[endgroup]
+2026-11-30T05:42:06.0751841Z ##[group]Setting up auth
+2026-11-30T05:42:06.0752480Z Removing SSH command configuration
+2026-11-30T05:42:06.0756850Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T05:42:06.0790040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T05:42:06.1226646Z Removing HTTP extra header
+2026-11-30T05:42:06.1231839Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T05:42:06.1267372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T05:42:06.1542847Z Removing includeIf entries pointing to credentials config files
+2026-11-30T05:42:06.1549059Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T05:42:06.1586028Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T05:42:06.1860333Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T05:42:06.1898175Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pydantic/pydantic/.git.path /home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.1929183Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.1965147Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.1998630Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.2031165Z ##[endgroup]
+2026-11-30T05:42:06.2032841Z ##[group]Fetching the repository
+2026-11-30T05:42:06.2039255Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e7504a8ce65d2fc343a9ba5a6e16e4c453fbce9:refs/remotes/pull/14453/merge
+2026-11-30T05:42:06.5050832Z From https://github.com/pydantic/pydantic
+2026-11-30T05:42:06.5052777Z  * [new ref]         3e7504a8ce65d2fc343a9ba5a6e16e4c453fbce9 -> pull/14453/merge
+2026-11-30T05:42:06.5060497Z ##[endgroup]
+2026-11-30T05:42:06.5062627Z ##[group]Determining the checkout info
+2026-11-30T05:42:06.5064776Z ##[endgroup]
+2026-11-30T05:42:06.5067948Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T05:42:06.5129633Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T05:42:06.5163049Z ##[group]Checking out the ref
+2026-11-30T05:42:06.5164522Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/14453/merge
+2026-11-30T05:42:06.6960666Z Note: switching to 'refs/remotes/pull/14453/merge'.
+2026-11-30T05:42:06.6962263Z 
+2026-11-30T05:42:06.6963537Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T05:42:06.6966819Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T05:42:06.6969294Z state without impacting any branches by switching back to a branch.
+2026-11-30T05:42:06.6970734Z 
+2026-11-30T05:42:06.6971765Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T05:42:06.6974357Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T05:42:06.6975666Z 
+2026-11-30T05:42:06.6976495Z   git switch -c <new-branch-name>
+2026-11-30T05:42:06.6977199Z 
+2026-11-30T05:42:06.6977689Z Or undo this operation with:
+2026-11-30T05:42:06.6978687Z 
+2026-11-30T05:42:06.6979223Z   git switch -
+2026-11-30T05:42:06.6979883Z 
+2026-11-30T05:42:06.6980962Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T05:42:06.6982378Z 
+2026-11-30T05:42:06.6984020Z HEAD is now at 3e7504a Merge e14ef56e1a0e31bc8c1fea5d32b160edbd86f31a into d9c7ac50cf3b1c6c273179eabe656252fdae60e3
+2026-11-30T05:42:06.6989566Z ##[endgroup]
+2026-11-30T05:42:06.7032353Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T05:42:06.7060036Z 3e7504a8ce65d2fc343a9ba5a6e16e4c453fbce9
+2026-11-30T05:42:06.7072883Z ##[group]Removing auth
+2026-11-30T05:42:06.7074602Z Removing SSH command configuration
+2026-11-30T05:42:06.7077851Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T05:42:06.7128019Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T05:42:06.7443403Z Removing HTTP extra header
+2026-11-30T05:42:06.7448336Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T05:42:06.7489299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T05:42:06.7784691Z Removing includeIf entries pointing to credentials config files
+2026-11-30T05:42:06.7788124Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T05:42:06.7816472Z includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path
+2026-11-30T05:42:06.7817873Z includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path
+2026-11-30T05:42:06.7819137Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T05:42:06.7820212Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T05:42:06.7827440Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path
+2026-11-30T05:42:06.7853665Z /home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.7892385Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-7d605785\-2e9c\-4f2e\-8e98\-aae149aae520\.config
+2026-11-30T05:42:06.7912276Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path
+2026-11-30T05:42:06.7944964Z /home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.7956514Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-7d605785\-2e9c\-4f2e\-8e98\-aae149aae520\.config
+2026-11-30T05:42:06.7995595Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T05:42:06.8025047Z /github/runner_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.8045050Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7d605785\-2e9c\-4f2e\-8e98\-aae149aae520\.config
+2026-11-30T05:42:06.8084488Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T05:42:06.8103721Z /github/runner_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config
+2026-11-30T05:42:06.8113840Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7d605785\-2e9c\-4f2e\-8e98\-aae149aae520\.config
+2026-11-30T05:42:06.8152958Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T05:42:06.8439518Z Removing credentials config '/home/runner/work/_temp/git-credentials-7d605785-2e9c-4f2e-8e98-aae149aae520.config'
+2026-11-30T05:42:06.8448644Z ##[endgroup]
+2026-11-30T05:42:06.8753223Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-11-30T05:42:06.8753640Z with:
+2026-11-30T05:42:06.8753835Z   python-version: 3.14
+2026-11-30T05:42:06.8754059Z   enable-cache: true
+2026-11-30T05:42:06.8754285Z   activate-environment: false
+2026-11-30T05:42:06.8754522Z   no-project: false
+2026-11-30T05:42:06.8754798Z   working-directory: /home/runner/work/pydantic/pydantic
+2026-11-30T05:42:06.8757456Z   github-token: ***
+2026-11-30T05:42:06.8758068Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-11-30T05:42:06.8758721Z   restore-cache: true
+2026-11-30T05:42:06.8758932Z   save-cache: auto
+2026-11-30T05:42:06.8759132Z   prune-cache: false
+2026-11-30T05:42:06.8759342Z   cache-python: false
+2026-11-30T05:42:06.8759569Z   ignore-nothing-to-cache: false
+2026-11-30T05:42:06.8759836Z   ignore-empty-workdir: false
+2026-11-30T05:42:06.8760162Z   download-from-astral-mirror: true
+2026-11-30T05:42:06.8760435Z   add-problem-matchers: true
+2026-11-30T05:42:06.8760672Z   quiet: false
+2026-11-30T05:42:06.8760874Z   resolution-strategy: highest
+2026-11-30T05:42:06.8761110Z env:
+2026-11-30T05:42:06.8761282Z   COLUMNS: 150
+2026-11-30T05:42:06.8761471Z   UV_FROZEN: true
+2026-11-30T05:42:06.8761663Z   FORCE_COLOR: 1
+2026-11-30T05:42:06.8761856Z ##[endgroup]
+2026-11-30T05:42:07.0661014Z Trying to find version for uv in: /home/runner/work/pydantic/pydantic/uv.toml
+2026-11-30T05:42:07.0662013Z Could not find file: /home/runner/work/pydantic/pydantic/uv.toml
+2026-11-30T05:42:07.0662976Z Trying to find version for uv in: /home/runner/work/pydantic/pydantic/pyproject.toml
+2026-11-30T05:42:07.0671698Z Found version for uv in /home/runner/work/pydantic/pydantic/pyproject.toml: >=0.13.0
+2026-11-30T05:42:07.0678162Z Found minimum version specifier, using latest version
+2026-11-30T05:42:07.0680260Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-11-30T05:42:07.1297700Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-11-30T05:42:07.2920547Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a9196fdc-e4a7-4a8a-b3e7-697be8f0ea90 -f /home/runner/work/_temp/df5936d0-630d-47ba-b7b9-836e2d87477f
+2026-11-30T05:42:07.4970866Z Added /home/runner/.local/bin to the path
+2026-11-30T05:42:07.4974151Z Added /opt/hostedtoolcache/uv/0.13.10/x86_64 to the path
+2026-11-30T05:42:07.4976517Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:07.4977501Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-11-30T05:42:07.4979020Z Set UV_PYTHON to 3.14
+2026-11-30T05:42:07.5001662Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:07.5002345Z Successfully installed uv version 0.13.10
+2026-11-30T05:42:07.5005400Z Searching files using cache dependency glob: /home/runner/work/pydantic/pydantic/**/*requirements*.txt,/home/runner/work/pydantic/pydantic/**/*requirements*.in,/home/runner/work/pydantic/pydantic/**/*constraints*.txt,/home/runner/work/pydantic/pydantic/**/*constraints*.in,/home/runner/work/pydantic/pydantic/**/pyproject.toml,/home/runner/work/pydantic/pydantic/**/uv.lock,/home/runner/work/pydantic/pydantic/**/*.py.lock
+2026-11-30T05:42:07.5201739Z /home/runner/work/pydantic/pydantic/.github/actions/people/requirements.in
+2026-11-30T05:42:07.5297427Z /home/runner/work/pydantic/pydantic/.github/build-constraints.txt
+2026-11-30T05:42:07.5353122Z /home/runner/work/pydantic/pydantic/.github/pyodide/requirements.in
+2026-11-30T05:42:07.5726006Z /home/runner/work/pydantic/pydantic/pydantic-core/pyproject.toml
+2026-11-30T05:42:07.6021378Z /home/runner/work/pydantic/pydantic/pydantic-core/uv.lock
+2026-11-30T05:42:07.6034338Z /home/runner/work/pydantic/pydantic/pyproject.toml
+2026-11-30T05:42:07.8743884Z /home/runner/work/pydantic/pydantic/tests/plugin/pyproject.toml
+2026-11-30T05:42:07.8916022Z /home/runner/work/pydantic/pydantic/tests/typechecking/pyproject.toml
+2026-11-30T05:42:07.8926138Z /home/runner/work/pydantic/pydantic/tests/typechecking/uv.lock
+2026-11-30T05:42:07.8968515Z /home/runner/work/pydantic/pydantic/uv.lock
+2026-11-30T05:42:07.8984211Z Found 10 files to hash.
+2026-11-30T05:42:07.9065917Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14-7226077e05c89eec9654fc36b34867ac2304076c0a9256b9a4db0ea629015fa5
+2026-11-30T05:42:07.9635812Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14-7226077e05c89eec9654fc36b34867ac2304076c0a9256b9a4db0ea629015fa5
+2026-11-30T05:42:08.3114991Z Received 58127112 of 58127112 (100.0%), 174.3 MBs/sec
+2026-11-30T05:42:08.3115688Z Cache Size: ~55 MB (58127112 B)
+2026-11-30T05:42:08.3143710Z [command]/usr/bin/tar -xf /home/runner/work/_temp/da15b213-2039-41c3-902c-0c3a57d909e7/cache.tzst -P -C /home/runner/work/pydantic/pydantic --use-compress-program unzstd
+2026-11-30T05:42:09.0146987Z Cache restored successfully
+2026-11-30T05:42:09.0178058Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14-7226077e05c89eec9654fc36b34867ac2304076c0a9256b9a4db0ea629015fa5
+2026-11-30T05:42:09.1427227Z ##[group]Run uv sync --all-packages --group linting --all-extras
+2026-11-30T05:42:09.1427803Z [36;1muv sync --all-packages --group linting --all-extras[0m
+2026-11-30T05:42:09.1428185Z [36;1muv pip install pip[0m
+2026-11-30T05:42:09.1467426Z shell: /usr/bin/bash -e {0}
+2026-11-30T05:42:09.1467714Z env:
+2026-11-30T05:42:09.1467922Z   COLUMNS: 150
+2026-11-30T05:42:09.1468144Z   UV_FROZEN: true
+2026-11-30T05:42:09.1468372Z   FORCE_COLOR: 1
+2026-11-30T05:42:09.1468690Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:09.1469076Z   UV_PYTHON: 3.14
+2026-11-30T05:42:09.1469352Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:09.1469691Z ##[endgroup]
+2026-11-30T05:42:09.1671763Z Using CPython 3.14.4 interpreter at: [36m/usr/bin/python3.14[39m
+2026-11-30T05:42:09.1672580Z Creating virtual environment at: [36m.venv[39m
+2026-11-30T05:42:09.1733121Z    [36m[1mBuilding[0m[39m pydantic[2m @ file:///home/runner/work/pydantic/pydantic[0m
+2026-11-30T05:42:09.1734699Z    [36m[1mBuilding[0m[39m pydantic-core[2m @ file:///home/runner/work/pydantic/pydantic/pydantic-core[0m
+2026-11-30T05:42:09.5528098Z       [32m[1mBuilt[0m[39m pydantic[2m @ file:///home/runner/work/pydantic/pydantic[0m
+2026-11-30T05:42:48.4176918Z       [32m[1mBuilt[0m[39m pydantic-core[2m @ file:///home/runner/work/pydantic/pydantic/pydantic-core[0m
+2026-11-30T05:42:48.4188524Z [2mPrepared [1m2 packages[0m [2min 39.24s[0m[0m
+2026-11-30T05:42:48.5651138Z [2mInstalled [1m58 packages[0m [2min 146ms[0m[0m
+2026-11-30T05:42:48.5652353Z  [32m+[39m [1mannotated-types[0m[2m==0.7.0[0m
+2026-11-30T05:42:48.5667056Z  [32m+[39m [1mast-serialize[0m[2m==0.6.0[0m
+2026-11-30T05:42:48.5668183Z  [32m+[39m [1mattrs[0m[2m==24.3.0[0m
+2026-11-30T05:42:48.5669153Z  [32m+[39m [1mblack[0m[2m==26.10.1[0m
+2026-11-30T05:42:48.5669877Z  [32m+[39m [1mcfgv[0m[2m==3.4.0[0m
+2026-11-30T05:42:48.5670518Z  [32m+[39m [1mclick[0m[2m==8.4.2[0m
+2026-11-30T05:42:48.5671097Z  [32m+[39m [1mcolorama[0m[2m==0.4.6[0m
+2026-11-30T05:42:48.5671866Z  [32m+[39m [1mcoverage[0m[2m==7.13.5[0m
+2026-11-30T05:42:48.5672584Z  [32m+[39m [1mdirty-equals[0m[2m==0.9.0[0m
+2026-11-30T05:42:48.5673282Z  [32m+[39m [1mdistlib[0m[2m==0.4.4[0m
+2026-11-30T05:42:48.5673895Z  [32m+[39m [1mdnspython[0m[2m==2.9.2[0m
+2026-11-30T05:42:48.5674534Z  [32m+[39m [1memail-validator[0m[2m==2.2.0[0m
+2026-11-30T05:42:48.5675165Z  [32m+[39m [1mfaker[0m[2m==35.0.0[0m
+2026-11-30T05:42:48.5675753Z  [32m+[39m [1mfilelock[0m[2m==4.2.1[0m
+2026-11-30T05:42:48.5676486Z  [32m+[39m [1mgriffe[0m[2m==1.5.5[0m
+2026-11-30T05:42:48.5676996Z  [32m+[39m [1midentify[0m[2m==2.6.15[0m
+2026-11-30T05:42:48.5677606Z  [32m+[39m [1midna[0m[2m==3.15[0m
+2026-11-30T05:42:48.5678193Z  [32m+[39m [1miniconfig[0m[2m==2.0.0[0m
+2026-11-30T05:42:48.5678805Z  [32m+[39m [1mjsonschema[0m[2m==4.26.0[0m
+2026-11-30T05:42:48.5679469Z  [32m+[39m [1mjsonschema-specifications[0m[2m==2024.10.1[0m
+2026-11-30T05:42:48.5680202Z  [32m+[39m [1mlibrt[0m[2m==0.13.0[0m
+2026-11-30T05:42:48.5680744Z  [32m+[39m [1mmarkdown-it-py[0m[2m==3.0.0[0m
+2026-11-30T05:42:48.5681388Z  [32m+[39m [1mmaturin[0m[2m==1.16.0[0m
+2026-11-30T05:42:48.5681891Z  [32m+[39m [1mmdurl[0m[2m==0.1.2[0m
+2026-11-30T05:42:48.5682428Z  [32m+[39m [1mmypy[0m[2m==2.3.0[0m
+2026-11-30T05:42:48.5682952Z  [32m+[39m [1mmypy-extensions[0m[2m==1.0.0[0m
+2026-11-30T05:42:48.5683371Z  [32m+[39m [1mnodeenv[0m[2m==1.12.0[0m
+2026-11-30T05:42:48.5683838Z  [32m+[39m [1mpackaging[0m[2m==26.3[0m
+2026-11-30T05:42:48.5684259Z  [32m+[39m [1mpathspec[0m[2m==1.1.1[0m
+2026-11-30T05:42:48.5684656Z  [32m+[39m [1mplatformdirs[0m[2m==4.13.5[0m
+2026-11-30T05:42:48.5685147Z  [32m+[39m [1mpluggy[0m[2m==1.5.0[0m
+2026-11-30T05:42:48.5685541Z  [32m+[39m [1mpre-commit[0m[2m==4.4.0[0m
+2026-11-30T05:42:48.5685935Z  [32m+[39m [1mpy-cpuinfo[0m[2m==9.0.0[0m
+2026-11-30T05:42:48.5687049Z  [32m+[39m [1mpydantic[0m[2m==2.15.0a0+dev (from file:///home/runner/work/pydantic/pydantic)[0m
+2026-11-30T05:42:48.5687991Z  [32m+[39m [1mpydantic-core[0m[2m==2.50.0 (from file:///home/runner/work/pydantic/pydantic/pydantic-core)[0m
+2026-11-30T05:42:48.5688785Z  [32m+[39m [1mpygments[0m[2m==2.20.0[0m
+2026-11-30T05:42:48.5689193Z  [32m+[39m [1mpyright[0m[2m==1.1.411[0m
+2026-11-30T05:42:48.5689676Z  [32m+[39m [1mpytest[0m[2m==9.1.1[0m
+2026-11-30T05:42:48.5690088Z  [32m+[39m [1mpytest-benchmark[0m[2m==5.1.0[0m
+2026-11-30T05:42:48.5690535Z  [32m+[39m [1mpytest-codspeed[0m[2m==5.0.4[0m
+2026-11-30T05:42:48.5691063Z  [32m+[39m [1mpytest-examples[0m[2m==0.0.15[0m
+2026-11-30T05:42:48.5691664Z  [32m+[39m [1mpytest-mock[0m[2m==3.14.0[0m
+2026-11-30T05:42:48.5692085Z  [32m+[39m [1mpytest-pretty[0m[2m==1.2.0[0m
+2026-11-30T05:42:48.5692647Z  [32m+[39m [1mpytest-run-parallel[0m[2m==0.7.1[0m
+2026-11-30T05:42:48.5693089Z  [32m+[39m [1mpython-dateutil[0m[2m==2.9.0.post0[0m
+2026-11-30T05:42:48.5693595Z  [32m+[39m [1mpython-discovery[0m[2m==1.6.1[0m
+2026-11-30T05:42:48.5693971Z  [32m+[39m [1mpytokens[0m[2m==0.4.1[0m
+2026-11-30T05:42:48.5694345Z  [32m+[39m [1mpytz[0m[2m==2024.2[0m
+2026-11-30T05:42:48.5694726Z  [32m+[39m [1mpyyaml[0m[2m==6.0.3[0m
+2026-11-30T05:42:48.5695067Z  [32m+[39m [1mreferencing[0m[2m==0.36.1[0m
+2026-11-30T05:42:48.5695508Z  [32m+[39m [1mrich[0m[2m==15.0.0[0m
+2026-11-30T05:42:48.5695858Z  [32m+[39m [1mrpds-py[0m[2m==2026.9.1[0m
+2026-11-30T05:42:48.5696500Z  [32m+[39m [1mruff[0m[2m==0.17.3[0m
+2026-11-30T05:42:48.5696872Z  [32m+[39m [1msix[0m[2m==1.17.0[0m
+2026-11-30T05:42:48.5697277Z  [32m+[39m [1mtime-machine[0m[2m==3.3.0[0m
+2026-11-30T05:42:48.5697769Z  [32m+[39m [1mtyping-extensions[0m[2m==4.16.0[0m
+2026-11-30T05:42:48.5698183Z  [32m+[39m [1mtyping-inspection[0m[2m==0.4.5[0m
+2026-11-30T05:42:48.5698665Z  [32m+[39m [1mvirtualenv[0m[2m==21.14.9[0m
+2026-11-30T05:42:48.7271167Z [2mResolved [1m1 package[0m [2min 82ms[0m[0m
+2026-11-30T05:42:48.7381499Z [2mInstalled [1m1 package[0m [2min 10ms[0m[0m
+2026-11-30T05:42:48.7382300Z  [32m+[39m [1mpip[0m[2m==26.3[0m
+2026-11-30T05:42:48.7504691Z ##[group]Run pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd
+2026-11-30T05:42:48.7505245Z with:
+2026-11-30T05:42:48.7505491Z   extra_args: --all-files --verbose
+2026-11-30T05:42:48.7505786Z env:
+2026-11-30T05:42:48.7506015Z   COLUMNS: 150
+2026-11-30T05:42:48.7506528Z   UV_FROZEN: true
+2026-11-30T05:42:48.7506779Z   FORCE_COLOR: 1
+2026-11-30T05:42:48.7507095Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:48.7507458Z   UV_PYTHON: 3.14
+2026-11-30T05:42:48.7507740Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:48.7508084Z   SKIP: no-commit-to-branch
+2026-11-30T05:42:48.7508330Z   UV_NO_PROGRESS: 1
+2026-11-30T05:42:48.7508542Z ##[endgroup]
+2026-11-30T05:42:48.7575249Z ##[start-action display=Run python -m pip install pre-commit;id=__pre-commit_action.__run]
+2026-11-30T05:42:48.7603206Z ##[group]Run python -m pip install pre-commit
+2026-11-30T05:42:48.7603596Z [36;1mpython -m pip install pre-commit[0m
+2026-11-30T05:42:48.7638893Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T05:42:48.7639276Z env:
+2026-11-30T05:42:48.7639489Z   COLUMNS: 150
+2026-11-30T05:42:48.7639703Z   UV_FROZEN: true
+2026-11-30T05:42:48.7639924Z   FORCE_COLOR: 1
+2026-11-30T05:42:48.7640233Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:48.7640612Z   UV_PYTHON: 3.14
+2026-11-30T05:42:48.7640885Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:48.7641231Z   SKIP: no-commit-to-branch
+2026-11-30T05:42:48.7641492Z   UV_NO_PROGRESS: 1
+2026-11-30T05:42:48.7641711Z ##[endgroup]
+2026-11-30T05:42:49.1316749Z Defaulting to user installation because normal site-packages is not writeable
+2026-11-30T05:42:49.5504719Z Collecting pre-commit
+2026-11-30T05:42:49.6185931Z   Downloading pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-11-30T05:42:49.6979159Z Collecting cfgv>=2.0.0 (from pre-commit)
+2026-11-30T05:42:49.7178585Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+2026-11-30T05:42:49.8375386Z Collecting identify>=1.0.0 (from pre-commit)
+2026-11-30T05:42:49.8576757Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-11-30T05:42:49.9407137Z Collecting nodeenv>=0.11.1 (from pre-commit)
+2026-11-30T05:42:49.9606483Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+2026-11-30T05:42:49.9850093Z Requirement already satisfied: pyyaml>=5.1 in /usr/lib/python3/dist-packages (from pre-commit) (6.0.3)
+2026-11-30T05:42:50.1209999Z Collecting virtualenv>=20.10.0 (from pre-commit)
+2026-11-30T05:42:50.1410888Z   Downloading virtualenv-21.15.14-py3-none-any.whl.metadata (4.1 kB)
+2026-11-30T05:42:50.2217537Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T05:42:50.2415153Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-11-30T05:42:50.2473494Z Requirement already satisfied: filelock<5,>=3.24.2 in /usr/local/lib/python3.14/dist-packages (from virtualenv>=20.10.0->pre-commit) (4.3.0)
+2026-11-30T05:42:50.3261023Z Collecting packaging>=26.3 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T05:42:50.3459180Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T05:42:50.3493126Z Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.14/dist-packages (from virtualenv>=20.10.0->pre-commit) (4.14.8)
+2026-11-30T05:42:50.4266762Z Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T05:42:50.4464616Z   Downloading python_discovery-1.9.8-py3-none-any.whl.metadata (4.2 kB)
+2026-11-30T05:42:50.4736939Z Downloading pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+2026-11-30T05:42:50.5218626Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+2026-11-30T05:42:50.5434428Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+2026-11-30T05:42:50.5664365Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+2026-11-30T05:42:50.5885601Z Downloading virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+2026-11-30T05:42:50.6718093Z [?25l   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/5.8 MB[0m [31m?[0m eta [36m-:--:--[0m
+2026-11-30T05:42:50.6719590Z [2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m5.8/5.8 MB[0m [31m73.4 MB/s[0m eta [36m0:00:00[0m
+2026-11-30T05:42:50.6920078Z [?25hDownloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-11-30T05:42:50.7147945Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T05:42:50.7367828Z Downloading python_discovery-1.9.8-py3-none-any.whl (99 kB)
+2026-11-30T05:42:50.9292588Z Installing collected packages: distlib, python-discovery, packaging, nodeenv, identify, cfgv, virtualenv, pre-commit
+2026-11-30T05:42:51.0983933Z [?25l
+2026-11-30T05:42:51.2670609Z [2K   [91m━━━━━━━━━━[0m[90m╺[0m[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m2/8[0m [packaging]
+2026-11-30T05:42:51.3460163Z [2K   [91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[90m╺[0m[90m━━━━━━━━━[0m [32m6/8[0m [virtualenv]
+2026-11-30T05:42:51.3461408Z [2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m8/8[0m [pre-commit]
+2026-11-30T05:42:51.3462057Z [?25h
+2026-11-30T05:42:51.3474579Z [1A[2KSuccessfully installed cfgv-3.5.0 distlib-0.4.4 identify-2.6.20 nodeenv-1.12.0 packaging-26.4 pre-commit-4.7.0 python-discovery-1.9.8 virtualenv-21.15.14
+2026-11-30T05:42:51.4106641Z ##[end-action id=__pre-commit_action.__run;outcome=success;conclusion=success;duration_ms=2652]
+2026-11-30T05:42:51.4110101Z ##[start-action display=Run python -m pip freeze --local;id=__pre-commit_action.__run_2]
+2026-11-30T05:42:51.4131946Z ##[group]Run python -m pip freeze --local
+2026-11-30T05:42:51.4132345Z [36;1mpython -m pip freeze --local[0m
+2026-11-30T05:42:51.4166094Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T05:42:51.4166749Z env:
+2026-11-30T05:42:51.4166980Z   COLUMNS: 150
+2026-11-30T05:42:51.4167217Z   UV_FROZEN: true
+2026-11-30T05:42:51.4167453Z   FORCE_COLOR: 1
+2026-11-30T05:42:51.4167791Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:51.4168236Z   UV_PYTHON: 3.14
+2026-11-30T05:42:51.4168543Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:51.4168928Z   SKIP: no-commit-to-branch
+2026-11-30T05:42:51.4169207Z   UV_NO_PROGRESS: 1
+2026-11-30T05:42:51.4169456Z ##[endgroup]
+2026-11-30T05:42:51.6558051Z argcomplete==3.8.0
+2026-11-30T05:42:51.6558484Z attrs==25.4.0
+2026-11-30T05:42:51.6558810Z autocommand==2.2.2
+2026-11-30T05:42:51.6559122Z Automat==25.4.16
+2026-11-30T05:42:51.6559405Z babel==2.17.0
+2026-11-30T05:42:51.6559689Z bcc==0.35.0
+2026-11-30T05:42:51.6560358Z bcrypt==5.0.0
+2026-11-30T05:42:51.6560664Z blinker==1.9.0
+2026-11-30T05:42:51.6560953Z boto3==1.40.72
+2026-11-30T05:42:51.6561280Z botocore==1.40.72
+2026-11-30T05:42:51.6561583Z certifi==2026.1.4
+2026-11-30T05:42:51.6561877Z cfgv==3.5.0
+2026-11-30T05:42:51.6562151Z chardet==5.2.0
+2026-11-30T05:42:51.6562439Z click==8.1.8
+2026-11-30T05:42:51.6562756Z command-not-found==0.3
+2026-11-30T05:42:51.6563096Z configobj==5.0.9
+2026-11-30T05:42:51.6563426Z constantly==23.10.4
+2026-11-30T05:42:51.6563744Z crit==4.2
+2026-11-30T05:42:51.6564037Z cryptography==46.0.5
+2026-11-30T05:42:51.6564382Z dbus-python==1.4.0
+2026-11-30T05:42:51.6564704Z distlib==0.4.4
+2026-11-30T05:42:51.6564990Z distro==1.9.0
+2026-11-30T05:42:51.6565296Z distro-info==1.15+ubuntu0.1
+2026-11-30T05:42:51.6565669Z filelock==4.3.0
+2026-11-30T05:42:51.6565968Z httplib2==0.22.0
+2026-11-30T05:42:51.6566478Z hyperlink==21.0.0
+2026-11-30T05:42:51.6566785Z identify==2.6.20
+2026-11-30T05:42:51.6567075Z idna==3.11
+2026-11-30T05:42:51.6567362Z incremental==24.7.2
+2026-11-30T05:42:51.6567660Z inflect==7.5.0
+2026-11-30T05:42:51.6567952Z jaraco.context==6.0.1
+2026-11-30T05:42:51.6568271Z jaraco.functools==4.1.0
+2026-11-30T05:42:51.6568581Z jaraco.text==4.0.0
+2026-11-30T05:42:51.6568866Z Jinja2==3.1.6
+2026-11-30T05:42:51.6569132Z jmespath==1.0.1
+2026-11-30T05:42:51.6569412Z jsonpatch==1.32
+2026-11-30T05:42:51.6569697Z jsonpointer==2.4
+2026-11-30T05:42:51.6569982Z jsonschema==4.19.2
+2026-11-30T05:42:51.6570566Z jsonschema-specifications==2023.12.1
+2026-11-30T05:42:51.6570984Z launchpadlib==2.1.0
+2026-11-30T05:42:51.6571303Z lazr.restfulclient==0.14.6
+2026-11-30T05:42:51.6571657Z lazr.uri==1.0.6
+2026-11-30T05:42:51.6571948Z libpass==1.9.3
+2026-11-30T05:42:51.6572267Z linkify-it-py==2.0.3
+2026-11-30T05:42:51.6572593Z markdown-it-py==3.0.0
+2026-11-30T05:42:51.6572903Z MarkupSafe==3.0.3
+2026-11-30T05:42:51.6573206Z mdurl==0.1.2
+2026-11-30T05:42:51.6573513Z more-itertools==10.8.0
+2026-11-30T05:42:51.6573835Z netaddr==1.3.0
+2026-11-30T05:42:51.6574143Z netifaces==0.11.0
+2026-11-30T05:42:51.6574440Z nodeenv==1.12.0
+2026-11-30T05:42:51.6574743Z oauthlib==3.3.1
+2026-11-30T05:42:51.6575038Z packaging==26.4
+2026-11-30T05:42:51.6575328Z pexpect==4.9.0
+2026-11-30T05:42:51.6575617Z pipx==1.17.10
+2026-11-30T05:42:51.6575906Z platformdirs==4.14.8
+2026-11-30T05:42:51.6576373Z pre_commit==4.7.0
+2026-11-30T05:42:51.6576677Z protobuf==4.21.12
+2026-11-30T05:42:51.6576983Z ptyprocess==0.7.0
+2026-11-30T05:42:51.6577286Z pyasn1==0.6.3
+2026-11-30T05:42:51.6577592Z pyasn1_modules==0.4.1
+2026-11-30T05:42:51.6577913Z pycriu==4.2
+2026-11-30T05:42:51.6578196Z Pygments==2.19.2
+2026-11-30T05:42:51.6578555Z PyGObject==3.56.2
+2026-11-30T05:42:51.6578852Z PyHamcrest==2.1.0
+2026-11-30T05:42:51.6579147Z PyJWT==2.10.1
+2026-11-30T05:42:51.6579445Z pyOpenSSL==25.3.0
+2026-11-30T05:42:51.6579765Z pyparsing==3.3.2
+2026-11-30T05:42:51.6580074Z pyserial==3.5
+2026-11-30T05:42:51.6580390Z python-apt==3.1.0+ubuntu1.1
+2026-11-30T05:42:51.6580758Z python-dateutil==2.9.0
+2026-11-30T05:42:51.6581125Z python-debian==1.0.1+ubuntu2
+2026-11-30T05:42:51.6581486Z python-discovery==1.9.8
+2026-11-30T05:42:51.6581831Z python-magic==0.4.27
+2026-11-30T05:42:51.6582138Z PyYAML==6.0.3
+2026-11-30T05:42:51.6582437Z referencing==0.36.2
+2026-11-30T05:42:51.6582738Z requests==2.32.5
+2026-11-30T05:42:51.6583021Z rich==13.9.4
+2026-11-30T05:42:51.6583295Z rpds-py==0.27.1
+2026-11-30T05:42:51.6583584Z s3transfer==0.14.0
+2026-11-30T05:42:51.6583903Z service-identity==24.2.0
+2026-11-30T05:42:51.6584270Z setuptools==78.1.1
+2026-11-30T05:42:51.6584582Z six==1.17.0
+2026-11-30T05:42:51.6584866Z sos==4.11.2
+2026-11-30T05:42:51.6585162Z ssh-import-id==5.11
+2026-11-30T05:42:51.6585483Z systemd-python==235
+2026-11-30T05:42:51.6585813Z Twisted==25.5.0
+2026-11-30T05:42:51.6586115Z typeguard==4.4.4
+2026-11-30T05:42:51.6586609Z typing_extensions==4.15.0
+2026-11-30T05:42:51.6586981Z ubuntu-pro-client==8001
+2026-11-30T05:42:51.6587341Z uc-micro-py==1.0.3
+2026-11-30T05:42:51.6587665Z ufw==0.36.2
+2026-11-30T05:42:51.6587960Z urllib3==2.6.3
+2026-11-30T05:42:51.6588479Z userpath==1.9.2
+2026-11-30T05:42:51.6588784Z virtualenv==21.15.14
+2026-11-30T05:42:51.6589088Z wadllib==2.0.0
+2026-11-30T05:42:51.6589411Z WALinuxAgent==2.15.0.1
+2026-11-30T05:42:51.6589733Z wheel==0.46.3
+2026-11-30T05:42:51.6590032Z zipp==3.23.0
+2026-11-30T05:42:51.6590336Z zope.interface==8.2
+2026-11-30T05:42:51.6590654Z zstandard==0.25.0
+2026-11-30T05:42:51.6874111Z ##[end-action id=__pre-commit_action.__run_2;outcome=success;conclusion=success;duration_ms=276]
+2026-11-30T05:42:51.6877541Z ##[start-action display=Run actions/cache@v4;id=__pre-commit_action.__actions_cache]
+2026-11-30T05:42:51.7543955Z ##[group]Run actions/cache@v4
+2026-11-30T05:42:51.7544283Z with:
+2026-11-30T05:42:51.7544521Z   path: ~/.cache/pre-commit
+2026-11-30T05:42:51.7545001Z   key: pre-commit-3||3171362576e93860e67462af78aededac427136a4f3343672f85aa15d5173284
+2026-11-30T05:42:51.7545544Z   enableCrossOsArchive: false
+2026-11-30T05:42:51.7545854Z   fail-on-cache-miss: false
+2026-11-30T05:42:51.7546152Z   lookup-only: false
+2026-11-30T05:42:51.7546679Z   save-always: false
+2026-11-30T05:42:51.7546920Z env:
+2026-11-30T05:42:51.7547136Z   COLUMNS: 150
+2026-11-30T05:42:51.7547365Z   UV_FROZEN: true
+2026-11-30T05:42:51.7547596Z   FORCE_COLOR: 1
+2026-11-30T05:42:51.7547934Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:51.7548339Z   UV_PYTHON: 3.14
+2026-11-30T05:42:51.7548634Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:51.7549237Z   SKIP: no-commit-to-branch
+2026-11-30T05:42:51.7549518Z   UV_NO_PROGRESS: 1
+2026-11-30T05:42:51.7549757Z ##[endgroup]
+2026-11-30T05:42:51.8659874Z (node:4155) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T05:42:51.8661075Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T05:42:51.9274201Z Cache hit for: pre-commit-3||3171362576e93860e67462af78aededac427136a4f3343672f85aa15d5173284
+2026-11-30T05:42:51.9403743Z (node:4155) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T05:42:52.1836410Z Received 26628705 of 26628705 (100.0%), 116.5 MBs/sec
+2026-11-30T05:42:52.1837540Z Cache Size: ~25 MB (26628705 B)
+2026-11-30T05:42:52.1866361Z [command]/usr/bin/tar -xf /home/runner/work/_temp/61ac1ba6-c513-4495-a8e0-d409d5a5d59b/cache.tzst -P -C /home/runner/work/pydantic/pydantic --use-compress-program unzstd
+2026-11-30T05:42:52.5371322Z Cache restored successfully
+2026-11-30T05:42:52.5577235Z Cache restored from key: pre-commit-3||3171362576e93860e67462af78aededac427136a4f3343672f85aa15d5173284
+2026-11-30T05:42:52.5729175Z ##[end-action id=__pre-commit_action.__actions_cache;outcome=success;conclusion=success;duration_ms=885]
+2026-11-30T05:42:52.5750380Z ##[start-action display=Run pre-commit run --show-diff-on-failure --color=always --all-files --verbose;id=__pre-commit_action.__run_3]
+2026-11-30T05:42:52.5771157Z ##[group]Run pre-commit run --show-diff-on-failure --color=always --all-files --verbose
+2026-11-30T05:42:52.5771813Z [36;1mpre-commit run --show-diff-on-failure --color=always --all-files --verbose[0m
+2026-11-30T05:42:52.5804811Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T05:42:52.5805210Z env:
+2026-11-30T05:42:52.5805416Z   COLUMNS: 150
+2026-11-30T05:42:52.5805647Z   UV_FROZEN: true
+2026-11-30T05:42:52.5805886Z   FORCE_COLOR: 1
+2026-11-30T05:42:52.5806349Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T05:42:52.5806740Z   UV_PYTHON: 3.14
+2026-11-30T05:42:52.5807023Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T05:42:52.5807404Z   SKIP: no-commit-to-branch
+2026-11-30T05:42:52.5807696Z   UV_NO_PROGRESS: 1
+2026-11-30T05:42:52.5807955Z ##[endgroup]
+2026-11-30T05:42:52.7878828Z [INFO][m Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+2026-11-30T05:42:52.7880264Z [INFO][m Once installed this environment will be reused.
+2026-11-30T05:42:52.7880930Z [INFO][m This may take a few minutes...
+2026-11-30T05:42:55.8196438Z [INFO][m Installing environment for https://github.com/codespell-project/codespell.
+2026-11-30T05:42:55.8197175Z [INFO][m Once installed this environment will be reused.
+2026-11-30T05:42:55.8197579Z [INFO][m This may take a few minutes...
+2026-11-30T05:42:58.7510858Z [INFO][m Installing environment for https://github.com/zizmorcore/zizmor-pre-commit.
+2026-11-30T05:42:58.7511518Z [INFO][m Once installed this environment will be reused.
+2026-11-30T05:42:58.7511924Z [INFO][m This may take a few minutes...
+2026-11-30T05:43:02.2101089Z don't commit to branch..................................................[43;30mSkipped[m
+2026-11-30T05:43:02.2102020Z [2m- hook id: no-commit-to-branch[m
+2026-11-30T05:43:02.4780072Z check yaml...............................................................[42mPassed[m
+2026-11-30T05:43:02.4780624Z [2m- hook id: check-yaml[m
+2026-11-30T05:43:02.4780991Z [2m- duration: 0.19s[m
+2026-11-30T05:43:02.6762092Z check toml...............................................................[42mPassed[m
+2026-11-30T05:43:02.6762878Z [2m- hook id: check-toml[m
+2026-11-30T05:43:02.6763324Z [2m- duration: 0.12s[m
+2026-11-30T05:43:02.8435014Z fix end of files.........................................................[42mPassed[m
+2026-11-30T05:43:02.8435722Z [2m- hook id: end-of-file-fixer[m
+2026-11-30T05:43:02.8436602Z [2m- duration: 0.09s[m
+2026-11-30T05:43:03.0470467Z trim trailing whitespace.................................................[42mPassed[m
+2026-11-30T05:43:03.0472009Z [2m- hook id: trailing-whitespace[m
+2026-11-30T05:43:03.0472990Z [2m- duration: 0.13s[m
+2026-11-30T05:43:03.6860133Z codespell................................................................[42mPassed[m
+2026-11-30T05:43:03.6861087Z [2m- hook id: codespell[m
+2026-11-30T05:43:03.6861584Z [2m- duration: 0.56s[m
+2026-11-30T05:43:05.8899777Z markdownlint-cli2........................................................[42mPassed[m
+2026-11-30T05:43:05.8900753Z [2m- hook id: markdownlint-cli2[m
+2026-11-30T05:43:05.8914358Z [2m- duration: 2.13s[m
+2026-11-30T05:43:05.8914710Z 
+2026-11-30T05:43:05.8914940Z markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
+2026-11-30T05:43:05.8919946Z Finding: docs/concepts/models.md docs/enterprise-support.md docs/examples/files.md docs/internals/architecture.md release/README.md docs/api/errors.md docs/integrations/logfire.md docs/api/pydantic_extra_types_routing_numbers.md docs/integrations/pyrefly.md docs/examples/queues.md docs/help_with_pydantic.md docs/api/fields.md tests/benchmarks/json_documents/data/README.md docs/concepts/types.md docs/version-policy.md tests/mypy/README.md docs/integrations/datamodel_code_generator.md pydantic-core/README.md docs/install.md docs/concepts/alias.md docs/concepts/type_adapter.md docs/concepts/performance.md docs/api/pydantic_core.md docs/concepts/strict_mode.md tests/benchmarks/corpus/anthropic/README.md docs/api/dataclasses.md docs/integrations/hypothesis.md .hyperlint/style_guide_test.md
+2026-11-30T05:43:05.8923713Z Linting: 28 file(s)
+2026-11-30T05:43:05.8924022Z Summary: 0 error(s)
+2026-11-30T05:43:05.8924432Z markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
+2026-11-30T05:43:05.8929890Z Finding: docs/api/standard_library_types.md docs/api/pydantic_extra_types_payment.md docs/integrations/pycharm.md docs/api/pydantic_extra_types_color.md docs/api/networks.md docs/errors/troubleshooting.md tests/typechecking/README.md docs/integrations/llms.md docs/pydantic_people.md docs/api/root_model.md docs/api/experimental.md docs/concepts/experimental.md docs/api/pydantic_extra_types_country.md docs/examples/pydantic_ai.md docs/api/json_schema.md docs/examples/cyclic_references.md docs/concepts/serialization.md docs/integrations/visual_studio_code.md docs/api/pydantic_extra_types_coordinate.md pydantic-core/wasm-preview/README.md docs/integrations/linting.md .github/PULL_REQUEST_TEMPLATE.md docs/concepts/unions.md tests/benchmarks/corpus/google-genai/README.md docs/integrations/mypy.md docs/api/pydantic_settings.md docs/api/pydantic_extra_types_ulid.md docs/errors/validation_errors.md
+2026-11-30T05:43:05.8935300Z Linting: 28 file(s)
+2026-11-30T05:43:05.8935538Z Summary: 0 error(s)
+2026-11-30T05:43:05.8935803Z markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
+2026-11-30T05:43:05.8940281Z Finding: docs/api/pydantic_extra_types_semantic_version.md tests/benchmarks/corpus/mcp/README.md docs/api/functional_serializers.md docs/errors/usage_errors.md docs/examples/requests.md AGENTS.md docs/integrations/devtools.md docs/concepts/conversion_table.md docs/concepts/fields.md docs/api/annotated_handlers.md docs/api/pydantic_extra_types_mac_address.md .agents/skills/pydantic/SKILL.md docs/api/pydantic_core_schema.md docs/contributing.md docs/api/pydantic_extra_types_currency_code.md docs/errors/errors.md docs/api/pydantic_extra_types_language_code.md SECURITY.md .github/backport/AGENT.md docs/examples/dynamic_models.md docs/api/pydantic_extra_types_timezone_name.md README.md docs/why.md HISTORY.md docs/concepts/config.md docs/api/pydantic_extra_types_phone_numbers.md tests/benchmarks/corpus/README.md docs/concepts/forward_annotations.md
+2026-11-30T05:43:05.8945693Z Linting: 28 file(s)
+2026-11-30T05:43:05.8946104Z Summary: 0 error(s)
+2026-11-30T05:43:05.8946854Z markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
+2026-11-30T05:43:05.8952390Z Finding: docs/api/types.md docs/migration.md docs/concepts/dataclasses.md docs/api/aliases.md docs/api/version.md docs/concepts/json.md docs/api/pydantic_extra_types_script_code.md docs/internals/resolving_annotations.md tests/benchmarks/corpus/openai/README.md docs/concepts/pydantic_settings.md docs/api/base_model.md docs/api/config.md docs/integrations/rich.md docs/concepts/json_schema.md docs/integrations/aws_lambda.md docs/api/functional_validators.md docs/examples/custom_validators.md docs/api/pydantic_extra_types_pendulum_dt.md docs/concepts/validators.md docs/integrations/documentation.md docs/api/validate_call.md docs/api/type_adapter.md docs/api/pydantic_extra_types_isbn.md docs/index.md docs/concepts/validation_decorator.md docs/examples/orms.md
+2026-11-30T05:43:05.8959414Z Linting: 26 file(s)
+2026-11-30T05:43:05.8959870Z Summary: 0 error(s)
+2026-11-30T05:43:05.8960119Z 
+2026-11-30T05:43:05.9907754Z yamlfmt..................................................................[42mPassed[m
+2026-11-30T05:43:05.9908453Z [2m- hook id: yamlfmt[m
+2026-11-30T05:43:05.9908789Z [2m- duration: 0.02s[m
+2026-11-30T05:43:06.1858188Z zizmor...................................................................[42mPassed[m
+2026-11-30T05:43:06.1859017Z [2m- hook id: zizmor[m
+2026-11-30T05:43:06.1859492Z [2m- duration: 0.11s[m
+2026-11-30T05:43:06.1859755Z 
+2026-11-30T05:43:06.1859973Z 🌈 zizmor v1.23.1
+2026-11-30T05:43:06.1860963Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/actions/core-build-pgo-wheel/action.yml
+2026-11-30T05:43:06.1862408Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/actions/people/action.yml
+2026-11-30T05:43:06.1863613Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/dependabot.yml
+2026-11-30T05:43:06.1864814Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/backport.yml
+2026-11-30T05:43:06.1866032Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/ci.yml
+2026-11-30T05:43:06.1867435Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/codspeed.yml
+2026-11-30T05:43:06.1868668Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/coverage.yml
+2026-11-30T05:43:06.1869951Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/docs-navigation.yml
+2026-11-30T05:43:06.1871346Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/enforce-issue-assignment.yml
+2026-11-30T05:43:06.1873479Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/integration.yml
+2026-11-30T05:43:06.1874730Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/third-party.yml
+2026-11-30T05:43:06.1876070Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/update-pydantic-people.yml
+2026-11-30T05:43:06.1877625Z [32m INFO[0m [1maudit[0m[2m:[0m [2mzizmor[0m[2m:[0m 🌈 completed .github/workflows/upload-previews.yml
+2026-11-30T05:43:06.1878921Z [32mNo findings to report. Good job![39m ([1m[93m28[39m ignored, [93m84[39m suppressed[0m)
+2026-11-30T05:43:06.1879576Z 
+2026-11-30T05:43:06.5297477Z Lint.....................................................................[42mPassed[m
+2026-11-30T05:43:06.5298452Z [2m- hook id: lint[m
+2026-11-30T05:43:06.5298939Z [2m- duration: 0.27s[m
+2026-11-30T05:43:06.5299261Z 
+2026-11-30T05:43:06.5299472Z uv 0.13.10 (x86_64-unknown-linux-gnu)
+2026-11-30T05:43:06.5300517Z uv run ruff check pydantic tests docs/plugins release pydantic-core/python pydantic-core/tests pydantic-core/wasm-preview/run_tests.py
+2026-11-30T05:43:06.5301590Z [1;32mAll checks passed![0m
+2026-11-30T05:43:06.5302623Z uv run ruff format --check pydantic tests docs/plugins release pydantic-core/python pydantic-core/tests pydantic-core/wasm-preview/run_tests.py
+2026-11-30T05:43:06.5304067Z 364 files already formatted
+2026-11-30T05:43:06.5304327Z 
+2026-11-30T05:43:24.7430379Z Lint Rust................................................................[41mFailed[m
+2026-11-30T05:43:24.7431768Z [2m- hook id: lint rust[m
+2026-11-30T05:43:24.7432599Z [2m- duration: 18.14s[m
+2026-11-30T05:43:24.7433375Z [2m- exit code: 2[m
+2026-11-30T05:43:24.7433788Z 
+2026-11-30T05:43:24.7434165Z /usr/bin/make -C pydantic-core lint-rust
+2026-11-30T05:43:24.7435503Z make[1]: Entering directory '/home/runner/work/pydantic/pydantic/pydantic-core'
+2026-11-30T05:43:24.7437070Z cargo fmt --version
+2026-11-30T05:43:24.7437814Z rustfmt 1.11.0-stable (0ef1bc3860 2026-11-09)
+2026-11-30T05:43:24.7438746Z cargo fmt --all -- --check
+2026-11-30T05:43:24.7439508Z cargo clippy --version
+2026-11-30T05:43:24.7440239Z clippy 0.1.100 (0ef1bc3860 2026-11-09)
+2026-11-30T05:43:24.7441130Z cargo clippy --tests -- -D warnings
+2026-11-30T05:43:24.7442235Z [1m[92m    Checking[0m stable_deref_trait v1.2.0
+2026-11-30T05:43:24.7443115Z [1m[92m    Checking[0m litemap v0.7.3
+2026-11-30T05:43:24.7443748Z [1m[92m    Checking[0m zerofrom v0.1.4
+2026-11-30T05:43:24.7444392Z [1m[92m    Checking[0m writeable v0.5.5
+2026-11-30T05:43:24.7445046Z [1m[92m   Compiling[0m pyo3-ffi v0.30.1
+2026-11-30T05:43:24.7445670Z [1m[92m    Checking[0m yoke v0.7.4
+2026-11-30T05:43:24.7446523Z [1m[92m    Checking[0m icu_locid_transform_data v1.5.0
+2026-11-30T05:43:24.7447257Z [1m[92m    Checking[0m smallvec v1.16.2
+2026-11-30T05:43:24.7447876Z [1m[92m    Checking[0m libc v0.2.185
+2026-11-30T05:43:24.7448495Z [1m[92m   Compiling[0m pyo3 v0.30.1
+2026-11-30T05:43:24.7449118Z [1m[92m    Checking[0m zerovec v0.10.4
+2026-11-30T05:43:24.7449811Z [1m[92m    Checking[0m icu_properties_data v1.5.0
+2026-11-30T05:43:24.7450522Z [1m[92m    Checking[0m num-traits v0.2.19
+2026-11-30T05:43:24.7451175Z [1m[92m    Checking[0m utf16_iter v1.0.5
+2026-11-30T05:43:24.7451871Z [1m[92m    Checking[0m icu_normalizer_data v1.5.0
+2026-11-30T05:43:24.7452567Z [1m[92m    Checking[0m utf8_iter v1.0.4
+2026-11-30T05:43:24.7453126Z [1m[92m    Checking[0m write16 v1.0.0
+2026-11-30T05:43:24.7453684Z [1m[92m    Checking[0m memchr v2.7.4
+2026-11-30T05:43:24.7454257Z [1m[92m    Checking[0m lexical-util v1.0.7
+2026-11-30T05:43:24.7454857Z [1m[92m    Checking[0m num-integer v0.1.46
+2026-11-30T05:43:24.7455438Z [1m[92m    Checking[0m tinystr v0.7.6
+2026-11-30T05:43:24.7456028Z [1m[92m    Checking[0m icu_collections v1.5.0
+2026-11-30T05:43:24.7456775Z [1m[92m    Checking[0m tap v1.0.1
+2026-11-30T05:43:24.7457757Z [1m[92m    Checking[0m icu_locid v1.5.0
+2026-11-30T05:43:24.7458330Z [1m[92m    Checking[0m once_cell v1.21.3
+2026-11-30T05:43:24.7458903Z [1m[92m    Checking[0m foldhash v0.2.0
+2026-11-30T05:43:24.7459448Z [1m[92m    Checking[0m cfg-if v1.0.0
+2026-11-30T05:43:24.7460001Z [1m[92m    Checking[0m hashbrown v0.17.1
+2026-11-30T05:43:24.7460576Z [1m[92m    Checking[0m getrandom v0.3.3
+2026-11-30T05:43:24.7461131Z [1m[92m    Checking[0m wyz v0.5.1
+2026-11-30T05:43:24.7461753Z [1m[92m    Checking[0m lexical-parse-integer v1.0.6
+2026-11-30T05:43:24.7462406Z [1m[92m    Checking[0m icu_provider v1.5.0
+2026-11-30T05:43:24.7462986Z [1m[92m    Checking[0m zerocopy v0.8.25
+2026-11-30T05:43:24.7463619Z [1m[92m    Checking[0m lexical-parse-float v1.0.6
+2026-11-30T05:43:24.7464288Z [1m[92m    Checking[0m icu_locid_transform v1.5.0
+2026-11-30T05:43:24.7464914Z [1m[92m    Checking[0m num-bigint v0.4.6
+2026-11-30T05:43:24.7465515Z [1m[92m    Checking[0m icu_properties v1.5.1
+2026-11-30T05:43:24.7466115Z [1m[92m    Checking[0m radium v0.7.0
+2026-11-30T05:43:24.7466845Z [1m[92m    Checking[0m serde_core v1.0.229
+2026-11-30T05:43:24.7467455Z [1m[92m    Checking[0m aho-corasick v1.1.3
+2026-11-30T05:43:24.7468063Z [1m[92m    Checking[0m regex-syntax v0.8.11
+2026-11-30T05:43:24.7468710Z [1m[92m    Checking[0m percent-encoding v2.3.2
+2026-11-30T05:43:24.7469308Z [1m[92m    Checking[0m funty v2.0.0
+2026-11-30T05:43:24.7470081Z [1m[92m    Checking[0m bitvec v1.0.1
+2026-11-30T05:43:24.7470670Z [1m[92m    Checking[0m icu_normalizer v1.5.0
+2026-11-30T05:43:24.7471281Z [1m[92m    Checking[0m idna_adapter v1.2.0
+2026-11-30T05:43:24.7471933Z [1m[92m    Checking[0m idna v1.1.0
+2026-11-30T05:43:24.7472508Z [1m[92m    Checking[0m regex-automata v0.4.18
+2026-11-30T05:43:24.7473142Z [1m[92m    Checking[0m form_urlencoded v1.2.2
+2026-11-30T05:43:24.7473726Z [1m[92m   Compiling[0m jiter v0.19.0
+2026-11-30T05:43:24.7474264Z [1m[92m    Checking[0m strum v0.28.0
+2026-11-30T05:43:24.7474807Z [1m[92m    Checking[0m ahash v0.8.12
+2026-11-30T05:43:24.7475388Z [1m[92m    Checking[0m zmij v1.0.6
+2026-11-30T05:43:24.7476573Z [1m[92m   Compiling[0m pydantic-core v2.50.0 (/home/runner/work/pydantic/pydantic/pydantic-core)
+2026-11-30T05:43:24.7477485Z [1m[92m    Checking[0m arrayvec v0.7.8
+2026-11-30T05:43:24.7478075Z [1m[92m    Checking[0m equivalent v1.0.3
+2026-11-30T05:43:24.7478688Z [1m[92m    Checking[0m itoa v1.0.11
+2026-11-30T05:43:24.7479078Z [1m[92m    Checking[0m indexmap v2.14.2
+2026-11-30T05:43:24.7479435Z [1m[92m    Checking[0m serde_json v1.0.151
+2026-11-30T05:43:24.7479947Z [1m[92m    Checking[0m regex v1.13.1
+2026-11-30T05:43:24.7480541Z [1m[92m    Checking[0m speedate v0.18.0
+2026-11-30T05:43:24.7481185Z [1m[92m   Compiling[0m enum_dispatch v0.3.13
+2026-11-30T05:43:24.7481816Z [1m[92m    Checking[0m serde v1.0.229
+2026-11-30T05:43:24.7482374Z [1m[92m    Checking[0m url v2.5.8
+2026-11-30T05:43:24.7482705Z [1m[92m    Checking[0m lru v0.18.5
+2026-11-30T05:43:24.7482999Z [1m[92m    Checking[0m hex v0.4.3
+2026-11-30T05:43:24.7483303Z [1m[92m    Checking[0m base64 v0.23.1
+2026-11-30T05:43:24.7483608Z [1m[92m    Checking[0m uuid v1.23.4
+2026-11-30T05:43:24.7483937Z [1m[91merror[0m[1m: redundant closure[0m
+2026-11-30T05:43:24.7484373Z    [1m[94m--> [0msrc/serializers/type_serializers/counter.rs:160:55
+2026-11-30T05:43:24.7484750Z     [1m[94m|[0m
+2026-11-30T05:43:24.7485230Z [1m[94m160[0m [1m[94m|[0m                         keys.check(&json_key).map_err(|err| err.into_serde_err())?;
+2026-11-30T05:43:24.7487065Z     [1m[94m|[0m                                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mhelp: replace the closure with the method itself: `super::super::errors::DuplicateJsonKey::into_serde_err`[0m
+2026-11-30T05:43:24.7487856Z     [1m[94m|[0m
+2026-11-30T05:43:24.7488598Z     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_closure_for_method_calls
+2026-11-30T05:43:24.7489873Z     [1m[94m= [0m[1mnote[0m: `-D clippy::redundant-closure-for-method-calls` implied by `-D warnings`
+2026-11-30T05:43:24.7490682Z     [1m[94m= [0m[1mhelp[0m: to override `-D warnings` add `#[allow(clippy::redundant_closure_for_method_calls)]`
+2026-11-30T05:43:24.7491091Z 
+2026-11-30T05:43:24.7491254Z [1m[91merror[0m[1m: redundant closure[0m
+2026-11-30T05:43:24.7491697Z    [1m[94m--> [0msrc/serializers/type_serializers/dict.rs:145:55
+2026-11-30T05:43:24.7492063Z     [1m[94m|[0m
+2026-11-30T05:43:24.7492532Z [1m[94m145[0m [1m[94m|[0m                         keys.check(&json_key).map_err(|err| err.into_serde_err())?;
+2026-11-30T05:43:24.7493609Z     [1m[94m|[0m                                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mhelp: replace the closure with the method itself: `super::super::errors::DuplicateJsonKey::into_serde_err`[0m
+2026-11-30T05:43:24.7494332Z     [1m[94m|[0m
+2026-11-30T05:43:24.7495038Z     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_closure_for_method_calls
+2026-11-30T05:43:24.7495618Z 
+2026-11-30T05:43:24.7495773Z [1m[91merror[0m[1m: redundant closure[0m
+2026-11-30T05:43:24.7496409Z    [1m[94m--> [0msrc/serializers/type_serializers/frozendict.rs:148:55
+2026-11-30T05:43:24.7496971Z     [1m[94m|[0m
+2026-11-30T05:43:24.7497443Z [1m[94m148[0m [1m[94m|[0m                         keys.check(&json_key).map_err(|err| err.into_serde_err())?;
+2026-11-30T05:43:24.7498529Z     [1m[94m|[0m                                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mhelp: replace the closure with the method itself: `super::super::errors::DuplicateJsonKey::into_serde_err`[0m
+2026-11-30T05:43:24.7499242Z     [1m[94m|[0m
+2026-11-30T05:43:24.7499940Z     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_closure_for_method_calls
+2026-11-30T05:43:24.7500527Z 
+2026-11-30T05:43:24.7500675Z [1m[91merror[0m[1m: redundant closure[0m
+2026-11-30T05:43:24.7501118Z    [1m[94m--> [0msrc/serializers/type_serializers/ordered_dict.rs:156:55
+2026-11-30T05:43:24.7501503Z     [1m[94m|[0m
+2026-11-30T05:43:24.7501959Z [1m[94m156[0m [1m[94m|[0m                         keys.check(&json_key).map_err(|err| err.into_serde_err())?;
+2026-11-30T05:43:24.7503009Z     [1m[94m|[0m                                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mhelp: replace the closure with the method itself: `super::super::errors::DuplicateJsonKey::into_serde_err`[0m
+2026-11-30T05:43:24.7503715Z     [1m[94m|[0m
+2026-11-30T05:43:24.7504408Z     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_closure_for_method_calls
+2026-11-30T05:43:24.7504984Z 
+2026-11-30T05:43:24.7505298Z [1m[91merror[0m: could not compile `pydantic-core` (lib test) due to 4 previous errors
+2026-11-30T05:43:24.7505876Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-11-30T05:43:24.7506646Z [1m[91merror[0m: could not compile `pydantic-core` (lib) due to 4 previous errors
+2026-11-30T05:43:24.7507081Z make[1]: *** [Makefile:86: lint-rust] Error 101
+2026-11-30T05:43:24.7507521Z make[1]: Leaving directory '/home/runner/work/pydantic/pydantic/pydantic-core'
+2026-11-30T05:43:24.7507976Z make: *** [Makefile:46: lint-rust] Error 2
+2026-11-30T05:43:24.7508182Z 
+2026-11-30T05:43:39.1383552Z Typecheck................................................................[42mPassed[m
+2026-11-30T05:43:39.1384503Z [2m- hook id: typecheck[m
+2026-11-30T05:43:39.1385050Z [2m- duration: 14.32s[m
+2026-11-30T05:43:39.1385360Z 
+2026-11-30T05:43:39.1385789Z WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+2026-11-30T05:43:39.1387626Z Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+2026-11-30T05:43:39.1388284Z 
+2026-11-30T05:43:39.1388492Z 0 errors, 0 warnings, 0 informations
+2026-11-30T05:43:39.1388852Z 
+2026-11-30T05:43:39.5849420Z Check for invisible Unicode characters...................................[42mPassed[m
+2026-11-30T05:43:39.5850424Z [2m- hook id: invisible-unicode[m
+2026-11-30T05:43:39.5850979Z [2m- duration: 0.37s[m
+2026-11-30T05:43:39.6085119Z ##[error]Process completed with exit code 1.
+2026-11-30T05:43:39.6094370Z ##[end-action id=__pre-commit_action.__run_3;outcome=failure;conclusion=failure;duration_ms=47034]
+2026-11-30T05:43:39.6204678Z Post job cleanup.
+2026-11-30T05:43:39.6208638Z ##[start-action display=Run actions/cache@v4;id=__bdafe25f-01a4-4c53-bb08-03b0ef760c5a.__actions_cache]
+2026-11-30T05:43:39.6211863Z ##[end-action id=__bdafe25f-01a4-4c53-bb08-03b0ef760c5a.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T05:43:39.6284913Z Post job cleanup.
+2026-11-30T05:43:39.7161439Z [command]/usr/bin/git version
+2026-11-30T05:43:39.7203896Z git version 2.56.1
+2026-11-30T05:43:39.7245624Z Temporarily overriding HOME='/home/runner/work/_temp/339cb3f6-3bf2-4809-b9a2-be5af39fd4b9' before making global git config changes
+2026-11-30T05:43:39.7247365Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T05:43:39.7251466Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pydantic/pydantic
+2026-11-30T05:43:39.7285281Z Removing SSH command configuration
+2026-11-30T05:43:39.7291199Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T05:43:39.7327535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T05:43:39.7607278Z Removing HTTP extra header
+2026-11-30T05:43:39.7613094Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T05:43:39.7651559Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T05:43:39.7925681Z Removing includeIf entries pointing to credentials config files
+2026-11-30T05:43:39.7931893Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T05:43:39.7966009Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T05:43:39.8445480Z Cleaning up orphan processes
+2026-11-30T05:43:39.8817032Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

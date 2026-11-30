@@ -1,0 +1,20 @@
+# Example for a TARGET repo (one you want CI Doctor to watch).
+# Copy into that repo as .github/workflows/ci-doctor.yml and set the workflow name below.
+name: CI Doctor
+on:
+  workflow_run:
+    workflows: ["CI"]          # name of the repo's main CI workflow
+    types: [completed]
+
+jobs:
+  notify:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell CI Doctor
+        run: |
+          curl -sS -X POST "$CI_DOCTOR_URL/webhook" \
+            -H "Content-Type: application/json" \
+            -d '{"repo":"${{ github.repository }}","run_id":${{ github.event.workflow_run.id }}}'
+        env:
+          CI_DOCTOR_URL: ${{ secrets.CI_DOCTOR_URL }}

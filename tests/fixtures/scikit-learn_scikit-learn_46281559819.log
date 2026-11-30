@@ -1,0 +1,555 @@
+﻿2026-11-29T16:00:40.4024417Z Current runner version: '2.338.2'
+2026-11-29T16:00:40.4046242Z ##[group]Runner Image Provisioner
+2026-11-29T16:00:40.4047065Z Hosted Compute Agent
+2026-11-29T16:00:40.4047655Z Version: 20261111.635
+2026-11-29T16:00:40.4048204Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T16:00:40.4048856Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T16:00:40.4049550Z Worker ID: {e1e4fe30-b6d0-46da-9f30-dbaa3202ace9}
+2026-11-29T16:00:40.4050214Z Region: centralus
+2026-11-29T16:00:40.4050711Z Cloud: Azure
+2026-11-29T16:00:40.4051210Z ##[endgroup]
+2026-11-29T16:00:40.4052312Z ##[group]Operating System
+2026-11-29T16:00:40.4052909Z Ubuntu
+2026-11-29T16:00:40.4053315Z 26.04.1
+2026-11-29T16:00:40.4053620Z LTS
+2026-11-29T16:00:40.4053988Z ##[endgroup]
+2026-11-29T16:00:40.4054334Z ##[group]Runner Image
+2026-11-29T16:00:40.4054760Z Image: ubuntu-26.04
+2026-11-29T16:00:40.4055327Z Version: 20261122.9.1
+2026-11-29T16:00:40.4056139Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T16:00:40.4057049Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T16:00:40.4057758Z ##[endgroup]
+2026-11-29T16:00:40.4058445Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T16:00:40.4060011Z Contents: read
+2026-11-29T16:00:40.4060372Z Metadata: read
+2026-11-29T16:00:40.4060705Z ##[endgroup]
+2026-11-29T16:00:40.4062092Z Secret source: None
+2026-11-29T16:00:40.4062644Z Cache mode: write
+2026-11-29T16:00:40.4063331Z Using locked action versions from the workflow's lockfile
+2026-11-29T16:00:40.4063817Z Prepare workflow directory
+2026-11-29T16:00:40.4989237Z Prepare all required actions
+2026-11-29T16:00:40.5036200Z Getting action download info
+2026-11-29T16:00:40.7978234Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T16:00:40.8727307Z Download action repository 'scientific-python/action-towncrier-changelog@v2.0.0' (SHA:f9c7df9a9f8b55cb0c12d94d14b281e9bcd101c0)
+2026-11-29T16:00:41.1872470Z Complete job name: A reviewer will let you know if it is required or can be bypassed
+2026-11-29T16:00:41.2523765Z ##[group]Build container for action use: '/home/runner/work/_actions/scientific-python/action-towncrier-changelog/v2.0.0/Dockerfile'.
+2026-11-29T16:00:41.2699912Z ##[command]/usr/bin/docker build -t 9f19d7:66aa01f51f5c4d1089a68379160a188b -f "/home/runner/work/_actions/scientific-python/action-towncrier-changelog/v2.0.0/Dockerfile" "/home/runner/work/_actions/scientific-python/action-towncrier-changelog/v2.0.0"
+2026-11-29T16:00:41.9299898Z #0 building with "default" instance using docker driver
+2026-11-29T16:00:41.9300390Z 
+2026-11-29T16:00:41.9300557Z #1 [internal] load build definition from Dockerfile
+2026-11-29T16:00:41.9300960Z #1 transferring dockerfile: 567B 0.0s done
+2026-11-29T16:00:41.9301307Z #1 DONE 0.0s
+2026-11-29T16:00:41.9301452Z 
+2026-11-29T16:00:41.9301666Z #2 [internal] load metadata for docker.io/library/python:3.13.9-slim
+2026-11-29T16:00:42.0933380Z #2 ...
+2026-11-29T16:00:42.0933893Z 
+2026-11-29T16:00:42.0934196Z #3 [auth] library/python:pull token for registry-1.docker.io
+2026-11-29T16:00:42.0934612Z #3 DONE 0.0s
+2026-11-29T16:00:42.2425508Z 
+2026-11-29T16:00:42.2427899Z #2 [internal] load metadata for docker.io/library/python:3.13.9-slim
+2026-11-29T16:00:42.4712562Z #2 DONE 0.7s
+2026-11-29T16:00:42.6686167Z 
+2026-11-29T16:00:42.6687229Z #4 [internal] load .dockerignore
+2026-11-29T16:00:42.6687641Z #4 transferring context: 2B done
+2026-11-29T16:00:42.6688153Z #4 DONE 0.0s
+2026-11-29T16:00:42.6688452Z 
+2026-11-29T16:00:42.6688605Z #5 [internal] load build context
+2026-11-29T16:00:42.6688889Z #5 transferring context: 9.53kB done
+2026-11-29T16:00:42.6689168Z #5 DONE 0.0s
+2026-11-29T16:00:42.6689278Z 
+2026-11-29T16:00:42.6689522Z #6 [1/4] FROM docker.io/library/python:3.13.9-slim@sha256:326df678c20c78d465db501563f3492d17c42a4afe33a1f2bf5406a1d56b0e86
+2026-11-29T16:00:42.6689998Z #6 resolve docker.io/library/python:3.13.9-slim@sha256:326df678c20c78d465db501563f3492d17c42a4afe33a1f2bf5406a1d56b0e86 0.0s done
+2026-11-29T16:00:42.6690792Z #6 sha256:253f8a2a30398d4727214fdc156b961bd25a97292de7c70fbfb7e77d72765438 251B / 251B 0.0s done
+2026-11-29T16:00:42.6691369Z #6 sha256:ff144b626b583c65b39cb27234788d3e935a1fe7c2b4e2aa294a131a6cabc109 1.05MB / 11.73MB 0.2s
+2026-11-29T16:00:42.7722590Z #6 sha256:e1c27c1ad6818bd18e470be14362744b21707a85a30252589428196d8057992f 1.29MB / 1.29MB 0.3s done
+2026-11-29T16:00:42.7723444Z #6 sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db 0B / 29.78MB 0.2s
+2026-11-29T16:00:42.9736504Z #6 sha256:ff144b626b583c65b39cb27234788d3e935a1fe7c2b4e2aa294a131a6cabc109 11.73MB / 11.73MB 0.3s done
+2026-11-29T16:00:42.9737068Z #6 sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db 15.73MB / 29.78MB 0.3s
+2026-11-29T16:00:42.9737453Z #6 sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db 29.78MB / 29.78MB 0.5s
+2026-11-29T16:00:43.1546596Z #6 sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db 29.78MB / 29.78MB 0.5s done
+2026-11-29T16:00:43.1547479Z #6 extracting sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db
+2026-11-29T16:00:43.4551791Z #6 extracting sha256:0e4bc2bd6656e6e004e3c749af70e5650bac2258243eb0949dea51cb8b7863db 0.5s done
+2026-11-29T16:00:43.4552291Z #6 DONE 1.0s
+2026-11-29T16:00:43.6509061Z 
+2026-11-29T16:00:43.6509884Z #6 [1/4] FROM docker.io/library/python:3.13.9-slim@sha256:326df678c20c78d465db501563f3492d17c42a4afe33a1f2bf5406a1d56b0e86
+2026-11-29T16:00:43.6510938Z #6 extracting sha256:e1c27c1ad6818bd18e470be14362744b21707a85a30252589428196d8057992f 0.0s done
+2026-11-29T16:00:43.6511631Z #6 extracting sha256:ff144b626b583c65b39cb27234788d3e935a1fe7c2b4e2aa294a131a6cabc109
+2026-11-29T16:00:43.7069709Z #6 extracting sha256:ff144b626b583c65b39cb27234788d3e935a1fe7c2b4e2aa294a131a6cabc109 0.2s done
+2026-11-29T16:00:43.7070522Z #6 DONE 1.2s
+2026-11-29T16:00:43.8636856Z 
+2026-11-29T16:00:43.8637943Z #6 [1/4] FROM docker.io/library/python:3.13.9-slim@sha256:326df678c20c78d465db501563f3492d17c42a4afe33a1f2bf5406a1d56b0e86
+2026-11-29T16:00:43.8639594Z #6 extracting sha256:253f8a2a30398d4727214fdc156b961bd25a97292de7c70fbfb7e77d72765438 done
+2026-11-29T16:00:43.8640195Z #6 DONE 1.2s
+2026-11-29T16:00:43.8640410Z 
+2026-11-29T16:00:43.8640664Z #7 [2/4] RUN python -m pip install --upgrade pip PyGithub towncrier
+2026-11-29T16:00:44.6584078Z #7 0.945 Requirement already satisfied: pip in /usr/local/lib/python3.13/site-packages (25.2)
+2026-11-29T16:00:44.7716595Z #7 1.020 Collecting pip
+2026-11-29T16:00:44.7717106Z #7 1.058   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-11-29T16:00:44.8920874Z #7 1.081 Collecting PyGithub
+2026-11-29T16:00:44.8921314Z #7 1.091   Downloading pygithub-2.10.0-py3-none-any.whl.metadata (3.9 kB)
+2026-11-29T16:00:44.8921949Z #7 1.109 Collecting towncrier
+2026-11-29T16:00:44.8922480Z #7 1.121   Downloading towncrier-26.9.0-py3-none-any.whl.metadata (4.3 kB)
+2026-11-29T16:00:44.8922991Z #7 1.143 Collecting pynacl>=1.4.0 (from PyGithub)
+2026-11-29T16:00:44.8923614Z #7 1.154   Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+2026-11-29T16:00:44.8924031Z #7 1.179 Collecting requests>=2.14.0 (from PyGithub)
+2026-11-29T16:00:44.9928158Z #7 1.189   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-29T16:00:44.9928989Z #7 1.208 Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub)
+2026-11-29T16:00:44.9929475Z #7 1.218   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-11-29T16:00:44.9930086Z #7 1.237 Collecting typing-extensions>=4.5.0 (from PyGithub)
+2026-11-29T16:00:44.9930603Z #7 1.247   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-29T16:00:44.9931051Z #7 1.270 Collecting urllib3>=1.26.0 (from PyGithub)
+2026-11-29T16:00:44.9931399Z #7 1.280   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-29T16:00:45.1856951Z #7 1.301 Collecting click (from towncrier)
+2026-11-29T16:00:45.1857395Z #7 1.311   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T16:00:45.1858242Z #7 1.328 Collecting jinja2 (from towncrier)
+2026-11-29T16:00:45.1858605Z #7 1.338   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-29T16:00:45.2884114Z #7 1.472 Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub)
+2026-11-29T16:00:45.2884750Z #7 1.483   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+2026-11-29T16:00:45.2885842Z #7 1.548 Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.4.0->PyGithub)
+2026-11-29T16:00:45.2886590Z #7 1.559   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-29T16:00:45.2887374Z #7 1.575 Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.4.0->PyGithub)
+2026-11-29T16:00:45.3920066Z #7 1.585   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-11-29T16:00:45.3921104Z #7 1.668 Collecting charset_normalizer<4,>=2 (from requests>=2.14.0->PyGithub)
+2026-11-29T16:00:45.3921964Z #7 1.679   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-29T16:00:45.5052895Z #7 1.707 Collecting idna<4,>=2.5 (from requests>=2.14.0->PyGithub)
+2026-11-29T16:00:45.5053299Z #7 1.717   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T16:00:45.5053602Z #7 1.742 Collecting certifi>=2023.5.7 (from requests>=2.14.0->PyGithub)
+2026-11-29T16:00:45.5054046Z #7 1.752   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T16:00:45.5054415Z #7 1.792 Collecting MarkupSafe>=2.0 (from jinja2->towncrier)
+2026-11-29T16:00:45.6135879Z #7 1.802   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-29T16:00:45.6136857Z #7 1.815 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-11-29T16:00:45.6137594Z #7 1.864    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 55.6 MB/s  0:00:00
+2026-11-29T16:00:45.6138613Z #7 1.875 Downloading pygithub-2.10.0-py3-none-any.whl (455 kB)
+2026-11-29T16:00:45.6139134Z #7 1.889 Downloading towncrier-26.9.0-py3-none-any.whl (67 kB)
+2026-11-29T16:00:45.6139599Z #7 1.900 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-11-29T16:00:45.7204953Z #7 1.912 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-11-29T16:00:45.7205709Z #7 1.945    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 147.1 MB/s  0:00:00
+2026-11-29T16:00:45.7206081Z #7 1.955 Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-11-29T16:00:45.7206530Z #7 1.968 Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+2026-11-29T16:00:45.7206857Z #7 1.973    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 326.1 MB/s  0:00:00
+2026-11-29T16:00:45.7207209Z #7 1.983 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-29T16:00:45.7207720Z #7 1.995 Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+2026-11-29T16:00:45.7208194Z #7 2.007 Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-29T16:00:45.8381648Z #7 2.020 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-29T16:00:45.8382021Z #7 2.032 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-29T16:00:45.8382554Z #7 2.044 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-29T16:00:45.8382889Z #7 2.055 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-11-29T16:00:45.8383193Z #7 2.067 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-29T16:00:45.8383685Z #7 2.079 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-11-29T16:00:45.8384104Z #7 2.090 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-11-29T16:00:45.8384696Z #7 2.125 Installing collected packages: urllib3, typing-extensions, pyjwt, pycparser, pip, MarkupSafe, idna, click, charset_normalizer, certifi, requests, jinja2, cffi, towncrier, pynacl, cryptography, PyGithub
+2026-11-29T16:00:45.9466580Z #7 2.233   Attempting uninstall: pip
+2026-11-29T16:00:46.0891029Z #7 2.236     Found existing installation: pip 25.2
+2026-11-29T16:00:46.0891514Z #7 2.263     Uninstalling pip-25.2:
+2026-11-29T16:00:47.2752939Z #7 2.376       Successfully uninstalled pip-25.2
+2026-11-29T16:00:47.2753384Z #7 3.562 
+2026-11-29T16:00:47.4276633Z #7 3.564 Successfully installed MarkupSafe-3.0.4 PyGithub-2.10.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 idna-3.20 jinja2-3.1.6 pip-26.3 pycparser-3.12 pyjwt-2.15.1 pynacl-1.6.2 requests-2.34.2 towncrier-26.9.0 typing-extensions-4.16.0 urllib3-2.8.0
+2026-11-29T16:00:47.4278416Z #7 3.564 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-11-29T16:00:48.5062874Z #7 DONE 4.8s
+2026-11-29T16:00:48.6966302Z 
+2026-11-29T16:00:48.6966845Z #8 [3/4] COPY entrypoint.sh /entrypoint.sh
+2026-11-29T16:00:48.6967312Z #8 DONE 0.0s
+2026-11-29T16:00:48.6967492Z 
+2026-11-29T16:00:48.6967947Z #9 [4/4] COPY check_changelog.py /check_changelog.py
+2026-11-29T16:00:48.6968421Z #9 DONE 0.0s
+2026-11-29T16:00:48.6968607Z 
+2026-11-29T16:00:48.6968806Z #10 exporting to image
+2026-11-29T16:00:48.6969187Z #10 exporting layers
+2026-11-29T16:00:50.0204501Z #10 exporting layers 1.5s done
+2026-11-29T16:00:50.1943748Z #10 exporting manifest sha256:1add7f2a39a40bdecc0492df31802def4fd3073c3b514646c8c96408dc1f2b6c done
+2026-11-29T16:00:50.1944516Z #10 exporting config sha256:7acb6a4046c59e59d31180be0ec237ce470b92d3467e644753e72c4db5f563e9 done
+2026-11-29T16:00:50.1945013Z #10 exporting attestation manifest sha256:6ab05843805b2d412a2935c892b80c92bce38ed8da1abc22de30eb89c0570dd3 done
+2026-11-29T16:00:50.1945871Z #10 exporting manifest list sha256:75bb83376370ca0b407f569ab7992e704c26f80e6a951588c62f6dccaf6ce571 done
+2026-11-29T16:00:50.1946407Z #10 naming to docker.io/library/9f19d7:66aa01f51f5c4d1089a68379160a188b done
+2026-11-29T16:00:50.1946735Z #10 unpacking to docker.io/library/9f19d7:66aa01f51f5c4d1089a68379160a188b
+2026-11-29T16:00:50.4321670Z #10 unpacking to docker.io/library/9f19d7:66aa01f51f5c4d1089a68379160a188b 0.4s done
+2026-11-29T16:00:50.4664916Z #10 DONE 1.9s
+2026-11-29T16:00:50.4761329Z ##[endgroup]
+2026-11-29T16:00:50.6984391Z ##[group]Run actions/checkout@v7.0.1
+2026-11-29T16:00:50.6984670Z with:
+2026-11-29T16:00:50.6984795Z   fetch-depth: 0
+2026-11-29T16:00:50.6984935Z   repository: scikit-learn/scikit-learn
+2026-11-29T16:00:50.6986732Z   token: ***
+2026-11-29T16:00:50.6986859Z   ssh-strict: true
+2026-11-29T16:00:50.6986985Z   ssh-user: git
+2026-11-29T16:00:50.6987113Z   persist-credentials: true
+2026-11-29T16:00:50.6987275Z   clean: true
+2026-11-29T16:00:50.6987406Z   sparse-checkout-cone-mode: true
+2026-11-29T16:00:50.6987555Z   fetch-tags: false
+2026-11-29T16:00:50.6987676Z   show-progress: true
+2026-11-29T16:00:50.6987804Z   lfs: false
+2026-11-29T16:00:50.6987915Z   submodules: false
+2026-11-29T16:00:50.6988036Z   set-safe-directory: true
+2026-11-29T16:00:50.6988179Z   allow-unsafe-pr-checkout: false
+2026-11-29T16:00:50.6988411Z ##[endgroup]
+2026-11-29T16:00:50.9543031Z Syncing repository: scikit-learn/scikit-learn
+2026-11-29T16:00:50.9544234Z ##[group]Getting Git version info
+2026-11-29T16:00:50.9544658Z Working directory is '/home/runner/work/scikit-learn/scikit-learn'
+2026-11-29T16:00:50.9545329Z [command]/usr/bin/git version
+2026-11-29T16:00:50.9545557Z git version 2.56.1
+2026-11-29T16:00:50.9552457Z ##[endgroup]
+2026-11-29T16:00:50.9558786Z Temporarily overriding HOME='/home/runner/work/_temp/365ed21e-1356-4b9a-8345-6587df624fba' before making global git config changes
+2026-11-29T16:00:50.9559436Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T16:00:50.9561514Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T16:00:50.9610705Z Deleting the contents of '/home/runner/work/scikit-learn/scikit-learn'
+2026-11-29T16:00:50.9612929Z ##[group]Determining repository object format
+2026-11-29T16:00:50.9613989Z ##[endgroup]
+2026-11-29T16:00:50.9614333Z ##[group]Initializing the repository
+2026-11-29T16:00:50.9617355Z [command]/usr/bin/git init /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T16:00:50.9711020Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T16:00:50.9711475Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T16:00:50.9711866Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T16:00:50.9712078Z hint: call:
+2026-11-29T16:00:50.9712196Z hint:
+2026-11-29T16:00:50.9712385Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T16:00:50.9712558Z hint:
+2026-11-29T16:00:50.9712722Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T16:00:50.9713099Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T16:00:50.9713384Z hint:
+2026-11-29T16:00:50.9713502Z hint: 	git branch -m <name>
+2026-11-29T16:00:50.9713634Z hint:
+2026-11-29T16:00:50.9713811Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T16:00:50.9722089Z Initialized empty Git repository in /home/runner/work/scikit-learn/scikit-learn/.git/
+2026-11-29T16:00:50.9728621Z [command]/usr/bin/git remote add origin https://github.com/scikit-learn/scikit-learn
+2026-11-29T16:00:50.9774243Z ##[endgroup]
+2026-11-29T16:00:50.9774616Z ##[group]Disabling automatic garbage collection
+2026-11-29T16:00:50.9777162Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T16:00:50.9803670Z ##[endgroup]
+2026-11-29T16:00:50.9804211Z ##[group]Setting up auth
+2026-11-29T16:00:50.9804588Z Removing SSH command configuration
+2026-11-29T16:00:50.9807859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T16:00:50.9833704Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T16:00:51.0201066Z Removing HTTP extra header
+2026-11-29T16:00:51.0204234Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T16:00:51.0234841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T16:00:51.0472873Z Removing includeIf entries pointing to credentials config files
+2026-11-29T16:00:51.0476975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T16:00:51.0502674Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T16:00:51.0717318Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T16:00:51.0747712Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path /home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:00:51.0774424Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:00:51.0800636Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:00:51.0827495Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:00:51.0852108Z ##[endgroup]
+2026-11-29T16:00:51.0852487Z ##[group]Fetching the repository
+2026-11-29T16:00:51.0856975Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +be4e6fa842f7dd9a8fa27c252ccb51a32f03fa65:refs/remotes/pull/35481/merge
+2026-11-29T16:00:58.8278706Z From https://github.com/scikit-learn/scikit-learn
+2026-11-29T16:00:58.8279074Z  * [new branch]            0.10.X                -> origin/0.10.X
+2026-11-29T16:00:58.8279426Z  * [new branch]            0.11.X                -> origin/0.11.X
+2026-11-29T16:00:58.8279782Z  * [new branch]            0.12.X                -> origin/0.12.X
+2026-11-29T16:00:58.8280114Z  * [new branch]            0.13.X                -> origin/0.13.X
+2026-11-29T16:00:58.8280437Z  * [new branch]            0.14.X                -> origin/0.14.X
+2026-11-29T16:00:58.8280744Z  * [new branch]            0.15.X                -> origin/0.15.X
+2026-11-29T16:00:58.8281057Z  * [new branch]            0.16.X                -> origin/0.16.X
+2026-11-29T16:00:58.8281382Z  * [new branch]            0.17.X                -> origin/0.17.X
+2026-11-29T16:00:58.8281814Z  * [new branch]            0.18.X                -> origin/0.18.X
+2026-11-29T16:00:58.8282134Z  * [new branch]            0.19.X                -> origin/0.19.X
+2026-11-29T16:00:58.8282459Z  * [new branch]            0.20.X                -> origin/0.20.X
+2026-11-29T16:00:58.8282783Z  * [new branch]            0.21.X                -> origin/0.21.X
+2026-11-29T16:00:58.8283106Z  * [new branch]            0.22.X                -> origin/0.22.X
+2026-11-29T16:00:58.8283523Z  * [new branch]            0.23.X                -> origin/0.23.X
+2026-11-29T16:00:58.8283861Z  * [new branch]            0.24.X                -> origin/0.24.X
+2026-11-29T16:00:58.8284189Z  * [new branch]            0.6.X                 -> origin/0.6.X
+2026-11-29T16:00:58.8284509Z  * [new branch]            0.7.X                 -> origin/0.7.X
+2026-11-29T16:00:58.8284812Z  * [new branch]            0.8.X                 -> origin/0.8.X
+2026-11-29T16:00:58.8285314Z  * [new branch]            0.9.X                 -> origin/0.9.X
+2026-11-29T16:00:58.8285656Z  * [new branch]            1.0.X                 -> origin/1.0.X
+2026-11-29T16:00:58.8286222Z  * [new branch]            1.1.X                 -> origin/1.1.X
+2026-11-29T16:00:58.8286523Z  * [new branch]            1.2.X                 -> origin/1.2.X
+2026-11-29T16:00:58.8286798Z  * [new branch]            1.3.X                 -> origin/1.3.X
+2026-11-29T16:00:58.8287013Z  * [new branch]            1.4.X                 -> origin/1.4.X
+2026-11-29T16:00:58.8287224Z  * [new branch]            1.5.X                 -> origin/1.5.X
+2026-11-29T16:00:58.8287468Z  * [new branch]            1.6.X                 -> origin/1.6.X
+2026-11-29T16:00:58.8287679Z  * [new branch]            1.7.X                 -> origin/1.7.X
+2026-11-29T16:00:58.8287899Z  * [new branch]            1.8.X                 -> origin/1.8.X
+2026-11-29T16:00:58.8288191Z  * [new branch]            1.9.X                 -> origin/1.9.X
+2026-11-29T16:00:58.8288535Z  * [new branch]            copilot/backport-token-default-setting -> origin/copilot/backport-token-default-setting
+2026-11-29T16:00:58.8288898Z  * [new branch]            copilot/fix-ci-issue  -> origin/copilot/fix-ci-issue
+2026-11-29T16:00:58.8289249Z  * [new branch]            copilot/fix-ci-issues-in-pr-34303 -> origin/copilot/fix-ci-issues-in-pr-34303
+2026-11-29T16:00:58.8289915Z  * [new branch]            copilot/investigate-performance-regression -> origin/copilot/investigate-performance-regression
+2026-11-29T16:00:58.8290628Z  * [new branch]            copilot/list-open-prs-ci-update-lock-files -> origin/copilot/list-open-prs-ci-update-lock-files
+2026-11-29T16:00:58.8291417Z  * [new branch]            copilot/review-ci-issues-pr-33899 -> origin/copilot/review-ci-issues-pr-33899
+2026-11-29T16:00:58.8292062Z  * [new branch]            copilot/root-cause-analysis-test-failure -> origin/copilot/root-cause-analysis-test-failure
+2026-11-29T16:00:58.8292789Z  * [new branch]            copilot/search-root-cause-openblas-to-blis -> origin/copilot/search-root-cause-openblas-to-blis
+2026-11-29T16:00:58.8293351Z  * [new branch]            copilot/sub-pr-32981  -> origin/copilot/sub-pr-32981
+2026-11-29T16:00:58.8293863Z  * [new branch]            copilot/update-lock-files-failure -> origin/copilot/update-lock-files-failure
+2026-11-29T16:00:58.8294468Z  * [new branch]            copilot/update-pr-34153-user-guide -> origin/copilot/update-pr-34153-user-guide
+2026-11-29T16:00:58.8294928Z  * [new branch]            debian                -> origin/debian
+2026-11-29T16:00:58.8295367Z  * [new branch]            debug-publish-failure -> origin/debug-publish-failure
+2026-11-29T16:00:58.8295680Z  * [new branch]            feature/engine-api    -> origin/feature/engine-api
+2026-11-29T16:00:58.8295941Z  * [new branch]            fix-git-link          -> origin/fix-git-link
+2026-11-29T16:00:58.8296176Z  * [new branch]            main                  -> origin/main
+2026-11-29T16:00:58.8296523Z  * [new branch]            pull/29138/head       -> origin/pull/29138/head
+2026-11-29T16:00:58.8297029Z  * [new branch]            refactor/cython-tree-class-hierarchy -> origin/refactor/cython-tree-class-hierarchy
+2026-11-29T16:00:58.8297537Z  * [new branch]            tweak-build-script-shebang -> origin/tweak-build-script-shebang
+2026-11-29T16:00:58.8297810Z  * [new tag]               0.1                   -> 0.1
+2026-11-29T16:00:58.8298023Z  * [new tag]               0.1-beta              -> 0.1-beta
+2026-11-29T16:00:58.8298229Z  * [new tag]               0.10                  -> 0.10
+2026-11-29T16:00:58.8298440Z  * [new tag]               0.10-branching        -> 0.10-branching
+2026-11-29T16:00:58.8298653Z  * [new tag]               0.11                  -> 0.11
+2026-11-29T16:00:58.8298857Z  * [new tag]               0.11-beta             -> 0.11-beta
+2026-11-29T16:00:58.8299072Z  * [new tag]               0.11-branching        -> 0.11-branching
+2026-11-29T16:00:58.8299286Z  * [new tag]               0.12                  -> 0.12
+2026-11-29T16:00:58.8299495Z  * [new tag]               0.12-branching        -> 0.12-branching
+2026-11-29T16:00:58.8299706Z  * [new tag]               0.12.1                -> 0.12.1
+2026-11-29T16:00:58.8300005Z  * [new tag]               0.13                  -> 0.13
+2026-11-29T16:00:58.8300214Z  * [new tag]               0.13-branching        -> 0.13-branching
+2026-11-29T16:00:58.8300425Z  * [new tag]               0.13.1                -> 0.13.1
+2026-11-29T16:00:58.8300621Z  * [new tag]               0.14                  -> 0.14
+2026-11-29T16:00:58.8300817Z  * [new tag]               0.14.1                -> 0.14.1
+2026-11-29T16:00:58.8301014Z  * [new tag]               0.14a1                -> 0.14a1
+2026-11-29T16:00:58.8301262Z  * [new tag]               0.15-branching        -> 0.15-branching
+2026-11-29T16:00:58.8301477Z  * [new tag]               0.15.0                -> 0.15.0
+2026-11-29T16:00:58.8301683Z  * [new tag]               0.15.0b1              -> 0.15.0b1
+2026-11-29T16:00:58.8301890Z  * [new tag]               0.15.0b2              -> 0.15.0b2
+2026-11-29T16:00:58.8302094Z  * [new tag]               0.15.1                -> 0.15.1
+2026-11-29T16:00:58.8302290Z  * [new tag]               0.15.2                -> 0.15.2
+2026-11-29T16:00:58.8302509Z  * [new tag]               0.16-branching        -> 0.16-branching
+2026-11-29T16:00:58.8302722Z  * [new tag]               0.16.0                -> 0.16.0
+2026-11-29T16:00:58.8302918Z  * [new tag]               0.16.1                -> 0.16.1
+2026-11-29T16:00:58.8303113Z  * [new tag]               0.16b1                -> 0.16b1
+2026-11-29T16:00:58.8303331Z  * [new tag]               0.17                  -> 0.17
+2026-11-29T16:00:58.8303690Z  * [new tag]               0.17-branching        -> 0.17-branching
+2026-11-29T16:00:58.8303952Z  * [new tag]               0.17.1                -> 0.17.1
+2026-11-29T16:00:58.8304169Z  * [new tag]               0.17.1-1              -> 0.17.1-1
+2026-11-29T16:00:58.8304375Z  * [new tag]               0.17b1                -> 0.17b1
+2026-11-29T16:00:58.8304571Z  * [new tag]               0.18                  -> 0.18
+2026-11-29T16:00:58.8304770Z  * [new tag]               0.18.1                -> 0.18.1
+2026-11-29T16:00:58.8304972Z  * [new tag]               0.18.2                -> 0.18.2
+2026-11-29T16:00:58.8305327Z  * [new tag]               0.18rc                -> 0.18rc
+2026-11-29T16:00:58.8305590Z  * [new tag]               0.18rc1               -> 0.18rc1
+2026-11-29T16:00:58.8305796Z  * [new tag]               0.18rc2               -> 0.18rc2
+2026-11-29T16:00:58.8306010Z  * [new tag]               0.19-branching        -> 0.19-branching
+2026-11-29T16:00:58.8306227Z  * [new tag]               0.19.0                -> 0.19.0
+2026-11-29T16:00:58.8306424Z  * [new tag]               0.19.1                -> 0.19.1
+2026-11-29T16:00:58.8306619Z  * [new tag]               0.19.2                -> 0.19.2
+2026-11-29T16:00:58.8306815Z  * [new tag]               0.19b1                -> 0.19b1
+2026-11-29T16:00:58.8307013Z  * [new tag]               0.19b2                -> 0.19b2
+2026-11-29T16:00:58.8307211Z  * [new tag]               0.2                   -> 0.2
+2026-11-29T16:00:58.8307416Z  * [new tag]               0.2-beta              -> 0.2-beta
+2026-11-29T16:00:58.8307620Z  * [new tag]               0.20.0                -> 0.20.0
+2026-11-29T16:00:58.8307817Z  * [new tag]               0.20.1                -> 0.20.1
+2026-11-29T16:00:58.8308016Z  * [new tag]               0.20.2                -> 0.20.2
+2026-11-29T16:00:58.8308217Z  * [new tag]               0.20.3                -> 0.20.3
+2026-11-29T16:00:58.8308412Z  * [new tag]               0.20.4                -> 0.20.4
+2026-11-29T16:00:58.8308617Z  * [new tag]               0.20rc1               -> 0.20rc1
+2026-11-29T16:00:58.8308819Z  * [new tag]               0.21.0                -> 0.21.0
+2026-11-29T16:00:58.8309012Z  * [new tag]               0.21.1                -> 0.21.1
+2026-11-29T16:00:58.8309208Z  * [new tag]               0.21.2                -> 0.21.2
+2026-11-29T16:00:58.8309406Z  * [new tag]               0.21.3                -> 0.21.3
+2026-11-29T16:00:58.8309603Z  * [new tag]               0.21b2                -> 0.21b2
+2026-11-29T16:00:58.8309907Z  * [new tag]               0.21rc1               -> 0.21rc1
+2026-11-29T16:00:58.8310111Z  * [new tag]               0.21rc2               -> 0.21rc2
+2026-11-29T16:00:58.8310317Z  * [new tag]               0.22                  -> 0.22
+2026-11-29T16:00:58.8310517Z  * [new tag]               0.22.1                -> 0.22.1
+2026-11-29T16:00:58.8310716Z  * [new tag]               0.22.2                -> 0.22.2
+2026-11-29T16:00:58.8310926Z  * [new tag]               0.22.2.post1          -> 0.22.2.post1
+2026-11-29T16:00:58.8311141Z  * [new tag]               0.22rc1               -> 0.22rc1
+2026-11-29T16:00:58.8311341Z  * [new tag]               0.22rc2               -> 0.22rc2
+2026-11-29T16:00:58.8311555Z  * [new tag]               0.22rc2.post1         -> 0.22rc2.post1
+2026-11-29T16:00:58.8311773Z  * [new tag]               0.22rc3               -> 0.22rc3
+2026-11-29T16:00:58.8311969Z  * [new tag]               0.23.0                -> 0.23.0
+2026-11-29T16:00:58.8312178Z  * [new tag]               0.23.0rc1             -> 0.23.0rc1
+2026-11-29T16:00:58.8312389Z  * [new tag]               0.23.1                -> 0.23.1
+2026-11-29T16:00:58.8312591Z  * [new tag]               0.23.2                -> 0.23.2
+2026-11-29T16:00:58.8312790Z  * [new tag]               0.24.0                -> 0.24.0
+2026-11-29T16:00:58.8312992Z  * [new tag]               0.24.0rc1             -> 0.24.0rc1
+2026-11-29T16:00:58.8313196Z  * [new tag]               0.24.1                -> 0.24.1
+2026-11-29T16:00:58.8313482Z  * [new tag]               0.24.2                -> 0.24.2
+2026-11-29T16:00:58.8313681Z  * [new tag]               0.3                   -> 0.3
+2026-11-29T16:00:58.8313879Z  * [new tag]               0.4                   -> 0.4
+2026-11-29T16:00:58.8314075Z  * [new tag]               0.5                   -> 0.5
+2026-11-29T16:00:58.8314273Z  * [new tag]               0.5.rc                -> 0.5.rc
+2026-11-29T16:00:58.8314476Z  * [new tag]               0.5.rc2               -> 0.5.rc2
+2026-11-29T16:00:58.8314683Z  * [new tag]               0.5.rc3               -> 0.5.rc3
+2026-11-29T16:00:58.8314878Z  * [new tag]               0.6-rc                -> 0.6-rc
+2026-11-29T16:00:58.8315075Z  * [new tag]               0.6.0                 -> 0.6.0
+2026-11-29T16:00:58.8315419Z  * [new tag]               0.7                   -> 0.7
+2026-11-29T16:00:58.8315625Z  * [new tag]               0.7-branching         -> 0.7-branching
+2026-11-29T16:00:58.8315833Z  * [new tag]               0.7.1                 -> 0.7.1
+2026-11-29T16:00:58.8316033Z  * [new tag]               0.8                   -> 0.8
+2026-11-29T16:00:58.8316237Z  * [new tag]               0.8-branching         -> 0.8-branching
+2026-11-29T16:00:58.8316437Z  * [new tag]               0.8.1                 -> 0.8.1
+2026-11-29T16:00:58.8316631Z  * [new tag]               0.9                   -> 0.9
+2026-11-29T16:00:58.8316833Z  * [new tag]               0.9-branching         -> 0.9-branching
+2026-11-29T16:00:58.8317031Z  * [new tag]               1.0                   -> 1.0
+2026-11-29T16:00:58.8317234Z  * [new tag]               1.0.1                 -> 1.0.1
+2026-11-29T16:00:58.8317429Z  * [new tag]               1.0.2                 -> 1.0.2
+2026-11-29T16:00:58.8317630Z  * [new tag]               1.0.rc1               -> 1.0.rc1
+2026-11-29T16:00:58.8317830Z  * [new tag]               1.0.rc2               -> 1.0.rc2
+2026-11-29T16:00:58.8318024Z  * [new tag]               1.1.0                 -> 1.1.0
+2026-11-29T16:00:58.8318228Z  * [new tag]               1.1.0rc1              -> 1.1.0rc1
+2026-11-29T16:00:58.8318427Z  * [new tag]               1.1.1                 -> 1.1.1
+2026-11-29T16:00:58.8318618Z  * [new tag]               1.1.2                 -> 1.1.2
+2026-11-29T16:00:58.8318818Z  * [new tag]               1.1.3                 -> 1.1.3
+2026-11-29T16:00:58.8319006Z  * [new tag]               1.2.0                 -> 1.2.0
+2026-11-29T16:00:58.8319201Z  * [new tag]               1.2.0rc1              -> 1.2.0rc1
+2026-11-29T16:00:58.8319397Z  * [new tag]               1.2.1                 -> 1.2.1
+2026-11-29T16:00:58.8319720Z  * [new tag]               1.2.2                 -> 1.2.2
+2026-11-29T16:00:58.8319910Z  * [new tag]               1.3.0                 -> 1.3.0
+2026-11-29T16:00:58.8320106Z  * [new tag]               1.3.0rc1              -> 1.3.0rc1
+2026-11-29T16:00:58.8320301Z  * [new tag]               1.3.1                 -> 1.3.1
+2026-11-29T16:00:58.8320489Z  * [new tag]               1.3.2                 -> 1.3.2
+2026-11-29T16:00:58.8320684Z  * [new tag]               1.4.0                 -> 1.4.0
+2026-11-29T16:00:58.8320883Z  * [new tag]               1.4.0-1               -> 1.4.0-1
+2026-11-29T16:00:58.8321078Z  * [new tag]               1.4.0rc1              -> 1.4.0rc1
+2026-11-29T16:00:58.8321271Z  * [new tag]               1.4.1                 -> 1.4.1
+2026-11-29T16:00:58.8321475Z  * [new tag]               1.4.1.post1           -> 1.4.1.post1
+2026-11-29T16:00:58.8321678Z  * [new tag]               1.4.2                 -> 1.4.2
+2026-11-29T16:00:58.8321871Z  * [new tag]               1.5.0                 -> 1.5.0
+2026-11-29T16:00:58.8322067Z  * [new tag]               1.5.0rc1              -> 1.5.0rc1
+2026-11-29T16:00:58.8322259Z  * [new tag]               1.5.1                 -> 1.5.1
+2026-11-29T16:00:58.8322453Z  * [new tag]               1.5.2                 -> 1.5.2
+2026-11-29T16:00:58.8322639Z  * [new tag]               1.6.0                 -> 1.6.0
+2026-11-29T16:00:58.8322833Z  * [new tag]               1.6.0rc1              -> 1.6.0rc1
+2026-11-29T16:00:58.8323107Z  * [new tag]               1.6.1                 -> 1.6.1
+2026-11-29T16:00:58.8323299Z  * [new tag]               1.7.0                 -> 1.7.0
+2026-11-29T16:00:58.8323493Z  * [new tag]               1.7.0rc1              -> 1.7.0rc1
+2026-11-29T16:00:58.8323684Z  * [new tag]               1.7.1                 -> 1.7.1
+2026-11-29T16:00:58.8323871Z  * [new tag]               1.7.2                 -> 1.7.2
+2026-11-29T16:00:58.8324071Z  * [new tag]               1.8.0                 -> 1.8.0
+2026-11-29T16:00:58.8324269Z  * [new tag]               1.8.0rc1              -> 1.8.0rc1
+2026-11-29T16:00:58.8324463Z  * [new tag]               1.9.0                 -> 1.9.0
+2026-11-29T16:00:58.8324657Z  * [new tag]               1.9.0rc1              -> 1.9.0rc1
+2026-11-29T16:00:58.8324851Z  * [new tag]               1.9.1                 -> 1.9.1
+2026-11-29T16:00:58.8325056Z  * [new tag]               debian/0.10.0-1       -> debian/0.10.0-1
+2026-11-29T16:00:58.8325419Z  * [new tag]               debian/0.11.0-1       -> debian/0.11.0-1
+2026-11-29T16:00:58.8325633Z  * [new tag]               debian/0.11.0-2       -> debian/0.11.0-2
+2026-11-29T16:00:58.8325843Z  * [new tag]               debian/0.12.0-1       -> debian/0.12.0-1
+2026-11-29T16:00:58.8326059Z  * [new tag]               debian/0.16.1-2       -> debian/0.16.1-2
+2026-11-29T16:00:58.8326266Z  * [new tag]               debian/0.17.0-1       -> debian/0.17.0-1
+2026-11-29T16:00:58.8326474Z  * [new tag]               debian/0.17.0-3       -> debian/0.17.0-3
+2026-11-29T16:00:58.8326684Z  * [new tag]               debian/0.17.0-4       -> debian/0.17.0-4
+2026-11-29T16:00:58.8326955Z  * [new tag]               debian/0.17.0_b1+git14-g4e6829c-1 -> debian/0.17.0_b1+git14-g4e6829c-1
+2026-11-29T16:00:58.8327234Z  * [new tag]               debian/0.17.0_b1-1    -> debian/0.17.0_b1-1
+2026-11-29T16:00:58.8327463Z  * [new tag]               debian/0.2+svn625-1   -> debian/0.2+svn625-1
+2026-11-29T16:00:58.8327685Z  * [new tag]               debian/0.3-1          -> debian/0.3-1
+2026-11-29T16:00:58.8327907Z  * [new tag]               debian/0.3-2          -> debian/0.3-2
+2026-11-29T16:00:58.8328115Z  * [new tag]               debian/0.3-3          -> debian/0.3-3
+2026-11-29T16:00:58.8328329Z  * [new tag]               debian/0.3-4          -> debian/0.3-4
+2026-11-29T16:00:58.8328534Z  * [new tag]               debian/0.4-1          -> debian/0.4-1
+2026-11-29T16:00:58.8328744Z  * [new tag]               debian/0.4-2          -> debian/0.4-2
+2026-11-29T16:00:58.8329042Z  * [new tag]               debian/0.4-3          -> debian/0.4-3
+2026-11-29T16:00:58.8329251Z  * [new tag]               debian/0.5-1          -> debian/0.5-1
+2026-11-29T16:00:58.8329466Z  * [new tag]               debian/0.6.0.dfsg-1   -> debian/0.6.0.dfsg-1
+2026-11-29T16:00:58.8329690Z  * [new tag]               debian/0.7.1.dfsg-1   -> debian/0.7.1.dfsg-1
+2026-11-29T16:00:58.8360343Z  * [new tag]               debian/0.7.1.dfsg-3   -> debian/0.7.1.dfsg-3
+2026-11-29T16:00:58.8360740Z  * [new tag]               debian/0.8.0.dfsg-1   -> debian/0.8.0.dfsg-1
+2026-11-29T16:00:58.8361085Z  * [new tag]               debian/0.8.1.dfsg-1   -> debian/0.8.1.dfsg-1
+2026-11-29T16:00:58.8361422Z  * [new tag]               debian/0.9.0.dfsg-1   -> debian/0.9.0.dfsg-1
+2026-11-29T16:00:58.8361759Z  * [new tag]               sprint01              -> sprint01
+2026-11-29T16:00:58.8362162Z  * [new ref]               be4e6fa842f7dd9a8fa27c252ccb51a32f03fa65 -> pull/35481/merge
+2026-11-29T16:00:58.8363653Z ##[endgroup]
+2026-11-29T16:00:58.8363870Z ##[group]Determining the checkout info
+2026-11-29T16:00:58.8364094Z ##[endgroup]
+2026-11-29T16:00:58.8364236Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T16:00:58.8364637Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T16:00:58.8373850Z ##[group]Checking out the ref
+2026-11-29T16:00:58.8377281Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/35481/merge
+2026-11-29T16:00:58.9646027Z Note: switching to 'refs/remotes/pull/35481/merge'.
+2026-11-29T16:00:58.9646229Z 
+2026-11-29T16:00:58.9646374Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T16:00:58.9646657Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T16:00:58.9646938Z state without impacting any branches by switching back to a branch.
+2026-11-29T16:00:58.9647091Z 
+2026-11-29T16:00:58.9647212Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T16:00:58.9647513Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T16:00:58.9647658Z 
+2026-11-29T16:00:58.9647730Z   git switch -c <new-branch-name>
+2026-11-29T16:00:58.9647834Z 
+2026-11-29T16:00:58.9647904Z Or undo this operation with:
+2026-11-29T16:00:58.9647994Z 
+2026-11-29T16:00:58.9648053Z   git switch -
+2026-11-29T16:00:58.9648125Z 
+2026-11-29T16:00:58.9648267Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T16:00:58.9648441Z 
+2026-11-29T16:00:58.9648664Z HEAD is now at be4e6fa842 Merge 3aeee90bba8259c647d393d2bf764d58172ede0c into fc603cdfb7d5cd601cbd075165626d102c8af226
+2026-11-29T16:00:58.9669841Z ##[endgroup]
+2026-11-29T16:00:58.9717713Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T16:00:58.9742571Z be4e6fa842f7dd9a8fa27c252ccb51a32f03fa65
+2026-11-29T16:00:59.0568145Z ##[group]Run set -xe
+2026-11-29T16:00:59.0568363Z [36;1mset -xe[0m
+2026-11-29T16:00:59.0568529Z [36;1mchanged_files=$(git diff --name-only origin/main)[0m
+2026-11-29T16:00:59.0568767Z [36;1m# Changelog should be updated only if tests have been modified[0m
+2026-11-29T16:00:59.0568997Z [36;1mif [[ "$changed_files" =~ sklearn\/.+test_.+\.py ]][0m
+2026-11-29T16:00:59.0569159Z [36;1mthen[0m
+2026-11-29T16:00:59.0569293Z [36;1m  echo "check_changelog=true" >> $GITHUB_OUTPUT[0m
+2026-11-29T16:00:59.0569449Z [36;1mfi[0m
+2026-11-29T16:00:59.0598966Z shell: /usr/bin/bash -e {0}
+2026-11-29T16:00:59.0599106Z ##[endgroup]
+2026-11-29T16:00:59.0657023Z ++ git diff --name-only origin/main
+2026-11-29T16:00:59.1230528Z + changed_files=$'doc/whats_new/upcoming_changes/sklearn.utils/35109.fix.rst\nsklearn/utils/_array_api.py\nsklearn/utils/tests/test_array_api.py'
+2026-11-29T16:00:59.1231169Z + [[ doc/whats_new/upcoming_changes/sklearn.utils/35109.fix.rst
+2026-11-29T16:00:59.1231575Z sklearn/utils/_array_api.py
+2026-11-29T16:00:59.1231889Z sklearn/utils/tests/test_array_api.py =~ sklearn/.+test_.+\.py ]]
+2026-11-29T16:00:59.1232212Z + echo check_changelog=true
+2026-11-29T16:00:59.2028088Z ##[group]Run scientific-python/action-towncrier-changelog@v2.0.0
+2026-11-29T16:00:59.2028317Z env:
+2026-11-29T16:00:59.2029882Z   GITHUB_TOKEN: ***
+2026-11-29T16:00:59.2030017Z   BOT_USERNAME: changelog-bot
+2026-11-29T16:00:59.2030168Z ##[endgroup]
+2026-11-29T16:00:59.2244892Z ##[command]/usr/bin/docker run --name f19d766aa01f51f5c4d1089a68379160a188b_af122f --label 9f19d7 --workdir /github/workspace --rm -e "GITHUB_TOKEN" -e "BOT_USERNAME" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/scikit-learn/scikit-learn":"/github/workspace" 9f19d7:66aa01f51f5c4d1089a68379160a188b  "none"
+2026-11-29T16:01:01.8447666Z Bot username: changelog-bot
+2026-11-29T16:01:01.8447926Z Base repository: scikit-learn/scikit-learn
+2026-11-29T16:01:01.8448052Z 
+2026-11-29T16:01:01.8448112Z PR author: Alok-Yadav25
+2026-11-29T16:01:01.8448207Z 
+2026-11-29T16:01:01.8448312Z PR labels: ['module:utils', 'size/M', 'contributor:first-time']
+2026-11-29T16:01:01.8448463Z 
+2026-11-29T16:01:01.8448561Z No "whatsnew-needed" label, skipping What's New entry check
+2026-11-29T16:01:01.8448834Z Not all changelog file number(s) match this pull request number (35481):
+2026-11-29T16:01:01.8449088Z doc/whats_new/upcoming_changes/sklearn.utils/35109.fix.rst
+2026-11-29T16:01:01.9607406Z ##[group]Run cat << EOF
+2026-11-29T16:01:01.9607596Z [36;1m[0m
+2026-11-29T16:01:01.9607702Z [36;1mcat << EOF[0m
+2026-11-29T16:01:01.9607957Z [36;1m- if your PR is likely to affect users, you will need to add a changelog entry describing your PR changes[0m
+2026-11-29T16:01:01.9608359Z [36;1m- otherwise you don't need to do anything, a maintainer will set the relevant label to make this CI build pass[0m
+2026-11-29T16:01:01.9608626Z [36;1m[0m
+2026-11-29T16:01:01.9608770Z [36;1mSee instructions on how to write a changelog entry:[0m
+2026-11-29T16:01:01.9609093Z [36;1mhttps://github.com/scikit-learn/scikit-learn/blob/main/doc/whats_new/upcoming_changes/README.md[0m
+2026-11-29T16:01:01.9609348Z [36;1m[0m
+2026-11-29T16:01:01.9609445Z [36;1mEOF[0m
+2026-11-29T16:01:01.9609547Z [36;1m[0m
+2026-11-29T16:01:01.9609654Z [36;1mexit 1[0m
+2026-11-29T16:01:01.9637689Z shell: /usr/bin/bash -e {0}
+2026-11-29T16:01:01.9637828Z ##[endgroup]
+2026-11-29T16:01:01.9700858Z - if your PR is likely to affect users, you will need to add a changelog entry describing your PR changes
+2026-11-29T16:01:01.9701420Z - otherwise you don't need to do anything, a maintainer will set the relevant label to make this CI build pass
+2026-11-29T16:01:01.9701643Z 
+2026-11-29T16:01:01.9701721Z See instructions on how to write a changelog entry:
+2026-11-29T16:01:01.9702016Z https://github.com/scikit-learn/scikit-learn/blob/main/doc/whats_new/upcoming_changes/README.md
+2026-11-29T16:01:01.9702232Z 
+2026-11-29T16:01:01.9713463Z ##[error]Process completed with exit code 1.
+2026-11-29T16:01:02.0374015Z Post job cleanup.
+2026-11-29T16:01:02.1004475Z [command]/usr/bin/git version
+2026-11-29T16:01:02.1041261Z git version 2.56.1
+2026-11-29T16:01:02.1061784Z Temporarily overriding HOME='/home/runner/work/_temp/471ba018-466b-40df-84b8-dfe256c8bf60' before making global git config changes
+2026-11-29T16:01:02.1062520Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T16:01:02.1064729Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T16:01:02.1094322Z Removing SSH command configuration
+2026-11-29T16:01:02.1098123Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T16:01:02.1129210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T16:01:02.1363593Z Removing HTTP extra header
+2026-11-29T16:01:02.1367718Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T16:01:02.1399550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T16:01:02.1638387Z Removing includeIf entries pointing to credentials config files
+2026-11-29T16:01:02.1646170Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T16:01:02.1670949Z includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path
+2026-11-29T16:01:02.1671618Z includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path
+2026-11-29T16:01:02.1672281Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T16:01:02.1672685Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T16:01:02.1679381Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path
+2026-11-29T16:01:02.1708277Z /home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:01:02.1710599Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-95ae3af8\-d76f\-47bc\-88c2\-43f8706ffc9d\.config
+2026-11-29T16:01:02.1745548Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path
+2026-11-29T16:01:02.1766088Z /home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:01:02.1772741Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-95ae3af8\-d76f\-47bc\-88c2\-43f8706ffc9d\.config
+2026-11-29T16:01:02.1804131Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T16:01:02.1824570Z /github/runner_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:01:02.1830700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-95ae3af8\-d76f\-47bc\-88c2\-43f8706ffc9d\.config
+2026-11-29T16:01:02.1889361Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T16:01:02.1909272Z /github/runner_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config
+2026-11-29T16:01:02.1914394Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-95ae3af8\-d76f\-47bc\-88c2\-43f8706ffc9d\.config
+2026-11-29T16:01:02.1944885Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T16:01:02.2189235Z Removing credentials config '/home/runner/work/_temp/git-credentials-95ae3af8-d76f-47bc-88c2-43f8706ffc9d.config'
+2026-11-29T16:01:02.2318485Z Cleaning up orphan processes

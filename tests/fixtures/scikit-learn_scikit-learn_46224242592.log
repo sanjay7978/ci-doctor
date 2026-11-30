@@ -1,0 +1,455 @@
+﻿2026-11-29T04:18:52.3616600Z Current runner version: '2.338.2'
+2026-11-29T04:18:52.3644561Z ##[group]Runner Image Provisioner
+2026-11-29T04:18:52.3645525Z Hosted Compute Agent
+2026-11-29T04:18:52.3646174Z Version: 20261111.635
+2026-11-29T04:18:52.3646891Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T04:18:52.3647738Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T04:18:52.3648606Z Worker ID: {88202bcb-b681-438f-b457-5da8974d73d7}
+2026-11-29T04:18:52.3649550Z Region: centralus
+2026-11-29T04:18:52.3650284Z Cloud: Azure
+2026-11-29T04:18:52.3650989Z ##[endgroup]
+2026-11-29T04:18:52.3652609Z ##[group]Operating System
+2026-11-29T04:18:52.3653628Z Ubuntu
+2026-11-29T04:18:52.3654348Z 26.04.1
+2026-11-29T04:18:52.3654968Z LTS
+2026-11-29T04:18:52.3655629Z ##[endgroup]
+2026-11-29T04:18:52.3656381Z ##[group]Runner Image
+2026-11-29T04:18:52.3657120Z Image: ubuntu-26.04
+2026-11-29T04:18:52.3657913Z Version: 20261122.9.1
+2026-11-29T04:18:52.3659469Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T04:18:52.3661540Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T04:18:52.3662735Z ##[endgroup]
+2026-11-29T04:18:52.3664409Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T04:18:52.3666859Z Contents: read
+2026-11-29T04:18:52.3667769Z Metadata: read
+2026-11-29T04:18:52.3668515Z ##[endgroup]
+2026-11-29T04:18:52.3670758Z Secret source: None
+2026-11-29T04:18:52.3671971Z Cache mode: write
+2026-11-29T04:18:52.3673431Z Using locked action versions from the workflow's lockfile
+2026-11-29T04:18:52.3674507Z Prepare workflow directory
+2026-11-29T04:18:52.4157334Z Prepare all required actions
+2026-11-29T04:18:52.4217794Z Getting action download info
+2026-11-29T04:18:52.6548248Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T04:18:52.7441377Z Download action repository 'actions/setup-python@v7.1.0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-29T04:18:52.8995280Z Complete job name: Lint
+2026-11-29T04:18:52.9679299Z ##[group]Run actions/checkout@v7.0.1
+2026-11-29T04:18:52.9680002Z with:
+2026-11-29T04:18:52.9680383Z   repository: scikit-learn/scikit-learn
+2026-11-29T04:18:52.9683711Z   token: ***
+2026-11-29T04:18:52.9684081Z   ssh-strict: true
+2026-11-29T04:18:52.9684439Z   ssh-user: git
+2026-11-29T04:18:52.9684805Z   persist-credentials: true
+2026-11-29T04:18:52.9685201Z   clean: true
+2026-11-29T04:18:52.9685562Z   sparse-checkout-cone-mode: true
+2026-11-29T04:18:52.9685980Z   fetch-depth: 1
+2026-11-29T04:18:52.9686332Z   fetch-tags: false
+2026-11-29T04:18:52.9686693Z   show-progress: true
+2026-11-29T04:18:52.9687062Z   lfs: false
+2026-11-29T04:18:52.9687396Z   submodules: false
+2026-11-29T04:18:52.9687763Z   set-safe-directory: true
+2026-11-29T04:18:52.9688163Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:18:52.9688809Z env:
+2026-11-29T04:18:52.9689140Z   VIRTUALENV: testvenv
+2026-11-29T04:18:52.9689624Z   TEST_DIR: /home/runner/work/scikit-learn/scikit-learn/tmp_folder
+2026-11-29T04:18:52.9690316Z   CCACHE_DIR: /home/runner/work/scikit-learn/scikit-learn/ccache
+2026-11-29T04:18:52.9690845Z   COVERAGE: true
+2026-11-29T04:18:52.9691202Z   JUNITXML: test-data.xml
+2026-11-29T04:18:52.9691573Z ##[endgroup]
+2026-11-29T04:18:53.1645326Z Syncing repository: scikit-learn/scikit-learn
+2026-11-29T04:18:53.1646878Z ##[group]Getting Git version info
+2026-11-29T04:18:53.1647539Z Working directory is '/home/runner/work/scikit-learn/scikit-learn'
+2026-11-29T04:18:53.1648413Z [command]/usr/bin/git version
+2026-11-29T04:18:53.1741011Z git version 2.56.1
+2026-11-29T04:18:53.1756046Z ##[endgroup]
+2026-11-29T04:18:53.1765265Z Temporarily overriding HOME='/home/runner/work/_temp/86471448-7c1e-4cc1-8aa0-7f65970b8817' before making global git config changes
+2026-11-29T04:18:53.1766420Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:18:53.1770131Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T04:18:53.1821927Z Deleting the contents of '/home/runner/work/scikit-learn/scikit-learn'
+2026-11-29T04:18:53.1824650Z ##[group]Determining repository object format
+2026-11-29T04:18:53.1825898Z ##[endgroup]
+2026-11-29T04:18:53.1826598Z ##[group]Initializing the repository
+2026-11-29T04:18:53.1829437Z [command]/usr/bin/git init /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T04:18:53.1904751Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:18:53.1905783Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:18:53.1906527Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:18:53.1907131Z hint: call:
+2026-11-29T04:18:53.1907457Z hint:
+2026-11-29T04:18:53.1907879Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:18:53.1908377Z hint:
+2026-11-29T04:18:53.1908837Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:18:53.1909622Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:18:53.1910191Z hint:
+2026-11-29T04:18:53.1910526Z hint: 	git branch -m <name>
+2026-11-29T04:18:53.1910954Z hint:
+2026-11-29T04:18:53.1911687Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:18:53.1912642Z Initialized empty Git repository in /home/runner/work/scikit-learn/scikit-learn/.git/
+2026-11-29T04:18:53.1921151Z [command]/usr/bin/git remote add origin https://github.com/scikit-learn/scikit-learn
+2026-11-29T04:18:53.1965531Z ##[endgroup]
+2026-11-29T04:18:53.1966184Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:18:53.1968202Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:18:53.1998996Z ##[endgroup]
+2026-11-29T04:18:53.2000001Z ##[group]Setting up auth
+2026-11-29T04:18:53.2000500Z Removing SSH command configuration
+2026-11-29T04:18:53.2003658Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:18:53.2033692Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:18:53.2365623Z Removing HTTP extra header
+2026-11-29T04:18:53.2370011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:18:53.2398709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:18:53.2644462Z Removing includeIf entries pointing to credentials config files
+2026-11-29T04:18:53.2648630Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:18:53.2678830Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:18:53.2916526Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:18:53.2951782Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path /home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:18:53.2980045Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:18:53.3010058Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:18:53.3039675Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:18:53.3066748Z ##[endgroup]
+2026-11-29T04:18:53.3067385Z ##[group]Fetching the repository
+2026-11-29T04:18:53.3072562Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ddd951d54af96762e228a284d608f772caf1658e:refs/remotes/pull/35560/merge
+2026-11-29T04:18:54.5469496Z From https://github.com/scikit-learn/scikit-learn
+2026-11-29T04:18:54.5471038Z  * [new ref]         ddd951d54af96762e228a284d608f772caf1658e -> pull/35560/merge
+2026-11-29T04:18:54.5477506Z ##[endgroup]
+2026-11-29T04:18:54.5485818Z ##[group]Determining the checkout info
+2026-11-29T04:18:54.5486941Z ##[endgroup]
+2026-11-29T04:18:54.5487647Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:18:54.5526039Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:18:54.5559090Z ##[group]Checking out the ref
+2026-11-29T04:18:54.5572558Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/35560/merge
+2026-11-29T04:18:54.6857793Z Note: switching to 'refs/remotes/pull/35560/merge'.
+2026-11-29T04:18:54.6858425Z 
+2026-11-29T04:18:54.6858854Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:18:54.6859774Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:18:54.6860713Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:18:54.6861248Z 
+2026-11-29T04:18:54.6861660Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:18:54.6863056Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:18:54.6863911Z 
+2026-11-29T04:18:54.6864311Z   git switch -c <new-branch-name>
+2026-11-29T04:18:54.6864887Z 
+2026-11-29T04:18:54.6865253Z Or undo this operation with:
+2026-11-29T04:18:54.6865788Z 
+2026-11-29T04:18:54.6866114Z   git switch -
+2026-11-29T04:18:54.6866532Z 
+2026-11-29T04:18:54.6867301Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:18:54.6868709Z 
+2026-11-29T04:18:54.6869853Z HEAD is now at ddd951d Merge 01c97aa8f086f6ccc7fdfa17554f771643f20d98 into fc603cdfb7d5cd601cbd075165626d102c8af226
+2026-11-29T04:18:54.6873897Z ##[endgroup]
+2026-11-29T04:18:54.6913667Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:18:54.6937342Z ddd951d54af96762e228a284d608f772caf1658e
+2026-11-29T04:18:54.7346548Z ##[group]Run actions/setup-python@v7.1.0
+2026-11-29T04:18:54.7347516Z with:
+2026-11-29T04:18:54.7348239Z   python-version: 3.12
+2026-11-29T04:18:54.7349026Z   cache: pip
+2026-11-29T04:18:54.7349753Z   check-latest: false
+2026-11-29T04:18:54.7356067Z   token: ***
+2026-11-29T04:18:54.7357111Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-29T04:18:54.7358385Z   update-environment: true
+2026-11-29T04:18:54.7359246Z   allow-prereleases: false
+2026-11-29T04:18:54.7360083Z   freethreaded: false
+2026-11-29T04:18:54.7360851Z env:
+2026-11-29T04:18:54.7361539Z   VIRTUALENV: testvenv
+2026-11-29T04:18:54.7362569Z   TEST_DIR: /home/runner/work/scikit-learn/scikit-learn/tmp_folder
+2026-11-29T04:18:54.7364009Z   CCACHE_DIR: /home/runner/work/scikit-learn/scikit-learn/ccache
+2026-11-29T04:18:54.7365112Z   COVERAGE: true
+2026-11-29T04:18:54.7365864Z   JUNITXML: test-data.xml
+2026-11-29T04:18:54.7366661Z ##[endgroup]
+2026-11-29T04:18:54.8332568Z ##[group]Installed versions
+2026-11-29T04:18:54.8406211Z Successfully set up CPython (3.12.16)
+2026-11-29T04:18:54.8407764Z ##[endgroup]
+2026-11-29T04:18:54.9934617Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+2026-11-29T04:18:55.2037028Z /home/runner/.cache/pip
+2026-11-29T04:18:55.3473477Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-5b21d5551efd47967d3d76d4de249da955f4b9320692c8abad8a65f5decbf051
+2026-11-29T04:18:56.5454655Z Received 88803029 of 88803029 (100.0%), 83.6 MBs/sec
+2026-11-29T04:18:56.5455149Z Cache Size: ~85 MB (88803029 B)
+2026-11-29T04:18:56.5476012Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0b21bca8-6ce8-48b3-855b-bc57e8c22b73/cache.tzst -P -C /home/runner/work/scikit-learn/scikit-learn --use-compress-program unzstd
+2026-11-29T04:18:56.6597307Z Cache restored successfully
+2026-11-29T04:18:56.6650665Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-5b21d5551efd47967d3d76d4de249da955f4b9320692c8abad8a65f5decbf051
+2026-11-29T04:18:56.6875609Z ##[group]Run python -m pip install 'pip>=26.2.2'
+2026-11-29T04:18:56.6876041Z [36;1mpython -m pip install 'pip>=26.2.2'[0m
+2026-11-29T04:18:56.6911403Z shell: /usr/bin/bash -e {0}
+2026-11-29T04:18:56.6911667Z env:
+2026-11-29T04:18:56.6911857Z   VIRTUALENV: testvenv
+2026-11-29T04:18:56.6912124Z   TEST_DIR: /home/runner/work/scikit-learn/scikit-learn/tmp_folder
+2026-11-29T04:18:56.6912508Z   CCACHE_DIR: /home/runner/work/scikit-learn/scikit-learn/ccache
+2026-11-29T04:18:56.6912822Z   COVERAGE: true
+2026-11-29T04:18:56.6913219Z   JUNITXML: test-data.xml
+2026-11-29T04:18:56.6913469Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:56.6913832Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T04:18:56.6914180Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:56.6914485Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:56.6914836Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:56.6915143Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T04:18:56.6915426Z ##[endgroup]
+2026-11-29T04:18:57.1701232Z Requirement already satisfied: pip>=26.2.2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (26.3)
+2026-11-29T04:18:57.2559619Z ##[group]Run pip install -r build_tools/github/lint_lock.txt
+2026-11-29T04:18:57.2560048Z [36;1mpip install -r build_tools/github/lint_lock.txt[0m
+2026-11-29T04:18:57.2590613Z shell: /usr/bin/bash -e {0}
+2026-11-29T04:18:57.2590841Z env:
+2026-11-29T04:18:57.2591036Z   VIRTUALENV: testvenv
+2026-11-29T04:18:57.2591322Z   TEST_DIR: /home/runner/work/scikit-learn/scikit-learn/tmp_folder
+2026-11-29T04:18:57.2591697Z   CCACHE_DIR: /home/runner/work/scikit-learn/scikit-learn/ccache
+2026-11-29T04:18:57.2591977Z   COVERAGE: true
+2026-11-29T04:18:57.2592184Z   JUNITXML: test-data.xml
+2026-11-29T04:18:57.2592428Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:57.2592778Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T04:18:57.2593276Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:57.2593580Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:57.2593934Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:18:57.2594244Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T04:18:57.2594505Z ##[endgroup]
+2026-11-29T04:18:57.6705136Z Collecting codespell==2.4.1 (from -r build_tools/github/lint_lock.txt (line 7))
+2026-11-29T04:18:57.6715879Z   Using cached codespell-2.4.1-py3-none-any.whl.metadata (15 kB)
+2026-11-29T04:18:57.8967369Z Collecting cython==3.3.1 (from -r build_tools/github/lint_lock.txt (line 9))
+2026-11-29T04:18:57.8978725Z   Using cached cython-3.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+2026-11-29T04:18:57.9255604Z Collecting cython-lint==0.21.1 (from -r build_tools/github/lint_lock.txt (line 11))
+2026-11-29T04:18:57.9265161Z   Using cached cython_lint-0.21.1-py3-none-any.whl.metadata (5.4 kB)
+2026-11-29T04:18:57.9467662Z Collecting iniconfig==2.3.1 (from -r build_tools/github/lint_lock.txt (line 13))
+2026-11-29T04:18:57.9476910Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-29T04:18:57.9722210Z Collecting packaging==26.3 (from -r build_tools/github/lint_lock.txt (line 15))
+2026-11-29T04:18:57.9731784Z   Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-11-29T04:18:57.9944332Z Collecting pluggy==1.7.0 (from -r build_tools/github/lint_lock.txt (line 17))
+2026-11-29T04:18:57.9953684Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-29T04:18:58.0171892Z Collecting polib==1.2.0 (from -r build_tools/github/lint_lock.txt (line 19))
+2026-11-29T04:18:58.0182299Z   Using cached polib-1.2.0-py2.py3-none-any.whl.metadata (15 kB)
+2026-11-29T04:18:58.0392539Z Collecting pycodestyle==2.15.0 (from -r build_tools/github/lint_lock.txt (line 21))
+2026-11-29T04:18:58.0402185Z   Using cached pycodestyle-2.15.0-py2.py3-none-any.whl.metadata (4.5 kB)
+2026-11-29T04:18:58.0641151Z Collecting pygments==2.21.0 (from -r build_tools/github/lint_lock.txt (line 23))
+2026-11-29T04:18:58.0651354Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T04:18:58.1312105Z Collecting pyrefly==1.2.0 (from -r build_tools/github/lint_lock.txt (line 25))
+2026-11-29T04:18:58.1323675Z   Using cached pyrefly-1.2.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-11-29T04:18:58.1619295Z Collecting pytest==9.1.0 (from -r build_tools/github/lint_lock.txt (line 27))
+2026-11-29T04:18:58.1631048Z   Using cached pytest-9.1.0-py3-none-any.whl.metadata (7.6 kB)
+2026-11-29T04:18:58.5110947Z Collecting regex==2026.11.9 (from -r build_tools/github/lint_lock.txt (line 29))
+2026-11-29T04:18:58.5855204Z   Downloading regex-2026.11.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-29T04:18:58.8465066Z Collecting ruff==0.12.2 (from -r build_tools/github/lint_lock.txt (line 31))
+2026-11-29T04:18:58.8476947Z   Using cached ruff-0.12.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+2026-11-29T04:18:58.8708092Z Collecting sphinx-lint==1.0.2 (from -r build_tools/github/lint_lock.txt (line 33))
+2026-11-29T04:18:58.8717443Z   Using cached sphinx_lint-1.0.2-py3-none-any.whl.metadata (5.6 kB)
+2026-11-29T04:18:58.8928966Z Collecting tokenize-rt==6.2.0 (from -r build_tools/github/lint_lock.txt (line 35))
+2026-11-29T04:18:58.8938547Z   Using cached tokenize_rt-6.2.0-py2.py3-none-any.whl.metadata (4.0 kB)
+2026-11-29T04:18:58.9016303Z Using cached codespell-2.4.1-py3-none-any.whl (344 kB)
+2026-11-29T04:18:58.9026555Z Using cached cython-3.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+2026-11-29T04:18:58.9044792Z Using cached cython_lint-0.21.1-py3-none-any.whl (15 kB)
+2026-11-29T04:18:58.9053146Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-29T04:18:58.9061847Z Using cached packaging-26.3-py3-none-any.whl (129 kB)
+2026-11-29T04:18:58.9071491Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-29T04:18:58.9080357Z Using cached polib-1.2.0-py2.py3-none-any.whl (20 kB)
+2026-11-29T04:18:58.9088813Z Using cached pycodestyle-2.15.0-py2.py3-none-any.whl (31 kB)
+2026-11-29T04:18:58.9097482Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-29T04:18:58.9109650Z Using cached pyrefly-1.2.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.4 MB)
+2026-11-29T04:18:58.9160131Z Using cached pytest-9.1.0-py3-none-any.whl (386 kB)
+2026-11-29T04:18:58.9290971Z Downloading regex-2026.11.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (808 kB)
+2026-11-29T04:18:58.9783162Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 808.8/808.8 kB 26.9 MB/s  0:00:00
+2026-11-29T04:18:58.9793592Z Using cached ruff-0.12.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+2026-11-29T04:18:58.9836858Z Using cached sphinx_lint-1.0.2-py3-none-any.whl (20 kB)
+2026-11-29T04:18:58.9845521Z Using cached tokenize_rt-6.2.0-py2.py3-none-any.whl (6.0 kB)
+2026-11-29T04:18:59.0674099Z Installing collected packages: polib, tokenize-rt, ruff, regex, pyrefly, pygments, pycodestyle, pluggy, packaging, iniconfig, cython, codespell, sphinx-lint, pytest, cython-lint
+2026-11-29T04:19:01.1036748Z 
+2026-11-29T04:19:01.1052313Z Successfully installed codespell-2.4.1 cython-3.3.1 cython-lint-0.21.1 iniconfig-2.3.1 packaging-26.3 pluggy-1.7.0 polib-1.2.0 pycodestyle-2.15.0 pygments-2.21.0 pyrefly-1.2.0 pytest-9.1.0 regex-2026.11.9 ruff-0.12.2 sphinx-lint-1.0.2 tokenize-rt-6.2.0
+2026-11-29T04:19:01.2253157Z ##[group]Run ./build_tools/linting.sh
+2026-11-29T04:19:01.2253449Z [36;1m./build_tools/linting.sh[0m
+2026-11-29T04:19:01.2283326Z shell: /usr/bin/bash -e {0}
+2026-11-29T04:19:01.2283585Z env:
+2026-11-29T04:19:01.2283756Z   VIRTUALENV: testvenv
+2026-11-29T04:19:01.2284025Z   TEST_DIR: /home/runner/work/scikit-learn/scikit-learn/tmp_folder
+2026-11-29T04:19:01.2284366Z   CCACHE_DIR: /home/runner/work/scikit-learn/scikit-learn/ccache
+2026-11-29T04:19:01.2284633Z   COVERAGE: true
+2026-11-29T04:19:01.2284816Z   JUNITXML: test-data.xml
+2026-11-29T04:19:01.2285064Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:19:01.2285412Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T04:19:01.2285747Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:19:01.2286054Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:19:01.2286354Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T04:19:01.2286718Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T04:19:01.2286985Z ##[endgroup]
+2026-11-29T04:19:01.2350031Z ### Running the ruff linter ###
+2026-11-29T04:19:01.2350255Z 
+2026-11-29T04:19:01.4315246Z sklearn/linear_model/_sag.py:40:89: E501 Line too long (91 > 88)
+2026-11-29T04:19:01.4315756Z    |
+2026-11-29T04:19:01.4316043Z 38 |     total_weight = float(sample_weight.sum())
+2026-11-29T04:19:01.4316657Z 39 |     # Mean of scaled_prob is 1, as required by Vose's algorithm.
+2026-11-29T04:19:01.4317314Z 40 |     scaled_prob = (sample_weight.astype(np.float64, copy=False) / total_weight) * n_samples
+2026-11-29T04:19:01.4317967Z    |                                                                                         ^^^ E501
+2026-11-29T04:19:01.4318372Z 41 |
+2026-11-29T04:19:01.4318709Z 42 |     alias_index = np.arange(n_samples, dtype=np.int32)
+2026-11-29T04:19:01.4319090Z    |
+2026-11-29T04:19:01.4319244Z 
+2026-11-29T04:19:01.4319557Z sklearn/linear_model/tests/test_sag.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+2026-11-29T04:19:01.4319897Z    |
+2026-11-29T04:19:01.4320091Z  2 |   # SPDX-License-Identifier: BSD-3-Clause
+2026-11-29T04:19:01.4320335Z  3 |
+2026-11-29T04:19:01.4320487Z  4 | / import math
+2026-11-29T04:19:01.4320655Z  5 | | import re
+2026-11-29T04:19:01.4320823Z  6 | | import warnings
+2026-11-29T04:19:01.4321004Z  7 | |
+2026-11-29T04:19:01.4321167Z  8 | | import numpy as np
+2026-11-29T04:19:01.4321354Z  9 | | import pytest
+2026-11-29T04:19:01.4321528Z 10 | |
+2026-11-29T04:19:01.4321706Z 11 | | from sklearn.base import clone
+2026-11-29T04:19:01.4321965Z 12 | | from sklearn.exceptions import ConvergenceWarning
+2026-11-29T04:19:01.4322303Z 13 | | from sklearn.datasets import load_iris, make_blobs, make_classification
+2026-11-29T04:19:01.4322668Z 14 | | from sklearn.linear_model import LogisticRegression, Ridge
+2026-11-29T04:19:01.4323304Z 15 | | from sklearn.linear_model._sag import get_auto_step_size
+2026-11-29T04:19:01.4323787Z 16 | | from sklearn.multiclass import OneVsRestClassifier
+2026-11-29T04:19:01.4324226Z 17 | | from sklearn.preprocessing import LabelEncoder
+2026-11-29T04:19:01.4324700Z 18 | | from sklearn.utils import check_random_state, compute_class_weight
+2026-11-29T04:19:01.4325156Z 19 | | from sklearn.utils._testing import (
+2026-11-29T04:19:01.4325487Z 20 | |     assert_allclose,
+2026-11-29T04:19:01.4325775Z 21 | |     assert_almost_equal,
+2026-11-29T04:19:01.4326068Z 22 | |     assert_array_almost_equal,
+2026-11-29T04:19:01.4326381Z 23 | |     assert_array_equal,
+2026-11-29T04:19:01.4326642Z 24 | | )
+2026-11-29T04:19:01.4326897Z 25 | | from sklearn.utils.extmath import row_norms
+2026-11-29T04:19:01.4327292Z 26 | | from sklearn.utils.fixes import CSR_CONTAINERS
+2026-11-29T04:19:01.4327679Z    | |______________________________________________^ I001
+2026-11-29T04:19:01.4328005Z 27 |
+2026-11-29T04:19:01.4328232Z 28 |   iris = load_iris()
+2026-11-29T04:19:01.4328485Z    |
+2026-11-29T04:19:01.4329135Z    = help: Organize imports
+2026-11-29T04:19:01.4329321Z 
+2026-11-29T04:19:01.4329424Z Found 2 errors.
+2026-11-29T04:19:01.4329686Z [*] 1 fixable with the `--fix` option.
+2026-11-29T04:19:01.4344152Z Problems detected by ruff check, please fix them
+2026-11-29T04:19:01.4344443Z 
+2026-11-29T04:19:01.4344566Z ### Running the ruff formatter ###
+2026-11-29T04:19:01.4344785Z 
+2026-11-29T04:19:01.6958215Z 2 files would be reformatted, 963 files already formatted
+2026-11-29T04:19:01.6958609Z --- sklearn/linear_model/_sag.py
+2026-11-29T04:19:01.6973816Z +++ sklearn/linear_model/_sag.py
+2026-11-29T04:19:01.6974183Z @@ -37,7 +37,9 @@
+2026-11-29T04:19:01.6974449Z      n_samples = sample_weight.shape[0]
+2026-11-29T04:19:01.6974708Z      total_weight = float(sample_weight.sum())
+2026-11-29T04:19:01.6974998Z      # Mean of scaled_prob is 1, as required by Vose's algorithm.
+2026-11-29T04:19:01.6975405Z -    scaled_prob = (sample_weight.astype(np.float64, copy=False) / total_weight) * n_samples
+2026-11-29T04:19:01.6975775Z +    scaled_prob = (
+2026-11-29T04:19:01.6976031Z +        sample_weight.astype(np.float64, copy=False) / total_weight
+2026-11-29T04:19:01.6976304Z +    ) * n_samples
+2026-11-29T04:19:01.6976489Z  
+2026-11-29T04:19:01.6976695Z      alias_index = np.arange(n_samples, dtype=np.int32)
+2026-11-29T04:19:01.6976991Z      prob_threshold = np.empty(n_samples, dtype=np.float64)
+2026-11-29T04:19:01.6977246Z @@ -379,9 +381,7 @@
+2026-11-29T04:19:01.6977508Z      # Using a threshold also keeps existing tight tests and the random_state
+2026-11-29T04:19:01.6977828Z      # stream unchanged for nearly-uniform weights.
+2026-11-29T04:19:01.6978091Z      positive = sample_weight[sample_weight > 0]
+2026-11-29T04:19:01.6978350Z -    weight_skew = (
+2026-11-29T04:19:01.6978616Z -        float(positive.max() / positive.mean()) if positive.size else 1.0
+2026-11-29T04:19:01.6978900Z -    )
+2026-11-29T04:19:01.6979169Z +    weight_skew = float(positive.max() / positive.mean()) if positive.size else 1.0
+2026-11-29T04:19:01.6979526Z      use_weighted_sampling = weight_skew > 8.0
+2026-11-29T04:19:01.6979777Z      if use_weighted_sampling:
+2026-11-29T04:19:01.6980069Z          alias_index, prob_threshold = _build_alias_tables(sample_weight, X.dtype)
+2026-11-29T04:19:01.6980311Z 
+2026-11-29T04:19:01.6980405Z --- sklearn/linear_model/tests/test_sag.py
+2026-11-29T04:19:01.6980655Z +++ sklearn/linear_model/tests/test_sag.py
+2026-11-29T04:19:01.6980870Z @@ -891,7 +891,6 @@
+2026-11-29T04:19:01.6981086Z      assert_array_equal(scaled.n_iter_, unscaled.n_iter_)
+2026-11-29T04:19:01.6981324Z  
+2026-11-29T04:19:01.6981466Z  
+2026-11-29T04:19:01.6981611Z -
+2026-11-29T04:19:01.6981805Z  @pytest.mark.parametrize("solver", ["sag", "saga"])
+2026-11-29T04:19:01.6982130Z  @pytest.mark.parametrize("Estimator", [LogisticRegression, Ridge])
+2026-11-29T04:19:01.6982472Z  def test_sag_integer_sample_weight_matches_repeated_rows(
+2026-11-29T04:19:01.6982731Z @@ -972,9 +971,9 @@
+2026-11-29T04:19:01.6983082Z      assert np.all(n_iter < params["max_iter"])
+2026-11-29T04:19:01.6983315Z  
+2026-11-29T04:19:01.6983556Z      exact_solver = "cholesky" if Estimator is Ridge else "newton-cholesky"
+2026-11-29T04:19:01.6983856Z -    reference = Estimator(
+2026-11-29T04:19:01.6984099Z -        solver=exact_solver, alpha=params["alpha"], tol=1e-12
+2026-11-29T04:19:01.6984374Z -    ).fit(X, y, sample_weight=sample_weight)
+2026-11-29T04:19:01.6984707Z +    reference = Estimator(solver=exact_solver, alpha=params["alpha"], tol=1e-12).fit(
+2026-11-29T04:19:01.6985055Z +        X, y, sample_weight=sample_weight
+2026-11-29T04:19:01.6985278Z +    )
+2026-11-29T04:19:01.6985514Z      assert_allclose(est.coef_, reference.coef_, rtol=5e-2, atol=5e-2)
+2026-11-29T04:19:01.6985780Z  
+2026-11-29T04:19:01.6985926Z  
+2026-11-29T04:19:01.6986069Z @@ -1028,15 +1027,11 @@
+2026-11-29T04:19:01.6986255Z      nz = sample_weight != 0
+2026-11-29T04:19:01.6986494Z      X1, y1, sample_weight = X1[nz], y1[nz], sample_weight[nz]
+2026-11-29T04:19:01.6986738Z  
+2026-11-29T04:19:01.6986909Z -    params = dict(
+2026-11-29T04:19:01.6987692Z -        solver="saga", l1_ratio=1, alpha=1, max_iter=100, random_state=0
+2026-11-29T04:19:01.6988026Z -    )
+2026-11-29T04:19:01.6988273Z +    params = dict(solver="saga", l1_ratio=1, alpha=1, max_iter=100, random_state=0)
+2026-11-29T04:19:01.6988637Z      with warnings.catch_warnings(record=True) as caught:
+2026-11-29T04:19:01.6988942Z          warnings.simplefilter("always", ConvergenceWarning)
+2026-11-29T04:19:01.6989236Z          unweighted = LogisticRegression(**params).fit(X, y)
+2026-11-29T04:19:01.6989513Z -        weighted = LogisticRegression(**params).fit(
+2026-11-29T04:19:01.6989774Z -            X1, y1, sample_weight=sample_weight
+2026-11-29T04:19:01.6989994Z -        )
+2026-11-29T04:19:01.6990264Z +        weighted = LogisticRegression(**params).fit(X1, y1, sample_weight=sample_weight)
+2026-11-29T04:19:01.6990586Z  
+2026-11-29T04:19:01.7011598Z      assert not any(issubclass(w.category, ConvergenceWarning) for w in caught)
+2026-11-29T04:19:01.7012215Z      assert np.all(np.atleast_1d(unweighted.n_iter_) < params["max_iter"])
+2026-11-29T04:19:01.7012585Z 
+2026-11-29T04:19:01.7012789Z Problems detected by ruff format, please run ruff format and commit the result
+2026-11-29T04:19:01.7013325Z 
+2026-11-29T04:19:01.7013414Z ### Running pyrefly ###
+2026-11-29T04:19:01.7013540Z 
+2026-11-29T04:19:01.7271461Z  INFO Checking project configured at `/home/runner/work/scikit-learn/scikit-learn/pyproject.toml`
+2026-11-29T04:19:02.3852619Z  INFO 0 errors (2 suppressed, 28 warnings not shown)
+2026-11-29T04:19:02.3968784Z No problem detected by pyrefly
+2026-11-29T04:19:02.3969049Z 
+2026-11-29T04:19:02.3969183Z ### Running cython-lint ###
+2026-11-29T04:19:02.3969358Z 
+2026-11-29T04:19:08.2444336Z No problem detected by cython-lint
+2026-11-29T04:19:08.2444644Z 
+2026-11-29T04:19:08.2444763Z ### Running sphinx-lint ###
+2026-11-29T04:19:08.2444966Z 
+2026-11-29T04:19:09.1402373Z No problems found.
+2026-11-29T04:19:09.1576041Z No problem detected by sphinx-lint
+2026-11-29T04:19:09.1576294Z 
+2026-11-29T04:19:09.1576408Z ### Running codespell ###
+2026-11-29T04:19:09.1576597Z 
+2026-11-29T04:19:11.3064969Z doc/whats_new/upcoming_changes/sklearn.linear_model/35560.fix.rst:9: Summar ==> Summary, Summer
+2026-11-29T04:19:11.3136522Z Problems detected by codespell, please fix them
+2026-11-29T04:19:11.3136863Z 
+2026-11-29T04:19:11.3136998Z ### Checking for bad deprecation order ###
+2026-11-29T04:19:11.3137241Z 
+2026-11-29T04:19:11.3217541Z No problems detected related to deprecation order
+2026-11-29T04:19:11.3217886Z 
+2026-11-29T04:19:11.3218008Z ### Checking for default doctest directives ###
+2026-11-29T04:19:11.3218183Z 
+2026-11-29T04:19:11.3351240Z No problems detected related to doctest directives
+2026-11-29T04:19:11.3351568Z 
+2026-11-29T04:19:11.3351699Z ### Checking for joblib imports ###
+2026-11-29T04:19:11.3351928Z 
+2026-11-29T04:19:11.3524943Z No problems detected related to joblib imports
+2026-11-29T04:19:11.3525290Z 
+2026-11-29T04:19:11.3525440Z ### Linting completed ###
+2026-11-29T04:19:11.3525655Z 
+2026-11-29T04:19:11.3525761Z Linting failed
+2026-11-29T04:19:11.3525904Z 
+2026-11-29T04:19:11.3539477Z ##[error]Process completed with exit code 1.
+2026-11-29T04:19:11.3664958Z Post job cleanup.
+2026-11-29T04:19:11.4376633Z [command]/usr/bin/git version
+2026-11-29T04:19:11.4413382Z git version 2.56.1
+2026-11-29T04:19:11.4441776Z Temporarily overriding HOME='/home/runner/work/_temp/4564f169-7389-452a-8701-6bf3825f4526' before making global git config changes
+2026-11-29T04:19:11.4443172Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:19:11.4446660Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scikit-learn/scikit-learn
+2026-11-29T04:19:11.4476782Z Removing SSH command configuration
+2026-11-29T04:19:11.4481607Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:19:11.4511497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:19:11.4758311Z Removing HTTP extra header
+2026-11-29T04:19:11.4763114Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:19:11.4795986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:19:11.5036610Z Removing includeIf entries pointing to credentials config files
+2026-11-29T04:19:11.5042057Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:19:11.5066047Z includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path
+2026-11-29T04:19:11.5066667Z includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path
+2026-11-29T04:19:11.5067033Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T04:19:11.5067360Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T04:19:11.5074619Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path
+2026-11-29T04:19:11.5095361Z /home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:19:11.5103540Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b22a44a0\-ffc1\-4c14\-a021\-2235b0b06311\.config
+2026-11-29T04:19:11.5137375Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path
+2026-11-29T04:19:11.5157532Z /home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:19:11.5165092Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scikit-learn/scikit-learn/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b22a44a0\-ffc1\-4c14\-a021\-2235b0b06311\.config
+2026-11-29T04:19:11.5194590Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T04:19:11.5214773Z /github/runner_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:19:11.5220903Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b22a44a0\-ffc1\-4c14\-a021\-2235b0b06311\.config
+2026-11-29T04:19:11.5250229Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T04:19:11.5270773Z /github/runner_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config
+2026-11-29T04:19:11.5278237Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b22a44a0\-ffc1\-4c14\-a021\-2235b0b06311\.config
+2026-11-29T04:19:11.5309035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:19:11.5551881Z Removing credentials config '/home/runner/work/_temp/git-credentials-b22a44a0-ffc1-4c14-a021-2235b0b06311.config'
+2026-11-29T04:19:11.5715220Z Cleaning up orphan processes
