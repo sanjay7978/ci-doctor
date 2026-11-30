@@ -10,7 +10,8 @@
    Compare error signatures; if they don't match, stop (no guessing).
 6. **Repair loop** (`agent.repair()`, max 3 attempts):
    - build context: trimmed log + last-commit diff + relevant files (agent tools: read_file, grep, list_dir)
-   - the LLM returns a unified diff and a one-line explanation
+   - the LLM returns SEARCH/REPLACE edit blocks and a one-line explanation; we apply them to the
+     working tree and take `git diff` as the patch (small models write invalid unified diffs)
    - `guards.check_patch()` → reject if tampering is detected
    - `sandbox.apply_and_test()` → run the failing step + the full test suite
    - pass → done; fail → append the new error to the context and retry
@@ -22,6 +23,10 @@
 - `--cpus 2 --memory 2g`, 10-minute timeout per run
 - Network only during `pip install`, then `--network none` for the tests (two-phase run)
 - Mount the repo copy; never mount the host home or secrets
+
+- Docker failures (exit 125, daemon unreachable) raise `SandboxError` and abort the run — they
+  are never fed to the LLM as a test failure
+- Repo credentials go to git via `GIT_CONFIG_*` env vars, never argv/logs/.git/config
 
 ## Data model (SQLite `runs` table)
 id, created_at, repo, sha, run_id, failure_type, reproduced, attempts, fixed, cheat_rejections,

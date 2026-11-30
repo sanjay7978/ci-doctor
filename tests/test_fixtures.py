@@ -21,14 +21,14 @@ CASES = [
     ("pydantic_pydantic_46361333629", "lint", "pre-commit hook failed: lint"),
     ("pytest-dev_pytest_46273637594", "test",
      "FAILED testing/test_pytester.py::test_run_stdin_bytes_timeout"),
-    ("scikit-learn_scikit-learn_46224242592", "lint", "Found 2 errors"),
+    ("scikit-learn_scikit-learn_46224242592", "lint", "lint: E501, I001"),
     # our own repos that fail on purpose (github.com/sanjay7978/cidoc-test-*)
     ("sanjay7978_cidoc-test-import_46394410184", "import",
      "ImportError: cannot import name 'Iterable' from 'collections'"),
     ("sanjay7978_cidoc-test-deps_46394426989", "dependency",
      "Cannot install -r requirements.txt (line 1) and charset-normalizer==1.4.1"),
     ("sanjay7978_cidoc-test-logic_46394448115", "test", "AssertionError: assert 5.0 == 45.0"),
-    ("sanjay7978_cidoc-test-logic_46394448236", "lint", "Found 2 errors"),
+    ("sanjay7978_cidoc-test-logic_46394448236", "lint", "lint: F401, F541"),
     ("scikit-learn_scikit-learn_46281559819", "unknown", ""),
 ]
 

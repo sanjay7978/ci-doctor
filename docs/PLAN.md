@@ -15,12 +15,15 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
 `cidoc-test-logic` (failing test + ruff errors in a separate Lint workflow).
 
 ## Week 2 — Reproduce + fix loop
-- [ ] `sandbox.py`: clone at a commit, build a python:3.x container, install deps, run the failing command, capture output
-- [ ] Confirm reproduction (same error signature); stop if it can't be reproduced
-- [ ] `llm.py`: Ollama provider first (e.g. a Qwen2.5-Coder 7B model), then Gemini/Groq
-- [ ] `agent.py`: context tools (read_file, grep, last-commit diff) → patch as a unified diff → apply → rerun → retry up to 3 times
-- [ ] `guards.py`: wire it in; reject tampering patches
-- [ ] Fix your own test repos end-to-end from the CLI
+- [x] `sandbox.py`: clone at a commit, build a python:3.x container, install deps, run the failing command, capture output
+- [x] Confirm reproduction (same error signature); stop if it can't be reproduced
+- [x] `llm.py`: Ollama provider first (e.g. a Qwen2.5-Coder 7B model), then Gemini/Groq
+- [x] `agent.py`: context tools (read_file, grep, last-commit diff) → patch as a unified diff → apply → rerun → retry up to 3 times
+  _(LLM writes SEARCH/REPLACE blocks; git turns them into the unified diff)_
+- [x] `guards.py`: wire it in; reject tampering patches
+- [x] Fix your own test repos end-to-end from the CLI  _(4/4 with local qwen3:8b: import, dependency, test in 1 attempt; lint in 2)_
+- [ ] Regression check instead of "full suite must pass" (baseline failing tests vs. after); lint fixes currently skip the full-suite run
+- [ ] Smoke-test Gemini/Groq with real free-tier keys
 
 ## Week 3 — Make it real
 - [ ] `reporter.py` + `github_client`: open a PR on a new branch with the explanation; post a diagnosis comment when it can't fix

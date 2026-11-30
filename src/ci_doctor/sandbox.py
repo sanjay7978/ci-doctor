@@ -1,32 +1,260 @@
-"""Docker sandbox: reproduce a failure and verify a patch. (Week 2)
+"""Docker sandbox: reproduce a failure and verify a patch.
 
 Rules (see docs/ARCHITECTURE.md): python:<ver>-slim image, --cpus 2 --memory 2g,
-timeout, network only during dependency install, never mount host secrets.
+timeout, network only during dependency install, mount only the repo dir.
+Uses the docker CLI via subprocess (honours Docker Desktop's context socket).
 """
 
 from __future__ import annotations
 
+import base64
+import logging
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import tempfile
+import time
+import uuid
 from dataclasses import dataclass
+from pathlib import Path
+
+from .config import settings
+
+logger = logging.getLogger(__name__)
+
+_DEP_FILE = re.compile(
+    r"^[+-]{3} [ab]/(?:.*/)?(requirements[^/]*\.txt|constraints[^/]*\.txt|"
+    r"pyproject\.toml|setup\.py|setup\.cfg)\s*$",
+    re.MULTILINE,
+)
+_RESOURCES = ["--cpus", "2", "--memory", "2g"]
 
 
 @dataclass
 class RunResult:
-    exit_code: int
+    exit_code: int  # 0 = success; -1 = timeout; -2 = patch did not apply
     output: str
     seconds: float
+    phase: str = ""  # "install" | "test" | "apply"
 
 
-def prepare(repo_url: str, sha: str, workdir: str) -> str:
-    """TODO: git clone + checkout sha into workdir. Return the repo path."""
-    raise NotImplementedError
+class SandboxError(RuntimeError):
+    """Clone/setup failure (not a test failure)."""
 
 
-def reproduce(repo_path: str, command: str, python_version: str = "3.11") -> RunResult:
-    """TODO: phase 1 install deps (network on), phase 2 run the command (network off)."""
-    raise NotImplementedError
+_DOCKER_DOWN = re.compile(
+    r"Cannot connect to the Docker daemon|failed to connect to the docker API"
+    r"|error waiting for container", re.IGNORECASE)
 
 
-def apply_and_test(repo_path: str, diff: str, command: str, python_version: str = "3.11") -> RunResult:
-    """TODO: `git apply` the diff (fail cleanly if it doesn't apply), then rerun the failing
-    command AND the full test suite."""
-    raise NotImplementedError
+def _run(cmd: list[str], timeout: int | None = None, cwd: str | None = None,
+         env: dict[str, str] | None = None):
+    """Run a command, log it with its duration, return (CompletedProcess, seconds).
+
+    Secrets must go in ``env`` (never in ``cmd``): the command line is logged.
+    """
+    start = time.monotonic()
+    proc = subprocess.run(
+        cmd, check=False, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+        errors="replace", env={**os.environ, **env} if env else None,
+    )
+    secs = time.monotonic() - start
+    logger.info("%s -> %d in %.1fs", " ".join(cmd[:4]), proc.returncode, secs)
+    return proc, secs
+
+
+def _docker_run(args: list[str], name: str, phase: str, timeout: int | None) -> RunResult:
+    """Run `docker run` with a timeout; kill the container on expiry."""
+    timeout = timeout or settings.sandbox_timeout
+    start = time.monotonic()
+    try:
+        proc, secs = _run(["docker", "run", "--name", name, *args], timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        subprocess.run(["docker", "kill", name], check=False, capture_output=True)
+        out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        secs = time.monotonic() - start
+        return RunResult(-1, f"{out}\n[timeout after {timeout}s]", secs, phase)
+    output = proc.stdout + proc.stderr
+    if proc.returncode == 125 or _DOCKER_DOWN.search(output):
+        # 125 = docker itself failed (not the command inside): infrastructure, not a test result
+        raise SandboxError(f"Docker failed (exit {proc.returncode}): {output.strip()[-500:]}")
+    return RunResult(proc.returncode, output, secs, phase)
+
+
+def check_docker() -> None:
+    """Raise SandboxError unless the Docker daemon answers."""
+    try:
+        proc, _ = _run(["docker", "info", "--format", "{{.ServerVersion}}"], timeout=20)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise SandboxError(f"Docker is not available: {e}") from e
+    if proc.returncode != 0:
+        raise SandboxError("Docker is not running (start Docker Desktop): "
+                           + proc.stderr.strip()[-300:])
+
+
+def _rm(name: str) -> None:
+    subprocess.run(["docker", "rm", "-f", name], check=False, capture_output=True)
+
+
+def _redact(text: str, secret: str) -> str:
+    if not secret:
+        return text
+    b64 = base64.b64encode(f"x-access-token:{secret}".encode()).decode()
+    return text.replace(secret, "***").replace(b64, "***")
+
+
+def prepare(repo: str, sha: str, workdir: str = "workdir") -> str:
+    """Clone owner/name at sha into workdir; return the absolute repo path."""
+    from .github_client import _token
+
+    owner, name = repo.split("/", 1)
+    dest = Path(workdir).resolve() / f"{owner}_{name}_{sha[:7]}"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    token = _token()  # "" for public-only use
+    env = None
+    if token:  # via git's env config so the token is never in argv, logs or .git/config
+        auth = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+        env = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.extraHeader",
+               "GIT_CONFIG_VALUE_0": f"Authorization: Basic {auth}"}
+    url = f"https://github.com/{repo}.git"
+    steps = ((["git", "clone", "-q", url, str(dest)], env),
+             (["git", "-C", str(dest), "checkout", "-q", sha], None))
+    for cmd, step_env in steps:
+        proc, _ = _run(cmd, timeout=settings.sandbox_timeout, env=step_env)
+        step = cmd[1:]
+        if proc.returncode != 0:
+            raise SandboxError(_redact(f"git {step[0]} failed: {proc.stderr.strip()}", token))
+    return str(dest)
+
+
+def default_install_command(repo_path: str) -> str:
+    """Build a pip install shell command from what the repo root declares."""
+    root = Path(repo_path)
+    pip = "pip install -q --disable-pip-version-check --no-input"
+    parts: list[str] = []
+    reqs = sorted(root.glob("requirements*.txt"))
+    for r in reqs:
+        parts.append(f"{pip} -r {shlex.quote(r.name)}")
+    has_pyproject = (root / "pyproject.toml").exists()
+    if (root / "setup.py").exists() or (
+        has_pyproject and "[build-system]" in (root / "pyproject.toml").read_text(errors="ignore")
+    ):
+        parts.append(f"({pip} -e '.[dev,test]' || {pip} -e .)")
+    if not any("pytest" in r.read_text(errors="ignore") for r in reqs):
+        parts.append(f"{pip} pytest")
+    return " && ".join(parts)
+
+
+def build_env(
+    repo_path: str,
+    install_cmd: str | None = None,
+    python_version: str = "3.11",
+    timeout: int | None = None,
+) -> tuple[str, RunResult]:
+    """Phase 1 (network on): install deps, commit the container as an image."""
+    install_cmd = install_cmd or default_install_command(repo_path)
+    tag = uuid.uuid4().hex[:8]
+    name = f"cidoc-{tag}"
+    args = [
+        *_RESOURCES, "-v", f"{repo_path}:/work", "-w", "/work",
+        f"python:{python_version}-slim", "sh", "-c", install_cmd,
+    ]  # fmt: skip
+    try:
+        result = _docker_run(args, name, "install", timeout)
+        image = ""
+        if result.exit_code == 0:
+            image = f"cidoc-env:{tag}"
+            proc, _ = _run(["docker", "commit", name, image])
+            if proc.returncode != 0:
+                raise SandboxError(f"docker commit failed: {proc.stderr.strip()}")
+    finally:
+        _rm(name)
+    return image, result
+
+
+def run_in_env(image: str, repo_path: str, command: str, timeout: int | None = None) -> RunResult:
+    """Phase 2 (network off): run `command` in the prepared image."""
+    name = f"cidoc-{uuid.uuid4().hex[:8]}"
+    args = [
+        "--rm", "--network", "none", *_RESOURCES, "-e", "PYTHONDONTWRITEBYTECODE=1",
+        "-v", f"{repo_path}:/work", "-w", "/work", image, "sh", "-c", command,
+    ]  # fmt: skip
+    try:
+        return _docker_run(args, name, "test", timeout)
+    finally:
+        _rm(name)
+
+
+def reproduce(
+    repo_path: str, command: str, install_cmd: str | None = None, python_version: str = "3.11"
+) -> tuple[str, RunResult]:
+    """Install then run `command`; a failed install is itself the reproduction."""
+    image, install = build_env(repo_path, install_cmd, python_version)
+    if not image:
+        return "", install
+    return image, run_in_env(image, repo_path, command)
+
+
+def apply_patch(repo_path: str, diff: str) -> RunResult:
+    """`git apply` the diff on the host; exit_code -2 if it does not apply."""
+    if not diff.endswith("\n"):
+        diff += "\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".diff", delete=False) as f:
+        f.write(diff)
+    try:
+        proc, secs = _run(
+            ["git", "apply", "--recount", "--whitespace=nowarn", f.name], cwd=repo_path
+        )
+    finally:
+        Path(f.name).unlink(missing_ok=True)
+    if proc.returncode != 0:
+        return RunResult(-2, proc.stderr + proc.stdout, secs, "apply")
+    return RunResult(0, "", secs, "apply")
+
+
+def reset(repo_path: str) -> None:
+    """Restore a pristine checkout between attempts."""
+    _run(["git", "checkout", "--", "."], cwd=repo_path)
+    _run(["git", "clean", "-fdq", "-e", "*.egg-info"], cwd=repo_path)
+
+
+def touches_dependencies(diff: str) -> bool:
+    """True if the diff modifies dependency/packaging files."""
+    return bool(_DEP_FILE.search(diff))
+
+
+def apply_and_test(
+    repo_path: str,
+    image: str,
+    diff: str,
+    command: str,
+    install_cmd: str | None = None,
+    python_version: str = "3.11",
+    full_suite: bool = True,
+) -> tuple[str, RunResult]:
+    """Reset, apply the diff, rebuild env if needed, run command then the full suite."""
+    reset(repo_path)
+    applied = apply_patch(repo_path, diff)
+    if applied.exit_code != 0:
+        return image, applied
+    if touches_dependencies(diff) or not image:
+        image, install = build_env(repo_path, install_cmd, python_version)
+        if not image:
+            return "", install
+    result = run_in_env(image, repo_path, command)
+    if full_suite and result.exit_code == 0 and command.strip() not in ("pytest", "pytest -q", "python -m pytest -q"):
+        full = run_in_env(image, repo_path, "python -m pytest -q")
+        full.output = f"{result.output}\n{full.output}"
+        full.seconds += result.seconds
+        result = full
+    return image, result
+
+
+def cleanup_image(image: str) -> None:
+    """Remove an environment image, ignoring errors."""
+    if image:
+        subprocess.run(["docker", "rmi", "-f", image], check=False, capture_output=True)

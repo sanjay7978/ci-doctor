@@ -34,3 +34,47 @@ def test_flaky_is_skipped():
     ftype = classifier.classify("Error: connect ETIMEDOUT 140.82.112.3:443")
     assert ftype == classifier.FailureType.FLAKY_INFRA
     assert not classifier.should_attempt(ftype)
+
+
+STEPS_LOG = "\n".join([  # noqa: FLY002
+    "##[group]Run actions/setup-python@v5",
+    "with:",
+    "  python-version: 3.11",
+    "##[endgroup]",
+    "Successfully set up CPython (3.11.18)",
+    "##[group]Run pip install -r requirements.txt",
+    "\x1b[36;1mpip install -r requirements.txt\x1b[0m",
+    "shell: /usr/bin/bash -e {0}",
+    "##[endgroup]",
+    "##[group]Run ruff check .",
+    "\x1b[36;1mruff check .\x1b[0m",
+    "shell: /usr/bin/bash -e {0}",
+    "##[endgroup]",
+    "shop/cart.py:3:8: F401 [*] `os` imported but unused",
+    "shop/cart.py:13:30: F541 [*] f-string without any placeholders",
+    "Found 2 errors.",
+    "##[error]Process completed with exit code 1.",
+    "Post job cleanup.",
+])
+
+
+def test_parse_steps_and_commands():
+    steps = log_parser.parse_steps(STEPS_LOG)
+    assert [st.is_action for st in steps] == [True, False, False]
+    assert [st.failed for st in steps] == [False, False, True]
+    assert log_parser.failing_command(STEPS_LOG) == "ruff check ."
+    assert log_parser.install_commands(STEPS_LOG) == ["pip install -r requirements.txt"]
+    assert log_parser.python_version(STEPS_LOG) == "3.11"
+
+
+def test_lint_signature_lists_rule_codes():
+    text = log_parser.extract_error_context(STEPS_LOG)
+    assert text.startswith("##[group]Run ruff check .")
+    assert log_parser.error_signature(text) == "lint: F401, F541"
+
+
+def test_signatures_match():
+    assert log_parser.signatures_match("lint: F401", "lint: F401")
+    assert log_parser.signatures_match("ImportError: x", "ImportError: x (y)")
+    assert not log_parser.signatures_match("", "")
+    assert not log_parser.signatures_match("lint: F401", "AssertionError: 1 == 2")

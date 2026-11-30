@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from dataclasses import dataclass
 
 # GitHub Actions log lines start with an ISO timestamp, e.g. 2026-11-30T06:23:53.3828Z
 _TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z\s?")
@@ -56,6 +57,70 @@ def failed_step_lines(lines: list[str]) -> list[str]:
     return lines[start : err + 1]
 
 
+@dataclass
+class Step:
+    """A `run:` or `uses:` step as it appears in a GitHub Actions log."""
+
+    header: str           # text after "##[group]Run "
+    script: str           # the full shell script ("" for `uses:` actions)
+    failed: bool = False
+
+    @property
+    def is_action(self) -> bool:
+        return bool(_ACTION.match(self.header))
+
+
+_ACTION = re.compile(r"^[\w.-]+/[\w./-]+@\S+$")
+_INSTALL = re.compile(r"\b(pip|pip3|uv pip|poetry|pipenv)\s+(install|sync)\b|\buv sync\b")
+
+
+def parse_steps(log: str) -> list[Step]:
+    """All `Run` steps of a job log, in order, with the failed one marked."""
+    lines = [clean_line(line) for line in log.splitlines()]
+    end = next((i for i, line in enumerate(lines) if _CLEANUP.match(line)), len(lines))
+    steps: list[Step] = []
+    i = 0
+    while i < end:
+        if _STEP_START.match(lines[i]):
+            header = lines[i][len("##[group]Run "):].strip()
+            script: list[str] = []
+            j = i + 1
+            while j < end and not lines[j].startswith(("shell:", "##[endgroup]", "with:")):
+                script.append(lines[j])
+                j += 1
+            is_shell = j < end and lines[j].startswith("shell:")
+            steps.append(Step(header, "\n".join(script).strip() if is_shell else ""))
+        elif _STEP_FAILED.match(lines[i]) and steps and not any(st.failed for st in steps):
+            steps[-1].failed = True
+        i += 1
+    return steps
+
+
+def failing_command(log: str) -> str:
+    """The shell script of the step that failed ("" if it was a `uses:` action)."""
+    failed = next((st for st in parse_steps(log) if st.failed), None)
+    return failed.script if failed else ""
+
+
+def install_commands(log: str) -> list[str]:
+    """Dependency-install scripts that ran up to and including the failed step."""
+    out: list[str] = []
+    for st in parse_steps(log):
+        if st.script and _INSTALL.search(st.script):
+            out.append(st.script)
+        if st.failed:
+            break
+    return out
+
+
+def python_version(log: str, default: str = "3.11") -> str:
+    """Python version used by setup-python, e.g. "3.11"."""
+    text = "\n".join(clean_line(line) for line in log.splitlines()[:3000])
+    m = re.search(r"Successfully set up CPython \((\d+\.\d+)", text) or re.search(
+        r"python-version:\s*['\"]?(\d+\.\d+)", text)
+    return m.group(1) if m else default
+
+
 def extract_error_context(
     log: str, before: int = 5, after: int = 15, max_chars: int = 12_000
 ) -> str:
@@ -75,7 +140,7 @@ def extract_error_context(
     keep.update(range(max(0, len(lines) - 20), len(lines)))  # always keep the tail
 
     out: list[str] = []
-    prev = -2
+    prev = -1
     for i in sorted(keep):
         if i != prev + 1:
             out.append("...")
@@ -95,6 +160,7 @@ _HOOK = re.compile(r"^- hook id:\s*(\S+)")
 _PYTEST_FAILED = re.compile(r"^FAILED (\S+)")
 _PIP = re.compile(r"^ERROR: (Cannot install .+?)(?: because .*)?$"
                   r"|^ERROR: (Could not find a version .+|No matching distribution .+)")
+_LINT_CODE = re.compile(r"^\S+\.py:\d+:\d+: ([A-Z]{1,3}\d{2,4})\b")
 _SUMMARY = re.compile(r"(\d+ failed.*?)\s*=*$|(Found \d+ errors?.*)")
 
 
@@ -109,7 +175,8 @@ def error_signature(text: str) -> str:
 
     Tried in order: a pytest ``E   pkg.SomeError: msg`` line, any
     ``SomeError: msg`` line (last one wins: the innermost traceback frame),
-    a pip resolver error, a failed pre-commit hook, the first ``FAILED test::id``, then a summary
+    a pip resolver error, a failed pre-commit hook, the first ``FAILED test::id``, ruff/flake8 rule
+    codes, then a summary
     like "1 failed, 10 passed" or "Found 2 errors".
     Example: "ModuleNotFoundError: No module named 'foo'".
     """
@@ -131,8 +198,18 @@ def error_signature(text: str) -> str:
         m = _PYTEST_FAILED.match(line)
         if m:
             return _normalize(f"FAILED {m.group(1)}")
+    codes = sorted({m.group(1) for line in lines if (m := _LINT_CODE.match(line))})
+    if codes:
+        return _normalize("lint: " + ", ".join(codes))
     for line in reversed(lines):
         m = _SUMMARY.search(line)
         if m:
             return _normalize(m.group(1) or m.group(2))
     return ""
+
+
+def signatures_match(expected: str, actual: str) -> bool:
+    """Did the sandbox reproduce the CI failure? Signatures are already normalized."""
+    if not expected or not actual:
+        return False
+    return expected == actual or expected in actual or actual in expected
