@@ -3,7 +3,7 @@
 Tick items off as you go. Every week should end with something runnable.
 
 ## Week 1 — Read failures
-- [ ] Set up the repo: venv, `pip install -e .[dev]`, pytest passing, push to GitHub  _(venv + tests done; git init/push pending)_
+- [x] Set up the repo: venv, `pip install -e .[dev]`, pytest passing, push to GitHub
 - [x] `github_client.py`: list failed workflow runs for a repo; download a job's log
 - [x] `log_parser.py`: finish/tune the trimming on 10 real failed logs (save them to `tests/fixtures/`)
 - [x] `classifier.py`: rule-based first (regexes for ImportError, ModuleNotFoundError, AssertionError, ruff/flake8, pip resolver, timeouts); add an LLM fallback later
