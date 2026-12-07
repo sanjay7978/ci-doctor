@@ -260,6 +260,7 @@ def repair(
     python_version: str = "3.11",
     max_attempts: int = 3,
     full_suite: bool = True,
+    baseline: set[str] | None = None,
 ) -> RepairResult:
     """Ask the LLM for a patch, guard it, verify it in the sandbox; retry with feedback.
 
@@ -305,7 +306,8 @@ def repair(
         t0 = time.monotonic()
         result.image, run = sandbox.apply_and_test(
             repo_path, result.image, attempt.diff, command,
-            install_cmd=install_cmd, python_version=python_version, full_suite=full_suite)
+            install_cmd=install_cmd, python_version=python_version, full_suite=full_suite,
+            baseline=baseline)
         attempt.test_seconds = time.monotonic() - t0
         logger.info("attempt %d: sandbox %s exit=%d in %.1fs", n, run.phase, run.exit_code,
                     attempt.test_seconds)
@@ -314,6 +316,10 @@ def repair(
             result.fixed, result.diff, result.explanation = True, attempt.diff, attempt.explanation
             return result
         new_error = log_parser.extract_error_context(run.output, max_chars=4_000)
+        regression = next((ln for ln in run.output.splitlines()
+                           if ln.startswith("[ci-doctor] REGRESSION")), "")
+        if regression:  # the target passed but other tests broke: say which, up front
+            new_error = f"{regression.removeprefix('[ci-doctor] ')}\n{new_error}"
         attempt.feedback = f"Still failing ({run.phase} phase, exit {run.exit_code}):\n{new_error}"
 
     sandbox.reset(repo_path)

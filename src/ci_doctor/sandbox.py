@@ -227,6 +227,57 @@ def touches_dependencies(diff: str) -> bool:
     return bool(_DEP_FILE.search(diff))
 
 
+SUITE_COMMAND = "python -m pytest -q -rfE -p no:cacheprovider"
+_SUITE_COMMANDS = {"pytest", "pytest -q", "python -m pytest", "python -m pytest -q"}
+_FAILED_LINE = re.compile(r"^(?:FAILED|ERROR) (\S+)", re.MULTILINE)
+# pytest exit codes: 0 all passed, 1 some tests failed, 5 no tests collected;
+# 2/3/4 (interrupted, internal error, usage error) mean we don't know which tests fail.
+_PYTEST_KNOWN = {0, 1, 5}
+
+
+def failing_tests(output: str) -> set[str]:
+    """Test ids from pytest's `-rfE` short summary (FAILED/ERROR lines)."""
+    return set(_FAILED_LINE.findall(output))
+
+
+def suite_baseline(repo_path: str, image: str) -> set[str] | None:
+    """Tests that already fail before any patch, or None if the suite can't tell us.
+
+    None means "unknown": the patch must then make the whole suite pass (strict mode).
+    """
+    if not image:
+        return None
+    run = run_in_env(image, repo_path, SUITE_COMMAND)
+    if run.exit_code not in _PYTEST_KNOWN:
+        logger.info("baseline suite exit %d: no baseline, strict mode", run.exit_code)
+        return None
+    failing = failing_tests(run.output)
+    if run.exit_code == 1 and not failing:  # failed but the summary didn't parse
+        return None
+    logger.info("baseline: %d test(s) already failing", len(failing))
+    return failing
+
+
+def _check_suite(run: RunResult, baseline: set[str] | None) -> RunResult:
+    """Turn a full-suite run into pass/fail: only NEW failures count when a baseline exists."""
+    if run.exit_code == 5:  # no tests collected: nothing to regress
+        run.exit_code = 0
+    if run.exit_code != 1 or baseline is None:
+        return run
+    failing = failing_tests(run.output)
+    if not failing:  # exit 1 but the summary didn't parse: be strict
+        return run
+    new = failing - baseline
+    if not new:
+        run.output += f"\n[ci-doctor] only tests that already failed before the patch still fail " \
+                      f"({len(baseline)} in baseline): no regression"
+        run.exit_code = 0
+        return run
+    run.output += ("\n[ci-doctor] REGRESSION: the patch broke test(s) that passed before: "
+                   + ", ".join(sorted(new)))
+    return run
+
+
 def apply_and_test(
     repo_path: str,
     image: str,
@@ -235,8 +286,13 @@ def apply_and_test(
     install_cmd: str | None = None,
     python_version: str = "3.11",
     full_suite: bool = True,
+    baseline: set[str] | None = None,
 ) -> tuple[str, RunResult]:
-    """Reset, apply the diff, rebuild env if needed, run command then the full suite."""
+    """Reset, apply the diff, rebuild env if needed, run command then the full suite.
+
+    With a ``baseline`` (tests already failing before the patch), the suite passes when
+    no test outside the baseline fails; without one, the whole suite must pass.
+    """
     reset(repo_path)
     applied = apply_patch(repo_path, diff)
     if applied.exit_code != 0:
@@ -246,8 +302,8 @@ def apply_and_test(
         if not image:
             return "", install
     result = run_in_env(image, repo_path, command)
-    if full_suite and result.exit_code == 0 and command.strip() not in ("pytest", "pytest -q", "python -m pytest -q"):
-        full = run_in_env(image, repo_path, "python -m pytest -q")
+    if full_suite and result.exit_code == 0 and command.strip() not in _SUITE_COMMANDS:
+        full = _check_suite(run_in_env(image, repo_path, SUITE_COMMAND), baseline)
         full.output = f"{result.output}\n{full.output}"
         full.seconds += result.seconds
         result = full

@@ -123,10 +123,14 @@ def fix(
             sandbox.cleanup_image(image)
             raise typer.Exit(1)
 
+        baseline = sandbox.suite_baseline(path, image)
+        print("[bold]Baseline:[/bold] " + (
+            "unknown (whole suite must pass)" if baseline is None
+            else f"{len(baseline)} test(s) already failing before the patch"))
         result = agent.repair(
             path, image, text, command, llm=get_llm(provider, model),
             failure_type=ftype.value, install_cmd=install_cmd, python_version=pyver,
-            max_attempts=max_attempts, full_suite=ftype is not classifier.FailureType.LINT)
+            max_attempts=max_attempts, baseline=baseline)
         sandbox.cleanup_image(result.image)
     except (github_client.GitHubError, sandbox.SandboxError, LLMError) as e:
         print(f"[red]{e}[/red]")

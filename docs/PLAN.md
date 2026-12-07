@@ -22,12 +22,18 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
   _(LLM writes SEARCH/REPLACE blocks; git turns them into the unified diff)_
 - [x] `guards.py`: wire it in; reject tampering patches
 - [x] Fix your own test repos end-to-end from the CLI  _(4/4 with local qwen3:8b: import, dependency, test in 1 attempt; lint in 2)_
-- [ ] Regression check instead of "full suite must pass" (baseline failing tests vs. after); lint fixes currently skip the full-suite run
+- [x] Regression check instead of "full suite must pass" (baseline failing tests vs. after); lint fixes now run the suite too
 - [ ] Smoke-test Gemini/Groq with real free-tier keys
 
 ## Week 3 — Make it real
 - [ ] `reporter.py` + `github_client`: open a PR on a new branch with the explanation; post a diagnosis comment when it can't fix
-- [ ] Trigger: the `docs/examples/ci-doctor-trigger.yml` example (workflow_run on failure), or a small FastAPI webhook
+- [ ] Package as a GitHub Action (the trigger; no server to host):
+  - `action.yml` at the repo root (composite action): inputs `llm`, `api-key`, `model`, `max-attempts`; installs CI Doctor and runs `ci-doctor fix ${{ github.repository }} --run-id <failed run id>`
+  - Runs on the target repo's own runner (Docker is on `ubuntu-latest`), triggered by `workflow_run` with `conclusion == 'failure'`; needs `contents: write`, `pull-requests: write`, `actions: read`
+  - Use the built-in `GITHUB_TOKEN`; the LLM key comes from a repo secret
+  - Rewrite `docs/examples/ci-doctor-trigger.yml` to `uses:` the Action instead of POSTing to a webhook
+  - Guard against loops: skip runs on CI Doctor's own `ci-doctor/*` branches
+  - Test end to end on one of the test repos, then tag `v1`
 - [ ] `store.py`: SQLite log of every run
 - [ ] Simple dashboard (Streamlit is fine): runs, fix rate, failure types, attempts, time
 - [ ] Onboard 3–5 friends' repos (ask first: do they use GitHub Actions?)
@@ -36,6 +42,7 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
 - [ ] `benchmark/`: load the Long Code Arena CI-builds-repair or CI-Repair-Bench subset (Python only)
 - [ ] Run 2–3 models (local 7B vs. Gemini/Groq free tier); record fix rate, cheat rate, tokens, time
 - [ ] Ablation: with vs. without log trimming; with vs. without retry feedback
+- [ ] Publish the Action to the GitHub Marketplace; README gets a 2-minute "Install" section (copy workflow + add secret)
 - [ ] Update README results table, record a 60-second demo GIF, write a short blog post
 - [ ] Resume line: "Built a free, self-hosted CI repair agent with sandboxed verification; X% fix rate on N benchmark failures, 0 test-tampering patches merged, used on M real repos."
 

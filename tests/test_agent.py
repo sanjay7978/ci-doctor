@@ -130,7 +130,7 @@ def test_repair_rejects_cheat_then_fixes(repo, monkeypatch):
     applied: list[str] = []
 
     def fake_apply_and_test(repo_path, image, diff, command, install_cmd=None,
-                            python_version="3.11", full_suite=True):
+                            python_version="3.11", full_suite=True, baseline=None):
         applied.append(diff)
         return image, sandbox.RunResult(0, "1 passed", 0.1, "test")
 
@@ -158,3 +158,15 @@ def test_repair_feeds_back_new_error_and_gives_up(repo, monkeypatch):
     assert [a.outcome for a in result.history] == ["failed", "no_edit", "failed"]
     assert "assert 4.5 == 45.0" in llm.prompts[1]
     assert Path(repo, "shop/cart.py").read_text() == CART
+
+
+def test_repair_puts_regression_first_in_feedback(repo, monkeypatch):
+    out = ("E   AssertionError: assert 1 == 2\n1 failed\n"
+           "[ci-doctor] REGRESSION: the patch broke test(s) that passed before: tests/test_a.py::test_y")
+    monkeypatch.setattr(sandbox, "apply_and_test",
+                        lambda *a, **k: ("img", sandbox.RunResult(1, out, 0.1, "test")))
+    llm = FakeLLM([FIX, FIX])
+    agent.repair(repo, "img", "E   assert 5.0 == 45.0", "ruff check .", llm=llm,
+                 max_attempts=2, baseline={"tests/test_cart.py::test_discount"})
+    assert "REGRESSION: the patch broke test(s) that passed before: tests/test_a.py::test_y" \
+        in llm.prompts[1]

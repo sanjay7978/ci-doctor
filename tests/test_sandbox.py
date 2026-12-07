@@ -152,3 +152,78 @@ def test_test_failure_is_not_infra(monkeypatch):
     monkeypatch.setattr(sandbox.subprocess, "run",
                         lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1, "1 failed", ""))
     assert sandbox.run_in_env("img", "/tmp", "pytest -q").exit_code == 1
+
+
+SUITE_OUT = """F.F
+=========================== short test summary info ============================
+FAILED tests/test_a.py::test_x - assert 1 == 2
+FAILED tests/test_b.py::test_y[param-1] - KeyError: 'k'
+ERROR tests/test_c.py - ImportError: cannot import name 'z'
+2 failed, 1 passed, 1 error in 0.12s
+"""
+
+
+def test_failing_tests_parses_summary():
+    assert sandbox.failing_tests(SUITE_OUT) == {
+        "tests/test_a.py::test_x", "tests/test_b.py::test_y[param-1]", "tests/test_c.py"}
+    assert sandbox.failing_tests("3 passed in 0.1s") == set()
+
+
+def _run(code: int, out: str = SUITE_OUT) -> sandbox.RunResult:
+    return sandbox.RunResult(code, out, 1.0, "test")
+
+
+def test_check_suite_only_new_failures_count():
+    old = sandbox.failing_tests(SUITE_OUT)
+    assert sandbox._check_suite(_run(1), old).exit_code == 0          # same failures as before
+    assert sandbox._check_suite(_run(1), old | {"extra"}).exit_code == 0  # some got fixed
+    res = sandbox._check_suite(_run(1), {"tests/test_a.py::test_x"})
+    assert res.exit_code == 1 and "REGRESSION" in res.output and "test_c.py" in res.output
+
+
+def test_check_suite_strict_without_baseline_or_summary():
+    assert sandbox._check_suite(_run(1), None).exit_code == 1          # no baseline: strict
+    assert sandbox._check_suite(_run(1, "1 failed"), set()).exit_code == 1  # unparsed: strict
+    assert sandbox._check_suite(_run(2), set()).exit_code == 2         # collection error
+    assert sandbox._check_suite(_run(5, "no tests ran"), None).exit_code == 0
+    assert sandbox._check_suite(_run(0, "3 passed"), None).exit_code == 0
+
+
+def test_suite_baseline(monkeypatch):
+    calls = []
+    def fake(image, repo, cmd, timeout=None):
+        calls.append(cmd)
+        return outputs.pop(0)
+    monkeypatch.setattr(sandbox, "run_in_env", fake)
+    outputs = [_run(1), _run(2, "Interrupted: 1 error"), _run(1, "1 failed"), _run(0, "3 passed")]
+    assert sandbox.suite_baseline("r", "img") == sandbox.failing_tests(SUITE_OUT)
+    assert sandbox.suite_baseline("r", "img") is None   # collection error: unknown
+    assert sandbox.suite_baseline("r", "img") is None   # summary missing: unknown
+    assert sandbox.suite_baseline("r", "img") == set()
+    assert sandbox.suite_baseline("r", "") is None and len(calls) == 4
+    assert "-rfE" in calls[0]
+
+
+@pytest.mark.docker
+@needs_docker
+def test_baseline_allows_preexisting_failure_but_catches_regression(git_repo: Path):
+    (git_repo / "requirements.txt").write_text("pytest==8.3.3\n")
+    (git_repo / "lib.py").write_text("x=1\n")
+    (git_repo / "test_old.py").write_text("def test_old():\n    assert False\n")
+    (git_repo / "test_lib.py").write_text("import lib\n\ndef test_lib():\n    assert lib.x == 1\n")
+    _git(git_repo, "add", ".")
+    _git(git_repo, "commit", "-qm", "lint error + unrelated failing test")
+    repo = str(git_repo)
+    lint = "python -c \"import sys; sys.exit(0 if 'x = 1' in open('lib.py').read() else 1)\""
+    image, _ = sandbox.reproduce(repo, lint)
+    try:
+        baseline = sandbox.suite_baseline(repo, image)
+        assert baseline == {"test_old.py::test_old"}
+        good = "--- a/lib.py\n+++ b/lib.py\n@@ -1 +1 @@\n-x=1\n+x = 1\n"
+        image, res = sandbox.apply_and_test(repo, image, good, lint, baseline=baseline)
+        assert res.exit_code == 0, res.output
+        bad = "--- a/lib.py\n+++ b/lib.py\n@@ -1 +1,2 @@\n-x=1\n+x = 1\n+x = 2\n"
+        image, res = sandbox.apply_and_test(repo, image, bad, lint, baseline=baseline)
+        assert res.exit_code == 1 and "REGRESSION" in res.output and "test_lib" in res.output
+    finally:
+        sandbox.cleanup_image(image)
