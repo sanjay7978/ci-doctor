@@ -20,6 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 dashboard = ["streamlit>=1.35"]
+bench = ["pyarrow>=15", "pyyaml>=6"]
 
 [project.scripts]
 ci-doctor = "ci_doctor.cli:app"

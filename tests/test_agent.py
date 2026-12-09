@@ -170,3 +170,34 @@ def test_repair_puts_regression_first_in_feedback(repo, monkeypatch):
                  max_attempts=2, baseline={"tests/test_cart.py::test_discount"})
     assert "REGRESSION: the patch broke test(s) that passed before: tests/test_a.py::test_y" \
         in llm.prompts[1]
+
+
+def test_repair_autofix_fixes_lint_without_llm(repo, monkeypatch):
+    ran = []
+
+    def fake_run_in_env(image, repo_path, command, timeout=None):
+        ran.append(command)
+        Path(repo_path, "shop/cart.py").write_text(CART.replace("\n\n\n", "\n\n", 1) + "# fmt\n")
+        return sandbox.RunResult(0, "", 0.1, "test")
+
+    monkeypatch.setattr(sandbox, "run_in_env", fake_run_in_env)
+    monkeypatch.setattr(sandbox, "apply_and_test", lambda *a, **k: (
+        "img", sandbox.RunResult(0, "All checks passed!", 0.1, "test")))
+    llm = FakeLLM([])  # the LLM must not be called
+    result = agent.repair(repo, "img", "shop/cart.py:1:1: I001 unsorted", "ruff check .",
+                          llm=llm, failure_type="lint")
+    assert result.fixed and result.autofix and result.attempts == 0
+    assert ran == ["ruff check --fix .; true"] and "# fmt" in result.diff
+    assert [a.outcome for a in result.history] == ["autofix"] and not llm.prompts
+
+
+def test_repair_falls_back_to_llm_when_autofix_does_not_pass(repo, monkeypatch):
+    monkeypatch.setattr(sandbox, "run_in_env", lambda *a, **k: sandbox.RunResult(0, "", 0.1))
+    monkeypatch.setattr(sandbox, "apply_and_test", lambda *a, **k: (
+        "img", sandbox.RunResult(0, "ok", 0.1, "test")))
+    llm = FakeLLM([FIX])
+    result = agent.repair(repo, "img", "E501 line too long", "ruff check .", llm=llm,
+                          failure_type="lint")
+    assert result.fixed and not result.autofix and result.attempts == 1
+    assert [a.outcome for a in result.history] == ["autofix_noop", "fixed"]
+    assert "attempt 0" not in llm.prompts[0].lower()

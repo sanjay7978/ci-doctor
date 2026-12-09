@@ -133,8 +133,12 @@ def test_prepare_never_exposes_token(monkeypatch, caplog, tmp_path):
     argv = " ".join(" ".join(cmd) for cmd, _ in calls)
     assert token not in argv and b64 not in argv
     assert token not in caplog.text and b64 not in caplog.text
-    assert b64 in calls[0][1]["GIT_CONFIG_VALUE_0"]  # clone is authenticated via env
-    assert "GIT_CONFIG_VALUE_0" not in calls[1][1]   # checkout gets no credentials
+    git_calls = [(cmd, env) for cmd, env in calls if cmd[0] == "git"]
+    fetch = next(env for cmd, env in git_calls if "fetch" in cmd)
+    assert b64 in fetch["GIT_CONFIG_VALUE_0"]  # the fetch is authenticated via env
+    assert all("GIT_CONFIG_VALUE_0" not in env  # init/checkout get no credentials
+               for cmd, env in git_calls if "fetch" not in cmd)
+    assert any("--depth" in cmd for cmd, _ in git_calls)  # shallow by default
 
 
 @pytest.mark.parametrize(("code", "out"), [

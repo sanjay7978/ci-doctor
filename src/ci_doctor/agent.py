@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import guards, log_parser, sandbox
+from . import autofix, guards, log_parser, sandbox
 from .llm import LLM
 
 logger = logging.getLogger(__name__)
@@ -93,6 +93,7 @@ class RepairResult:
     history: list[Attempt] = field(default_factory=list)
     image: str = ""       # sandbox env image in use at the end (caller cleans it up)
     model: str = ""
+    autofix: bool = False  # fixed by the formatters' own fix command, no LLM
 
     @property
     def prompt_tokens(self) -> int:
@@ -248,6 +249,38 @@ def build_prompt(repo_path: str, error_text: str, command: str, failure_type: st
 
 # ---------------------------------------------------------------- the loop
 
+def _try_autofix(result: RepairResult, repo_path: str, fix_cmd: str, command: str,
+                 install_cmd: str | None, python_version: str, full_suite: bool,
+                 baseline: set[str] | None) -> bool:
+    """Attempt 0: run the formatters' own fixes, then verify like any other patch."""
+    t0 = time.monotonic()
+    sandbox.reset(repo_path)
+    sandbox.run_in_env(result.image, repo_path, fix_cmd)
+    diff = _git(repo_path, "diff")
+    attempt = Attempt(0, "autofix_failed", diff=diff, explanation=(
+        f"Ran the formatters' own fix command: `{fix_cmd.removesuffix('; true')}`"))
+    result.history.append(attempt)
+    if not diff.strip():
+        attempt.outcome = "autofix_noop"
+    elif not (verdict := guards.check_patch(diff)).ok:
+        attempt.outcome = "rejected"
+        result.cheat_rejections += 1
+        logger.warning("autofix rejected by guards: %s", verdict.reasons)
+    else:
+        result.image, run = sandbox.apply_and_test(
+            repo_path, result.image, diff, command, install_cmd=install_cmd,
+            python_version=python_version, full_suite=full_suite, baseline=baseline)
+        if run.exit_code == 0:
+            attempt.outcome = "autofix"
+            result.fixed, result.autofix = True, True
+            result.diff, result.explanation = diff, attempt.explanation
+    attempt.test_seconds = time.monotonic() - t0
+    logger.info("autofix: %s in %.1fs", attempt.outcome, attempt.test_seconds)
+    if not result.fixed:
+        sandbox.reset(repo_path)
+    return result.fixed
+
+
 def repair(
     repo_path: str,
     image: str,
@@ -267,9 +300,14 @@ def repair(
     On success the repo is left with the patch applied; otherwise it is reset.
     """
     result = RepairResult(fixed=False, attempts=0, image=image, model=llm.model)
+    fix_cmd = autofix.fix_command(command) if failure_type == "lint" else None
+    if fix_cmd and image and _try_autofix(result, repo_path, fix_cmd, command, install_cmd,
+                                          python_version, full_suite, baseline):
+        return result
     for n in range(1, max_attempts + 1):
         result.attempts = n
-        prompt = build_prompt(repo_path, error_text, command, failure_type, result.history)
+        prompt = build_prompt(repo_path, error_text, command, failure_type,
+                              [a for a in result.history if a.number > 0])
         resp = llm.complete(SYSTEM_PROMPT, prompt)
         attempt = Attempt(n, "failed", prompt_chars=len(prompt),
                           prompt_tokens=resp.prompt_tokens,

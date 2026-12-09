@@ -121,14 +121,26 @@ def prepare(repo: str, sha: str, workdir: str = "workdir") -> str:
         env = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.extraHeader",
                "GIT_CONFIG_VALUE_0": f"Authorization: Basic {auth}"}
     url = f"https://github.com/{repo}.git"
-    steps = ((["git", "clone", "-q", url, str(dest)], env),
-             (["git", "-C", str(dest), "checkout", "-q", sha], None))
-    for cmd, step_env in steps:
-        proc, _ = _run(cmd, timeout=settings.sandbox_timeout, env=step_env)
-        step = cmd[1:]
-        if proc.returncode != 0:
-            raise SandboxError(_redact(f"git {step[0]} failed: {proc.stderr.strip()}", token))
-    return str(dest)
+    git = ["git", "-C", str(dest)]
+    # Shallow: only the commit and its parent (the agent reads the last commit's diff).
+    shallow = ((["git", "init", "-q", str(dest)], None),
+               ([*git, "fetch", "-q", "--depth", "2", url, sha], env),
+               ([*git, "checkout", "-q", "FETCH_HEAD"], None))
+    full = ((["git", "clone", "-q", url, str(dest)], env),
+            ([*git, "checkout", "-q", sha], None))
+    for steps in (shallow, full):  # some servers refuse fetching a bare sha: fall back
+        error = ""
+        for cmd, step_env in steps:
+            proc, _ = _run(cmd, timeout=settings.sandbox_timeout, env=step_env)
+            if proc.returncode != 0:
+                error = _redact(f"git {cmd[1] if cmd[1] != '-C' else cmd[3]} failed: "
+                                f"{proc.stderr.strip()}", token)
+                break
+        if not error:
+            return str(dest)
+        logger.info("%s", error)
+        shutil.rmtree(dest, ignore_errors=True)
+    raise SandboxError(error)
 
 
 def default_install_command(repo_path: str) -> str:
@@ -147,6 +159,18 @@ def default_install_command(repo_path: str) -> str:
     if not any("pytest" in r.read_text(errors="ignore") for r in reqs):
         parts.append(f"{pip} pytest")
     return " && ".join(parts)
+
+
+_USES_MAKE = re.compile(r"(?:^|[\s;&|(])make(?:\s|$)", re.MULTILINE)
+_APT_MAKE = ("(command -v make >/dev/null 2>&1 || (apt-get update -qq && "
+             "apt-get install -y -qq --no-install-recommends make >/dev/null))")
+
+
+def with_system_tools(repo_path: str, command: str, install_cmd: str | None) -> str | None:
+    """Add OS tools the command needs (slim images lack `make`) to the install phase."""
+    if not _USES_MAKE.search(command):
+        return install_cmd
+    return f"{_APT_MAKE} && {install_cmd or default_install_command(repo_path)}"
 
 
 def build_env(

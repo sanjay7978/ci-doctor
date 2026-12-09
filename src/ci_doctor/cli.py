@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import shutil
 import sqlite3
 import time
 from contextlib import closing
@@ -150,7 +151,8 @@ def fix(
                         datefmt="%H:%M:%S")
     log = _Run(repo, run_id, provider, db, report)
     try:
-        _fix(log, repo, run_id, provider, model, max_attempts, force)
+        _fix(log, github_client.get_failed_job(repo, run_id), provider, model, max_attempts,
+             force)
     except typer.Exit:
         raise
     except (github_client.GitHubError, sandbox.SandboxError, LLMError) as e:
@@ -159,9 +161,11 @@ def fix(
         raise typer.Exit(1)
 
 
-def _fix(log: _Run, repo: str, run_id: int, provider: str | None, model: str | None,
-         max_attempts: int, force: bool) -> None:
-    job = log.job = github_client.get_failed_job(repo, run_id)
+def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: str | None,
+         max_attempts: int, force: bool, install_cmd: str | None = None,
+         python_version: str | None = None) -> None:
+    """The whole pipeline for one failed job; `install_cmd`/`python_version` override the log."""
+    log.job = job
     text = log_parser.extract_error_context(job.log)
     ftype = classifier.classify(text)
     expected = log_parser.error_signature(text)
@@ -192,8 +196,9 @@ def _fix(log: _Run, repo: str, run_id: int, provider: str | None, model: str | N
     installs = log_parser.install_commands(job.log)
     if command in installs:  # the install itself failed: verify a fix with the tests
         command = "python -m pytest -q"
-    install_cmd = " && ".join(installs) or None
-    pyver = log_parser.python_version(job.log)
+    install_cmd = install_cmd or " && ".join(installs) or None
+    pyver = python_version or log_parser.python_version(job.log)
+    install_cmd = sandbox.with_system_tools(path, command, install_cmd)
     print(f"[bold]Sandbox:[/bold] python {pyver}, install: {install_cmd or '(default)'}")
     print(f"[bold]Command:[/bold] {command}")
 
@@ -272,7 +277,7 @@ def _fix(log: _Run, repo: str, run_id: int, provider: str | None, model: str | N
             raise typer.Exit(1)
         log.fields["pr_url"] = url
         print(f"[green bold]Pull request:[/green bold] {url}")
-    log.finish("fixed")
+    log.finish("fixed", notes="autofix (formatter's own fix, no LLM)" if result.autofix else "")
 
 
 @app.command()
@@ -297,9 +302,65 @@ def stats(db: Annotated[str, typer.Option(help="SQLite run log")] = settings.db_
 
 
 @app.command()
-def bench(dataset: str = "long-code-arena") -> None:
-    """Run the agent on a benchmark. (TODO: Week 4)"""
-    raise typer.Exit("Not implemented yet")
+def bench(
+    provider: Annotated[str | None, typer.Option(help="ollama | gemini | groq")] = None,
+    model: Annotated[str | None, typer.Option()] = None,
+    max_attempts: Annotated[int, typer.Option()] = settings.max_attempts,
+    ids: Annotated[str, typer.Option(help="only these case ids, e.g. 4,21,105")] = "",
+    limit: Annotated[int, typer.Option(help="stop after N in-scope cases (0 = all)")] = 0,
+    db: Annotated[str, typer.Option(help="SQLite results log")] = "bench.db",
+    dry_run: Annotated[bool, typer.Option(help="only show which cases are in scope")] = False,
+) -> None:
+    """Run CI Doctor on Long Code Arena "CI builds repair" (Python), verified locally."""
+    from . import bench as lca
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s",
+                        datefmt="%H:%M:%S")
+    if not lca.DATA.exists():
+        print(f"Downloading the dataset to {lca.DATA} (~1.5 MB)...")
+        lca.download()
+    cases = lca.load()
+    wanted = {int(x) for x in ids.split(",") if x.strip()}
+    if wanted:
+        cases = [c for c in cases if c.id in wanted]
+    table = Table("id", "repo", "difficulty", "scope")
+    for c in cases:
+        table.add_row(str(c.id), c.repo, str(c.difficulty), lca.scope(c) or "in scope")
+    Console().print(table)
+    in_scope = [c for c in cases if not lca.scope(c)]
+    print(f"[bold]{len(in_scope)} of {len(cases)} case(s) in scope.[/bold]")
+    if dry_run:
+        return
+    if limit:
+        in_scope = in_scope[:limit]
+    sandbox.check_docker()
+    llm_provider = provider or settings.llm_provider
+    if not wanted and not limit:  # full run: out-of-scope cases count in the totals too
+        with closing(store.connect(db)) as conn:
+            for c in cases:
+                if reason := lca.scope(c):
+                    store.record_run(conn, repo=c.repo, sha=c.sha_fail, run_id=c.id,
+                                     provider=llm_provider, outcome="skipped",
+                                     notes=f"lca out of scope: {reason}")
+    for n, c in enumerate(in_scope, 1):
+        print(f"\n[bold]=== case {c.id} ({n}/{len(in_scope)}): {c.repo} "
+              f"@ {c.sha_fail[:7]} ===[/bold]")
+        install_cmd, pyver = lca.workflow_setup(c)
+        log = _Run(c.repo, c.id, provider, db, report=False)
+        try:
+            _fix(log, lca.to_job(c), provider, model, max_attempts, force=False,
+                 install_cmd=install_cmd, python_version=pyver)
+        except typer.Exit:
+            pass  # the outcome is already logged
+        except (github_client.GitHubError, sandbox.SandboxError, LLMError) as e:
+            print(f"[red]{e}[/red]")
+            log.finish("error", notes=str(e))
+        finally:
+            owner, name = c.repo.split("/", 1)
+            shutil.rmtree(Path("workdir") / f"{owner}_{name}_{c.sha_fail[:7]}",
+                          ignore_errors=True)
+    print()
+    stats(db)
 
 
 if __name__ == "__main__":
