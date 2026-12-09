@@ -1,20 +1,28 @@
 # Example for a TARGET repo (one you want CI Doctor to watch).
-# Copy into that repo as .github/workflows/ci-doctor.yml and set the workflow name below.
+# Copy into that repo as .github/workflows/ci-doctor.yml, set the workflow name below,
+# and add your free LLM key as a repo secret (Settings -> Secrets -> Actions):
+#   GEMINI_API_KEY  (aistudio.google.com)   or   GROQ_API_KEY  (console.groq.com)
 name: CI Doctor
 on:
   workflow_run:
     workflows: ["CI"]          # name of the repo's main CI workflow
     types: [completed]
 
+permissions:
+  contents: write              # push the ci-doctor/fix-* branch
+  pull-requests: write         # open the fix PR / comment on a PR
+  actions: read                # download the failed job's log
+
 jobs:
-  notify:
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
-    runs-on: ubuntu-latest
+  fix:
+    # Only failed runs, and never CI Doctor's own fix branches (no fix loops).
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      !startsWith(github.event.workflow_run.head_branch, 'ci-doctor/')
+    runs-on: ubuntu-latest     # has Docker, which the sandbox needs
+    timeout-minutes: 30
     steps:
-      - name: Tell CI Doctor
-        run: |
-          curl -sS -X POST "$CI_DOCTOR_URL/webhook" \
-            -H "Content-Type: application/json" \
-            -d '{"repo":"${{ github.repository }}","run_id":${{ github.event.workflow_run.id }}}'
-        env:
-          CI_DOCTOR_URL: ${{ secrets.CI_DOCTOR_URL }}
+      - uses: sanjay7978/ci-doctor@v1
+        with:
+          llm: gemini          # or: groq
+          api-key: ${{ secrets.GEMINI_API_KEY }}

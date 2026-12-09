@@ -227,3 +227,11 @@ def test_baseline_allows_preexisting_failure_but_catches_regression(git_repo: Pa
         assert res.exit_code == 1 and "REGRESSION" in res.output and "test_lib" in res.output
     finally:
         sandbox.cleanup_image(image)
+
+
+def test_check_suite_skipped_when_env_has_no_pytest(monkeypatch):
+    out = "/usr/local/bin/python: No module named pytest"
+    res = sandbox._check_suite(_run(1, out), None)
+    assert res.exit_code == 0 and "suite check skipped" in res.output
+    monkeypatch.setattr(sandbox, "run_in_env", lambda *a, **k: _run(1, out))
+    assert sandbox.suite_baseline("r", "img") == set()

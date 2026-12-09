@@ -23,19 +23,21 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
 - [x] `guards.py`: wire it in; reject tampering patches
 - [x] Fix your own test repos end-to-end from the CLI  _(4/4 with local qwen3:8b: import, dependency, test in 1 attempt; lint in 2)_
 - [x] Regression check instead of "full suite must pass" (baseline failing tests vs. after); lint fixes now run the suite too
-- [ ] Smoke-test Gemini/Groq with real free-tier keys
+- [x] Smoke-test Gemini with a real free-tier key  _(4/4 with gemini-2.5-flash, all in 1 attempt, median 21s; found + fixed: lint jobs without pytest made the suite check reject good fixes)_
+- [ ] Smoke-test Groq (optional: second free provider for the Week 4 comparison)
 
 ## Week 3 — Make it real
-- [ ] `reporter.py` + `github_client`: open a PR on a new branch with the explanation; post a diagnosis comment when it can't fix
-- [ ] Package as a GitHub Action (the trigger; no server to host):
-  - `action.yml` at the repo root (composite action): inputs `llm`, `api-key`, `model`, `max-attempts`; installs CI Doctor and runs `ci-doctor fix ${{ github.repository }} --run-id <failed run id>`
-  - Runs on the target repo's own runner (Docker is on `ubuntu-latest`), triggered by `workflow_run` with `conclusion == 'failure'`; needs `contents: write`, `pull-requests: write`, `actions: read`
-  - Use the built-in `GITHUB_TOKEN`; the LLM key comes from a repo secret
-  - Rewrite `docs/examples/ci-doctor-trigger.yml` to `uses:` the Action instead of POSTing to a webhook
-  - Guard against loops: skip runs on CI Doctor's own `ci-doctor/*` branches
-  - Test end to end on one of the test repos, then tag `v1`
-- [ ] `store.py`: SQLite log of every run
-- [ ] Simple dashboard (Streamlit is fine): runs, fix rate, failure types, attempts, time
+- [x] `reporter.py` + `github_client`: open a PR on a new branch with the explanation; post a diagnosis comment when it can't fix
+  _(`ci-doctor fix --report`; PR built with the Git Data API, only files in the verified diff; never merges)_
+- [ ] Package as a GitHub Action (the trigger; no server to host)  _(all written; only the end-to-end test + `v1` tag left)_
+  - [x] `action.yml` at the repo root (composite action): inputs `llm`, `api-key`, `model`, `max-attempts`; installs CI Doctor and runs `ci-doctor fix ${{ github.repository }} --run-id <failed run id>`
+  - [x] Runs on the target repo's own runner (Docker is on `ubuntu-latest`), triggered by `workflow_run` with `conclusion == 'failure'`; needs `contents: write`, `pull-requests: write`, `actions: read`
+  - [x] Use the built-in `GITHUB_TOKEN`; the LLM key comes from a repo secret
+  - [x] Rewrite `docs/examples/ci-doctor-trigger.yml` to `uses:` the Action instead of POSTing to a webhook
+  - [x] Guard against loops: skip runs on CI Doctor's own `ci-doctor/*` branches
+  - [ ] Test end to end on one of the test repos, then tag `v1` (needs the repo pushed + an LLM key as a repo secret)
+- [x] `store.py`: SQLite log of every run  _(`ci-doctor stats`; the Action uploads it as an artifact)_
+- [x] Simple dashboard (Streamlit is fine): runs, fix rate, failure types, attempts, time  _(`dashboard/app.py`)_
 - [ ] Onboard 3–5 friends' repos (ask first: do they use GitHub Actions?)
 
 ## Week 4 — Measure + present

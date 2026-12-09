@@ -1,0 +1,110 @@
+name: CI Doctor
+description: >-
+  Free, self-hosted AI agent that fixes failing GitHub Actions checks. Reproduces the
+  failure in a Docker sandbox, verifies a small patch, and opens a PR (never merges).
+author: sanjay7978
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  llm:
+    description: "LLM provider: gemini or groq (both have free tiers)"
+    default: gemini
+  api-key:
+    description: "API key for the provider. Pass it from a repo secret, e.g. secrets.GEMINI_API_KEY"
+    required: true
+  model:
+    description: "Model name (default: the provider's default in CI Doctor)"
+    default: ""
+  max-attempts:
+    description: "Patch attempts before giving up"
+    default: "3"
+  run-id:
+    description: "Failed workflow run to fix (default: the run that triggered workflow_run)"
+    default: ""
+  github-token:
+    description: >-
+      Token used to read logs and open the PR. The default GITHUB_TOKEN works, but PRs it
+      opens don't trigger CI; pass a PAT or GitHub App token if you want CI on the fix PR.
+    default: ${{ github.token }}
+
+outputs:
+  outcome:
+    description: "fixed | not_fixed | skipped | not_reproduced | error"
+    value: ${{ steps.fix.outputs.outcome }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check the trigger
+      id: guard
+      shell: bash
+      env:
+        HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        RUN_ID: ${{ inputs.run-id || github.event.workflow_run.id }}
+      run: |
+        # Never try to fix a failure on CI Doctor's own fix branches (no fix loops).
+        if [[ "$HEAD_BRANCH" == ci-doctor/* ]]; then
+          echo "Run is on a CI Doctor branch: skipping."; echo "skip=true" >> "$GITHUB_OUTPUT"
+        elif [[ -z "$RUN_ID" ]]; then
+          echo "::error::No run id: use this action on workflow_run, or set the run-id input."
+          exit 1
+        else
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - uses: actions/setup-python@v5
+      if: steps.guard.outputs.skip != 'true'
+      with:
+        python-version: "3.11"
+
+    - name: Install CI Doctor
+      if: steps.guard.outputs.skip != 'true'
+      shell: bash
+      run: python -m pip install -q "${{ github.action_path }}"
+
+    - name: Fix the failed run
+      id: fix
+      if: steps.guard.outputs.skip != 'true'
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        LLM_PROVIDER: ${{ inputs.llm }}
+        GEMINI_API_KEY: ${{ inputs.llm == 'gemini' && inputs.api-key || '' }}
+        GROQ_API_KEY: ${{ inputs.llm == 'groq' && inputs.api-key || '' }}
+        DB_PATH: ${{ runner.temp }}/ci-doctor/ci_doctor.db
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ inputs.run-id || github.event.workflow_run.id }}
+        MODEL: ${{ inputs.model }}
+        MAX_ATTEMPTS: ${{ inputs.max-attempts }}
+      run: |
+        args=(fix "$REPO" --run-id "$RUN_ID" --provider "$LLM_PROVIDER" --report
+              --max-attempts "$MAX_ATTEMPTS")
+        [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
+        set +e
+        ci-doctor "${args[@]}"
+        code=$?
+        set -e
+        outcome=$(python - <<'EOF'
+        import os, sqlite3
+        try:
+            row = sqlite3.connect(os.environ["DB_PATH"]).execute(
+                "SELECT outcome FROM runs ORDER BY id DESC LIMIT 1").fetchone()
+            print(row[0] if row else "error")
+        except sqlite3.Error:
+            print("error")
+        EOF
+        )
+        echo "outcome=$outcome" >> "$GITHUB_OUTPUT"
+        echo "CI Doctor: $outcome (exit $code)"
+        # "Not fixed" / "can't reproduce" were reported on GitHub: the job itself succeeded.
+        [[ "$outcome" == "error" ]] && exit 1 || exit 0
+
+    - name: Keep the run log
+      if: always() && steps.guard.outputs.skip != 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ci-doctor-run-log-${{ github.run_id }}
+        path: ${{ runner.temp }}/ci-doctor/ci_doctor.db
+        if-no-files-found: ignore

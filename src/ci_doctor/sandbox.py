@@ -248,6 +248,9 @@ def suite_baseline(repo_path: str, image: str) -> set[str] | None:
     if not image:
         return None
     run = run_in_env(image, repo_path, SUITE_COMMAND)
+    if _NO_PYTEST.search(run.output):
+        logger.info("baseline: pytest not installed in this env; suite check will be skipped")
+        return set()
     if run.exit_code not in _PYTEST_KNOWN:
         logger.info("baseline suite exit %d: no baseline, strict mode", run.exit_code)
         return None
@@ -258,10 +261,19 @@ def suite_baseline(repo_path: str, image: str) -> set[str] | None:
     return failing
 
 
+_NO_PYTEST = re.compile(r"No module named pytest\b")
+
+
 def _check_suite(run: RunResult, baseline: set[str] | None) -> RunResult:
     """Turn a full-suite run into pass/fail: only NEW failures count when a baseline exists."""
     if run.exit_code == 5:  # no tests collected: nothing to regress
         run.exit_code = 0
+    if run.exit_code != 0 and _NO_PYTEST.search(run.output):
+        # e.g. a lint job that installs only ruff: this job's env can't run the tests
+        run.output += "\n[ci-doctor] pytest is not installed in this job's environment: " \
+                      "suite check skipped"
+        run.exit_code = 0
+        return run
     if run.exit_code != 1 or baseline is None:
         return run
     failing = failing_tests(run.output)

@@ -16,12 +16,28 @@ and it reports its fix rate on a public benchmark, along with how often a model 
 ## Status
 🚧 Early development — see [docs/PLAN.md](docs/PLAN.md).
 
-## Quick start
+## Use it on your repo (GitHub Action)
+1. Get a free LLM key: [Google AI Studio](https://aistudio.google.com) (Gemini) or
+   [Groq](https://console.groq.com).
+2. Add it as a repo secret: **Settings → Secrets and variables → Actions → New secret**,
+   named `GEMINI_API_KEY` (or `GROQ_API_KEY`).
+3. Copy [docs/examples/ci-doctor-trigger.yml](docs/examples/ci-doctor-trigger.yml) to
+   `.github/workflows/ci-doctor.yml` and set `workflows: ["CI"]` to your CI workflow's name.
+
+When a CI run fails, CI Doctor reproduces it in Docker on your own runner, verifies a fix,
+and opens a PR from a `ci-doctor/fix-<run id>` branch. If it can't fix it, it comments with a
+diagnosis instead. It never merges. Note: PRs opened with the default `GITHUB_TOKEN` don't
+trigger CI themselves; pass a PAT as `github-token` if you want CI to run on the fix PR.
+
+## Run it locally (CLI)
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env   # add your GitHub token + LLM provider
-ci-doctor fix owner/repo --run-id 123456789
+cp .env.example .env   # add your GitHub token + LLM provider (or use Ollama locally)
+ci-doctor fix owner/repo --run-id 123456789            # prints the verified patch
+ci-doctor fix owner/repo --run-id 123456789 --report   # ...and opens the PR / comment
+ci-doctor stats                                        # fix rate, cheat rate, tokens
+pip install -e ".[dashboard]" && streamlit run dashboard/app.py
 ```
 
 ## Results
