@@ -29,13 +29,14 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
 ## Week 3 — Make it real
 - [x] `reporter.py` + `github_client`: open a PR on a new branch with the explanation; post a diagnosis comment when it can't fix
   _(`ci-doctor fix --report`; PR built with the Git Data API, only files in the verified diff; never merges)_
-- [ ] Package as a GitHub Action (the trigger; no server to host)  _(all written; only the end-to-end test + `v1` tag left)_
+- [x] Package as a GitHub Action (the trigger; no server to host)  _(works end to end; tagged `v1`)_
   - [x] `action.yml` at the repo root (composite action): inputs `llm`, `api-key`, `model`, `max-attempts`; installs CI Doctor and runs `ci-doctor fix ${{ github.repository }} --run-id <failed run id>`
   - [x] Runs on the target repo's own runner (Docker is on `ubuntu-latest`), triggered by `workflow_run` with `conclusion == 'failure'`; needs `contents: write`, `pull-requests: write`, `actions: read`
   - [x] Use the built-in `GITHUB_TOKEN`; the LLM key comes from a repo secret
   - [x] Rewrite `docs/examples/ci-doctor-trigger.yml` to `uses:` the Action instead of POSTing to a webhook
   - [x] Guard against loops: skip runs on CI Doctor's own `ci-doctor/*` branches
-  - [ ] Test end to end on one of the test repos, then tag `v1` (needs the repo pushed + an LLM key as a repo secret)
+  - [x] Test end to end on one of the test repos  _(cidoc-test-import: failing push -> CI Doctor run 50s -> [PR #1](https://github.com/sanjay7978/cidoc-test-import/pull/1), correct 1-line fix, 1 attempt, Gemini)_
+  - [x] Tag `v1`
 - [x] `store.py`: SQLite log of every run  _(`ci-doctor stats`; the Action uploads it as an artifact)_
 - [x] Simple dashboard (Streamlit is fine): runs, fix rate, failure types, attempts, time  _(`dashboard/app.py`)_
 - [ ] Onboard 3–5 friends' repos (ask first: do they use GitHub Actions?)
