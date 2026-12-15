@@ -161,6 +161,12 @@ _PYTEST_FAILED = re.compile(r"^FAILED (\S+)")
 _PIP = re.compile(r"^ERROR: (Cannot install .+?)(?: because .*)?$"
                   r"|^ERROR: (Could not find a version .+|No matching distribution .+)")
 _LINT_CODE = re.compile(r"^\S+\.py:\d+:\d+: ([A-Z]{1,3}\d{2,4})\b")
+_FORMATTERS = (  # formatter checks print a diff or file list, not an error line
+    ("isort", re.compile(r"Imports are incorrectly sorted")),
+    ("black", re.compile(r"^would reformat |Oh no! .* would be reformatted")),
+    ("ruff format", re.compile(r"^Would reformat: |files? would be reformatted")),
+    ("diff", re.compile(r"^\+\+\+ \S*reformatted/|\(reformatted\)$")),
+)
 _SUMMARY = re.compile(r"(\d+ failed.*?)\s*=*$|(Found \d+ errors?.*)")
 
 
@@ -176,7 +182,7 @@ def error_signature(text: str) -> str:
     Tried in order: a pytest ``E   pkg.SomeError: msg`` line, any
     ``SomeError: msg`` line (last one wins: the innermost traceback frame),
     a pip resolver error, a failed pre-commit hook, the first ``FAILED test::id``, ruff/flake8 rule
-    codes, then a summary
+    codes, a formatter check (isort/black/ruff format/yapf diff), then a summary
     like "1 failed, 10 passed" or "Found 2 errors".
     Example: "ModuleNotFoundError: No module named 'foo'".
     """
@@ -201,6 +207,9 @@ def error_signature(text: str) -> str:
     codes = sorted({m.group(1) for line in lines if (m := _LINT_CODE.match(line))})
     if codes:
         return _normalize("lint: " + ", ".join(codes))
+    for name, regex in _FORMATTERS:
+        if any(regex.search(line) for line in lines):
+            return f"format: {name}"
     for line in reversed(lines):
         m = _SUMMARY.search(line)
         if m:

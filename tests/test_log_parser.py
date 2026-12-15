@@ -78,3 +78,11 @@ def test_signatures_match():
     assert log_parser.signatures_match("ImportError: x", "ImportError: x (y)")
     assert not log_parser.signatures_match("", "")
     assert not log_parser.signatures_match("lint: F401", "AssertionError: 1 == 2")
+
+
+def test_formatter_signatures():
+    sig = log_parser.error_signature
+    assert sig("ERROR: /w/a.py Imports are incorrectly sorted and/or formatted.") == "format: isort"
+    assert sig("would reformat src/a.py\nOh no! 1 file would be reformatted.") == "format: black"
+    assert sig("--- original/sky/a.py\n+++ reformatted/sky/a.py\n@@ -1 +1 @@") == "format: diff"
+    assert sig("--- a/x.py\n+++ b/x.py") == ""  # an ordinary diff is not a formatter

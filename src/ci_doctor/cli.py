@@ -170,8 +170,11 @@ def fix(
 def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: str | None,
          max_attempts: int, force: bool, install_cmd: str | None = None,
          python_version: str | None = None, trim: bool = True,
-         feedback: bool = True) -> None:
-    """The whole pipeline for one failed job; `install_cmd`/`python_version` override the log."""
+         feedback: bool = True, pin_date: str = "") -> None:
+    """The whole pipeline for one failed job; `install_cmd`/`python_version` override the log.
+
+    `pin_date` (benchmark only) installs packages as they were on that date.
+    """
     log.job = job
     text = log_parser.extract_error_context(job.log)
     ftype = classifier.classify(text)
@@ -204,6 +207,9 @@ def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: s
     if command in installs:  # the install itself failed: verify a fix with the tests
         command = "python -m pytest -q"
     install_cmd = install_cmd or " && ".join(installs) or None
+    if pin_date:
+        from .bench import pin_to_date
+        install_cmd = pin_to_date(install_cmd or sandbox.default_install_command(path), pin_date)
     pyver = python_version or log_parser.python_version(job.log)
     install_cmd = sandbox.with_system_tools(path, command, install_cmd)
     print(f"[bold]Sandbox:[/bold] python {pyver}, install: {install_cmd or '(default)'}")
@@ -221,7 +227,11 @@ def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: s
                     "looks flaky or environment-specific. Try re-running the job.")
         log.finish("not_reproduced", notes="passes in sandbox")
         raise typer.Exit(1)
-    if not log_parser.signatures_match(expected, got) and not force:
+    # A formatter check often leaves no error line in CI; the same lint command failing is enough.
+    same_lint = not expected and ftype is classifier.FailureType.LINT and run.phase == "test"
+    if same_lint:
+        print("[dim]No CI signature; the same lint command fails in the sandbox.[/dim]")
+    if not (same_lint or log_parser.signatures_match(expected, got)) and not force:
         print("[yellow]Different error in the sandbox than in CI: stopping "
               "(use --force to repair anyway).[/yellow]")
         sandbox.cleanup_image(image)
@@ -360,13 +370,11 @@ def bench(
         print(f"\n[bold]=== case {c.id} ({n}/{len(in_scope)}): {c.repo} "
               f"@ {c.sha_fail[:7]} ===[/bold]")
         install_cmd, pyver = lca.workflow_setup(c)
-        if install_cmd:
-            install_cmd = lca.pin_to_date(install_cmd, c.commit_date)
         log = _Run(c.repo, c.id, provider, db, report=False)
         try:
             _fix(log, lca.to_job(c), provider, model, max_attempts, force=False,
                  install_cmd=install_cmd, python_version=pyver, trim=not no_trim,
-                 feedback=not no_feedback)
+                 feedback=not no_feedback, pin_date=c.commit_date)
         except typer.Exit:
             pass  # the outcome is already logged
         except (github_client.GitHubError, sandbox.SandboxError, LLMError) as e:

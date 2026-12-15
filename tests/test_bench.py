@@ -105,3 +105,8 @@ def test_pin_to_date():
     assert "uv pip install --system -U .[x]" in out and "uv pip install --system y" in out
     assert out.endswith("pip install --progress-bar off -U .[x]\npython -m pip install y\n)")
     assert bench.pin_to_date("pip install x", "") == "pip install x"
+
+
+def test_pin_to_date_strips_pip_only_flags():
+    out = bench.pin_to_date("pip install -q --disable-pip-version-check --no-input -e .", "2023-01-01")
+    assert "uv pip install --system -q -e ." in out
