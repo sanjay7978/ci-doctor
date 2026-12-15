@@ -212,3 +212,13 @@ def test_comment_on_pr_commit_and_error():
     ]
     with pytest.raises(gh.GitHubError):
         gh.comment("o/r", "x", transport=t)
+
+
+def test_file_modes_keeps_executable_bit(tmp_path):
+    (tmp_path / "run.sh").write_text("#!/bin/sh\n")
+    (tmp_path / "run.sh").chmod(0o755)
+    (tmp_path / "a.py").write_text("x = 1\n")
+    diff = ("diff --git a/run.sh b/run.sh\n--- a/run.sh\n+++ b/run.sh\n"
+            "diff --git a/a.py b/a.py\n--- a/a.py\n+++ b/a.py\n"
+            "diff --git a/gone.py b/gone.py\ndeleted file mode 100644\n")
+    assert gh.file_modes(str(tmp_path), diff) == {"run.sh": "100755", "a.py": "100644"}

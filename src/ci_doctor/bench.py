@@ -21,8 +21,6 @@ URL = ("https://huggingface.co/datasets/JetBrains-Research/lca-ci-builds-repair/
        "data/python/test-00000-of-00001.parquet")
 
 _STEP_FILE = re.compile(r"^(?P<job>[^/]+)/(?P<num>\d+)_(?P<name>.+)\.txt$")
-_INSTALL_LINE = re.compile(
-    r"^\s*(?:python3? -m )?(?:pip3?|uv pip) install\b|^\s*(?:poetry|pipenv) install\b")
 _NEEDS_NETWORK = re.compile(r"(?:^|\s|&&)(?:tox|nox|pre-commit)(?:\s|$)", re.MULTILINE)
 _VERSION = re.compile(r"^3\.\d+")
 
@@ -41,6 +39,7 @@ class Case:
     gold_diff: str
     changed_files: list[str] = field(default_factory=list)
     commit_link: str = ""
+    commit_date: str = ""   # ISO time of the failing commit
 
 
 def download(path: Path = DATA) -> Path:
@@ -66,7 +65,8 @@ def load(path: Path = DATA) -> list[Case]:
             workflow_name=r["workflow_name"] or "", workflow=r["workflow"] or "",
             log="\n".join(s["log"] for s in logs),
             step_file=logs[-1]["step_name"] if logs else "", gold_diff=r["diff"] or "",
-            changed_files=list(r["changed_files"] or []), commit_link=r["commit_link"] or ""))
+            changed_files=list(r["changed_files"] or []), commit_link=r["commit_link"] or "",
+            commit_date=r.get("commit_date") or ""))
     return sorted(cases, key=lambda c: c.id)
 
 
@@ -76,11 +76,61 @@ def _step_info(case: Case) -> tuple[str, int, str]:
     return (m["job"], int(m["num"]), m["name"]) if m else ("", 0, "")
 
 
+_EXPR = re.compile(r"\$\{\{\s*([^}]*?)\s*\}\}")
+_PIP = re.compile(r"(?<![\w-])(?:python3? -m pip|pip3?)\s+install\b")
+_PIP_ONLY_FLAGS = re.compile(
+    r"\s(?:--progress-bar\s+\S+|--no-input|--disable-pip-version-check|--use-pep517)")
+
+
+def _find_job(jobs: dict, job_label: str) -> tuple[dict, dict[str, str]]:
+    """The job a log label like 'run-tests (3.8, full, pinned)' names, and its matrix values."""
+    m = re.match(r"^(.*?)\s*\((.*)\)$", job_label)
+    base, values = (m[1], [v.strip() for v in m[2].split(",")]) if m else (job_label, [])
+    found = jobs.get(base) or next((j for j in jobs.values() if isinstance(j, dict)
+                                    and j.get("name") == base), None)
+    combo: dict[str, str] = {}
+    if not isinstance(found, dict):  # name template, e.g. "Python ${{ matrix.python-version }}"
+        for job in (j for j in jobs.values() if isinstance(j, dict)):
+            template = str(job.get("name") or "")
+            if "${{" not in template:
+                continue
+            pattern, names = "", []
+            for part in re.split(r"(\$\{\{[^}]*\}\})", template):
+                key = re.match(r"\$\{\{\s*matrix\.([\w-]+)\s*\}\}", part)
+                if key:
+                    names.append(key[1])
+                    pattern += f"(?P<g{len(names)}>.+?)"
+                else:
+                    pattern += re.escape(part)
+            if hit := re.fullmatch(pattern, job_label):
+                found = job
+                combo = {n: hit[f"g{i}"] for i, n in enumerate(names, 1)}
+                break
+    if not isinstance(found, dict):
+        found = next((j for j in jobs.values() if isinstance(j, dict)), {})
+    matrix = (found.get("strategy") or {}).get("matrix") or {}
+    keys = [k for k in matrix if k not in ("include", "exclude")] if isinstance(matrix, dict) else []
+    combo = {**dict(zip(keys, values, strict=False)), **combo}
+    for key in keys:  # no label values (single job): take each key's first value
+        if key not in combo and isinstance(matrix[key], list) and matrix[key]:
+            combo[key] = str(matrix[key][0])
+    return found, combo
+
+
+def _substitute(text: str, combo: dict[str, str]) -> str:
+    """Fill ${{ matrix.x }} from the job's matrix values; other expressions become ''."""
+    def repl(m: re.Match) -> str:
+        expr = m[1].replace(" ", "")
+        return combo.get(expr[len("matrix."):], "") if expr.startswith("matrix.") else ""
+    return _EXPR.sub(repl, text)
+
+
 def workflow_setup(case: Case) -> tuple[str | None, str]:
-    """Install command and Python version for the failing job, read from the workflow file.
+    """Install script and Python version for the failing job, read from the workflow file.
 
     The dataset keeps only the failing step's log, so the install steps that ran before it
-    have to come from the workflow. Lines using ${{ }} expressions are dropped.
+    have to come from the workflow: every earlier `run:` step that installs packages, with
+    ${{ matrix.* }} filled in from the job's label.
     """
     import yaml
 
@@ -89,31 +139,33 @@ def workflow_setup(case: Case) -> tuple[str | None, str]:
         wf = yaml.load(case.workflow, Loader=yaml.BaseLoader) or {}  # all scalars as str
     except yaml.YAMLError:
         return None, pyver or "3.11"
-    jobs = wf.get("jobs") or {}
-    job_id, num, name = _step_info(case)
-    job = jobs.get(job_id) or next(
-        (j for j in jobs.values() if isinstance(j, dict) and j.get("name") == job_id), None)
-    if not isinstance(job, dict):
-        job = next((j for j in jobs.values() if isinstance(j, dict)), {})
+    job_label, num, name = _step_info(case)
+    job, combo = _find_job(wf.get("jobs") or {}, job_label)
     steps = [s for s in job.get("steps") or [] if isinstance(s, dict)]
     target = next((i for i, s in enumerate(steps) if s.get("name") == name), None)
     if target is None:  # log files count "Set up job" as step 1
         target = min(max(num - 2, 0), len(steps))
-    installs: list[str] = []
+    scripts: list[str] = []
     for step in steps[:target]:
-        for line in str(step.get("run", "")).splitlines():
-            if _INSTALL_LINE.search(line) and "${{" not in line:
-                installs.append(line.strip())
-        version = str((step.get("with") or {}).get("python-version", ""))
-        if not pyver and _VERSION.match(version):
-            pyver = _VERSION.match(version).group(0)
-    if not pyver:  # matrix version, e.g. python-version: ["3.9", "3.11"]
-        matrix = (job.get("strategy") or {}).get("matrix") or {}
-        versions = matrix.get("python-version") if isinstance(matrix, dict) else None
-        if isinstance(versions, list):
-            found = [v for v in map(str, versions) if _VERSION.match(v)]
-            pyver = found[-1] if found else ""
-    return (" && ".join(installs) or None), pyver or "3.11"
+        run = _substitute(str(step.get("run", "")), combo).strip()
+        if run and log_parser._INSTALL.search(run):
+            scripts.append(run)
+        version = _substitute(str((step.get("with") or {}).get("python-version", "")), combo)
+        if not pyver and _VERSION.match(version.strip()):
+            pyver = _VERSION.match(version.strip()).group(0)
+    return ("\n".join(scripts) or None), pyver or "3.11"
+
+
+def pin_to_date(install_cmd: str, date: str) -> str:
+    """Install packages as they were on `date` (uv --exclude-newer), falling back to pip.
+
+    Old cases break today because unpinned tools moved on (e.g. ruff dropped `ruff <path>`).
+    """
+    if not date:
+        return install_cmd
+    pinned = _PIP_ONLY_FLAGS.sub("", _PIP.sub("uv pip install --system", install_cmd))
+    return (f"(pip install -q uv && export UV_EXCLUDE_NEWER={date} && set -e\n{pinned}\n)"
+            f" || (set -e\n{install_cmd}\n)")
 
 
 def scope(case: Case) -> str:

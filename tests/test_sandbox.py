@@ -239,3 +239,11 @@ def test_check_suite_skipped_when_env_has_no_pytest(monkeypatch):
     assert res.exit_code == 0 and "suite check skipped" in res.output
     monkeypatch.setattr(sandbox, "run_in_env", lambda *a, **k: _run(1, out))
     assert sandbox.suite_baseline("r", "img") == set()
+
+
+def test_no_suite_baseline_is_distinguishable(monkeypatch):
+    monkeypatch.setattr(sandbox, "run_in_env",
+                        lambda *a, **k: _run(1, "/usr/local/bin/python: No module named pytest"))
+    base = sandbox.suite_baseline("r", "img")
+    assert isinstance(base, sandbox.NoSuite) and not base
+    assert not isinstance(sandbox.failing_tests(""), sandbox.NoSuite)

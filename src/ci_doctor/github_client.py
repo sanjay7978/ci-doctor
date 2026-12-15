@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -147,6 +149,19 @@ def read_changes(repo_path: str) -> dict[str, str | None]:
     return changes
 
 
+_DIFF_FILE = re.compile(r"^diff --git a/(.+?) b/(.+)$", re.MULTILINE)
+
+
+def file_modes(repo_path: str, diff: str) -> dict[str, str]:
+    """Git file mode (100644 / 100755) of each file the diff touches, as it is on disk."""
+    modes = {}
+    for _, path in _DIFF_FILE.findall(diff):
+        full = Path(repo_path) / path
+        if full.is_file():
+            modes[path] = "100755" if os.access(full, os.X_OK) else "100644"
+    return modes
+
+
 def open_fix_pr(
     repo: str,
     base_branch: str,
@@ -156,6 +171,7 @@ def open_fix_pr(
     body: str,
     branch: str,
     transport: httpx.BaseTransport | None = None,
+    modes: dict[str, str] | None = None,
 ) -> str:
     """Commit `files` on top of head_sha via the Git Data API and open a PR. Never merges."""
     owner = repo.split("/")[0]
@@ -168,7 +184,8 @@ def open_fix_pr(
                 blob = _send(c, "POST", f"/repos/{repo}/git/blobs",
                              {"content": text, "encoding": "utf-8"})
                 sha = blob.json()["sha"]
-            entries.append({"path": path, "mode": "100644", "type": "blob", "sha": sha})
+            entries.append({"path": path, "mode": (modes or {}).get(path, "100644"),
+                            "type": "blob", "sha": sha})
         tree = _send(c, "POST", f"/repos/{repo}/git/trees",
                      {"base_tree": base_tree, "tree": entries}).json()["sha"]
         commit = _send(c, "POST", f"/repos/{repo}/git/commits",

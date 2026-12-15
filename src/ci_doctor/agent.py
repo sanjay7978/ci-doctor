@@ -294,6 +294,7 @@ def repair(
     max_attempts: int = 3,
     full_suite: bool = True,
     baseline: set[str] | None = None,
+    feedback: bool = True,
 ) -> RepairResult:
     """Ask the LLM for a patch, guard it, verify it in the sandbox; retry with feedback.
 
@@ -359,6 +360,8 @@ def repair(
         if regression:  # the target passed but other tests broke: say which, up front
             new_error = f"{regression.removeprefix('[ci-doctor] ')}\n{new_error}"
         attempt.feedback = f"Still failing ({run.phase} phase, exit {run.exit_code}):\n{new_error}"
+        if not feedback:  # ablation: don't tell the LLM what the new error is
+            attempt.feedback = "Still failing after your patch."
 
     sandbox.reset(repo_path)
     return result

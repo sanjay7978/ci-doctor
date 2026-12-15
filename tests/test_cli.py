@@ -40,7 +40,7 @@ def fake(monkeypatch, tmp_path):
     monkeypatch.setattr(github_client, "read_changes", lambda path: {
         "shop/cart.py": "x = 1\n", ".coverage": "junk"})
 
-    def open_fix_pr(repo, base, sha, files, title, body, branch):
+    def open_fix_pr(repo, base, sha, files, title, body, branch, modes=None):
         calls["pr"].append({"files": files, "branch": branch, "base": base, "body": body})
         return "https://gh/pull/1"
 

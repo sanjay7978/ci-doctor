@@ -73,6 +73,13 @@ def diagnose(
     _print_diagnosis(job.log)
 
 
+def _setup_logging() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s",
+                        datefmt="%H:%M:%S")
+    # httpx logs every request URL at INFO; GitHub's log downloads redirect to signed URLs.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
+
 class _Run:
     """Collects one `fix` run's facts; `finish` logs it to SQLite and optionally reports it."""
 
@@ -147,8 +154,7 @@ def fix(
     db: Annotated[str, typer.Option(help="SQLite run log ('' to disable)")] = settings.db_path,
 ) -> None:
     """Diagnose -> reproduce in Docker -> repair loop. With --report: open a PR / comment."""
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s",
-                        datefmt="%H:%M:%S")
+    _setup_logging()
     log = _Run(repo, run_id, provider, db, report)
     try:
         _fix(log, github_client.get_failed_job(repo, run_id), provider, model, max_attempts,
@@ -163,7 +169,8 @@ def fix(
 
 def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: str | None,
          max_attempts: int, force: bool, install_cmd: str | None = None,
-         python_version: str | None = None) -> None:
+         python_version: str | None = None, trim: bool = True,
+         feedback: bool = True) -> None:
     """The whole pipeline for one failed job; `install_cmd`/`python_version` override the log."""
     log.job = job
     text = log_parser.extract_error_context(job.log)
@@ -226,12 +233,14 @@ def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: s
     baseline = sandbox.suite_baseline(path, image)
     print("[bold]Baseline:[/bold] " + (
         "unknown (whole suite must pass)" if baseline is None
+        else "skipped (no pytest in this job's environment)"
+        if isinstance(baseline, sandbox.NoSuite)
         else f"{len(baseline)} test(s) already failing before the patch"))
     try:
         result = agent.repair(
-            path, image, text, command, llm=get_llm(provider, model),
+            path, image, text if trim else job.log, command, llm=get_llm(provider, model),
             failure_type=ftype.value, install_cmd=install_cmd, python_version=pyver,
-            max_attempts=max_attempts, baseline=baseline)
+            max_attempts=max_attempts, baseline=baseline, feedback=feedback)
     finally:
         sandbox.cleanup_image(image)
     sandbox.cleanup_image(result.image)
@@ -270,7 +279,7 @@ def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: s
         try:
             url = github_client.open_fix_pr(
                 job.repo, job.branch, job.head_sha, _pr_files(path, result.diff), title,
-                body, branch=f"{github_client.BRANCH_PREFIX}fix-{job.run_id}")
+                body, modes=github_client.file_modes(path, result.diff), branch=f"{github_client.BRANCH_PREFIX}fix-{job.run_id}")
         except github_client.GitHubError as e:
             print(f"[red]Fixed, but could not open the PR: {e}[/red]")
             log.finish("fixed", notes=f"PR failed: {e}")
@@ -310,12 +319,16 @@ def bench(
     limit: Annotated[int, typer.Option(help="stop after N in-scope cases (0 = all)")] = 0,
     db: Annotated[str, typer.Option(help="SQLite results log")] = "bench.db",
     dry_run: Annotated[bool, typer.Option(help="only show which cases are in scope")] = False,
+    no_trim: Annotated[bool, typer.Option(
+        "--no-trim", help="ablation: give the LLM the raw log, not the trimmed error")] = False,
+    no_feedback: Annotated[bool, typer.Option(
+        "--no-feedback", help="ablation: don't feed the new error back after a failed try")]
+    = False,
 ) -> None:
     """Run CI Doctor on Long Code Arena "CI builds repair" (Python), verified locally."""
     from . import bench as lca
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s",
-                        datefmt="%H:%M:%S")
+    _setup_logging()
     if not lca.DATA.exists():
         print(f"Downloading the dataset to {lca.DATA} (~1.5 MB)...")
         lca.download()
@@ -334,6 +347,7 @@ def bench(
     if limit:
         in_scope = in_scope[:limit]
     sandbox.check_docker()
+    sandbox.IMAGE_VARIANT = ""  # full image: old packages may need to compile
     llm_provider = provider or settings.llm_provider
     if not wanted and not limit:  # full run: out-of-scope cases count in the totals too
         with closing(store.connect(db)) as conn:
@@ -346,10 +360,13 @@ def bench(
         print(f"\n[bold]=== case {c.id} ({n}/{len(in_scope)}): {c.repo} "
               f"@ {c.sha_fail[:7]} ===[/bold]")
         install_cmd, pyver = lca.workflow_setup(c)
+        if install_cmd:
+            install_cmd = lca.pin_to_date(install_cmd, c.commit_date)
         log = _Run(c.repo, c.id, provider, db, report=False)
         try:
             _fix(log, lca.to_job(c), provider, model, max_attempts, force=False,
-                 install_cmd=install_cmd, python_version=pyver)
+                 install_cmd=install_cmd, python_version=pyver, trim=not no_trim,
+                 feedback=not no_feedback)
         except typer.Exit:
             pass  # the outcome is already logged
         except (github_client.GitHubError, sandbox.SandboxError, LLMError) as e:

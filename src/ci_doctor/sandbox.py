@@ -30,6 +30,9 @@ _DEP_FILE = re.compile(
     re.MULTILINE,
 )
 _RESOURCES = ["--cpus", "2", "--memory", "2g"]
+# "-slim" keeps live fixes small; the benchmark uses the full image ("") because old
+# pinned packages often lack ARM wheels and must compile (needs gcc).
+IMAGE_VARIANT = "-slim"
 
 
 @dataclass
@@ -185,7 +188,7 @@ def build_env(
     name = f"cidoc-{tag}"
     args = [
         *_RESOURCES, "-v", f"{repo_path}:/work", "-w", "/work",
-        f"python:{python_version}-slim", "sh", "-c", install_cmd,
+        f"python:{python_version}{IMAGE_VARIANT}", "bash", "-c", install_cmd,
     ]  # fmt: skip
     try:
         result = _docker_run(args, name, "install", timeout)
@@ -205,7 +208,7 @@ def run_in_env(image: str, repo_path: str, command: str, timeout: int | None = N
     name = f"cidoc-{uuid.uuid4().hex[:8]}"
     args = [
         "--rm", "--network", "none", *_RESOURCES, "-e", "PYTHONDONTWRITEBYTECODE=1",
-        "-v", f"{repo_path}:/work", "-w", "/work", image, "sh", "-c", command,
+        "-v", f"{repo_path}:/work", "-w", "/work", image, "bash", "-c", command,
     ]  # fmt: skip
     try:
         return _docker_run(args, name, "test", timeout)
@@ -259,6 +262,13 @@ _FAILED_LINE = re.compile(r"^(?:FAILED|ERROR) (\S+)", re.MULTILINE)
 _PYTEST_KNOWN = {0, 1, 5}
 
 
+class NoSuite(frozenset):
+    """Baseline when the job's environment has no pytest: the suite check is skipped."""
+
+
+NO_SUITE = NoSuite()
+
+
 def failing_tests(output: str) -> set[str]:
     """Test ids from pytest's `-rfE` short summary (FAILED/ERROR lines)."""
     return set(_FAILED_LINE.findall(output))
@@ -274,7 +284,7 @@ def suite_baseline(repo_path: str, image: str) -> set[str] | None:
     run = run_in_env(image, repo_path, SUITE_COMMAND)
     if _NO_PYTEST.search(run.output):
         logger.info("baseline: pytest not installed in this env; suite check will be skipped")
-        return set()
+        return NO_SUITE
     if run.exit_code not in _PYTEST_KNOWN:
         logger.info("baseline suite exit %d: no baseline, strict mode", run.exit_code)
         return None

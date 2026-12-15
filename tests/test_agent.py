@@ -201,3 +201,14 @@ def test_repair_falls_back_to_llm_when_autofix_does_not_pass(repo, monkeypatch):
     assert result.fixed and not result.autofix and result.attempts == 1
     assert [a.outcome for a in result.history] == ["autofix_noop", "fixed"]
     assert "attempt 0" not in llm.prompts[0].lower()
+
+
+def test_repair_without_feedback_hides_new_error(repo, monkeypatch):
+    monkeypatch.setattr(sandbox, "apply_and_test", lambda *a, **k: (
+        "img", sandbox.RunResult(1, "E   AssertionError: assert 4.5 == 45.0\n1 failed", 0.1,
+                                 "test")))
+    llm = FakeLLM([FIX, FIX])
+    agent.repair(repo, "img", "E   assert 5.0 == 45.0", "pytest -q", llm=llm, max_attempts=2,
+                 feedback=False)
+    assert "Still failing after your patch." in llm.prompts[1]
+    assert "assert 4.5 == 45.0" not in llm.prompts[1]
