@@ -167,6 +167,9 @@ def fix(
         raise typer.Exit(1)
 
 
+MIN_FREE_GB = 5  # bench stops below this much free disk
+
+
 def _fix(log: _Run, job: github_client.FailedJob, provider: str | None, model: str | None,
          max_attempts: int, force: bool, install_cmd: str | None = None,
          python_version: str | None = None, trim: bool = True,
@@ -367,6 +370,11 @@ def bench(
                                      provider=llm_provider, outcome="skipped",
                                      notes=f"lca out of scope: {reason}")
     for n, c in enumerate(in_scope, 1):
+        free_gb = shutil.disk_usage(".").free / 1e9
+        if free_gb < MIN_FREE_GB:  # a full disk wedges Docker Desktop; stop cleanly instead
+            print(f"[red]Only {free_gb:.1f} GB free (need {MIN_FREE_GB}): stopping before case "
+                  f"{c.id}. Free space (e.g. `docker system prune`) and rerun with --ids.[/red]")
+            break
         print(f"\n[bold]=== case {c.id} ({n}/{len(in_scope)}): {c.repo} "
               f"@ {c.sha_fail[:7]} ===[/bold]")
         install_cmd, pyver = lca.workflow_setup(c)
