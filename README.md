@@ -2,6 +2,8 @@
 
 A free, self-hosted AI agent that fixes failing GitHub Actions checks — and proves the fix works before suggesting it.
 
+![CI Doctor demo: a failing check becomes a verified fix PR](docs/demo.gif)
+
 ```
 Failed check → trim log → classify → reproduce in Docker → LLM patch → rerun tests
                                                               ├─ pass  → open PR (human merges)
@@ -14,7 +16,7 @@ Copilot, Cursor and Devin do this, but they're paid. CI Doctor runs on free LLM 
 and it reports its fix rate on a public benchmark, along with how often a model tried to "cheat" by tampering with tests.
 
 ## Status
-🚧 Early development — see [docs/PLAN.md](docs/PLAN.md).
+v1.1 released: works as a GitHub Action (`sanjay7978/ci-doctor@v1`). Roadmap: [docs/PLAN.md](docs/PLAN.md).
 
 ## Use it on your repo (GitHub Action)
 1. Get a free LLM key: [Google AI Studio](https://aistudio.google.com) (Gemini) or

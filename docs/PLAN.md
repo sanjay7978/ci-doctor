@@ -46,8 +46,8 @@ Test repos (private, fail on purpose; local copies in `../ci-doctor-testrepos/`)
   _(`ci-doctor bench`: LCA, 34/68 in scope, verified locally; packages pinned to the commit date with `uv --exclude-newer`; full python image so old packages can compile on ARM)_
 - [x] Run 2–3 models (local 7B vs. Gemini/Groq free tier); record fix rate, cheat rate, tokens, time  _(Gemini full run; qwen3:8b partial, 6 cases — memory limit on this Mac)_
 - [x] Ablation: with vs. without log trimming; with vs. without retry feedback  _(no-feedback partial: 9/17 cases)_
-- [ ] Publish the Action to the GitHub Marketplace; README gets a 2-minute "Install" section (copy workflow + add secret)
-- [ ] Update README results table, record a 60-second demo GIF, write a short blog post  _(table done; GIF script in docs/DEMO.md, outline in docs/BLOG_OUTLINE.md)_
+- [ ] Publish the Action to the GitHub Marketplace; README gets a 2-minute "Install" section (copy workflow + add secret)  _(release v1.1.0 is out and Marketplace-ready; ticking the Marketplace box is the owner's step)_
+- [x] Update README results table, record a 60-second demo GIF, write a short blog post  _(docs/demo.gif, docs/BLOG.md; publish the post on dev.to/Medium)_
 - [ ] Resume line: "Built a free, self-hosted CI repair agent with sandboxed verification; X% fix rate on N benchmark failures, 0 test-tampering patches merged, used on M real repos."
 
 ## Stretch
