@@ -1,7 +1,5 @@
 name: CI Doctor
-description: >-
-  Free, self-hosted AI agent that fixes failing GitHub Actions checks. Reproduces the
-  failure in a Docker sandbox, verifies a small patch, and opens a PR (never merges).
+description: Free, self-hosted AI agent that fixes failing CI checks and opens a verified PR. It never merges.
 author: sanjay7978
 branding:
   icon: activity
